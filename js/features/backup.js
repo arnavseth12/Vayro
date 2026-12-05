@@ -11,6 +11,11 @@ async function exportJSON(){
   if(missing)toast(`${missing} photo(s) couldn't be included in this backup.`);
   return !missing;
 }
+// Removes this browser's planner, daily pages and photos (callers back up first).
+async function clearLocalData(){
+  await Photos.clear().catch(()=>{});
+  state=defaults();persist();resetScreens();view={name:'today'};render();
+}
 function toMarkdown(n){
   const pre={h1:'# ',h2:'## ',h3:'### ',bullet:'- ',numlist:'1. ',quote:'> ',callout:'> Note: '};
   return `# ${n.title||'Untitled'}\n\n`+n.blocks.map(b=>b.type==='divider'?'---':b.type==='code'?'```\n'+b.text+'\n```':b.type==='todo'?`- [${b.done?'x':' '}] ${b.text}${b.due?` (due ${b.due})`:''}`:(pre[b.type]||'')+b.text).join('\n\n');

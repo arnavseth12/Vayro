@@ -14,8 +14,8 @@ function onboard(step){
     STEPS[step].draw(w,draw);
     const last=step===STEPS.length-1;
     w.append(el('div',{className:'nav'},...(step?[btn('← Back',()=>onboard(step-1))]:[]),
-      btn(last?'Start writing':'Continue',()=>last?finish():onboard(step+1),{className:'primary'}),
-      ...(step===0&&!sandbox?[btn('Admin',()=>{o.remove();go('admin')},{className:'muted'})]:[]),
+      btn(last?(STEPS[step].finish||'Start writing'):'Continue',()=>last?finish():onboard(step+1),{className:'primary'}),
+      ...(step===0&&!sandbox&&adminOn()?[btn('Admin',()=>{o.remove();go('admin')},{className:'muted'})]:[]),
       ...(last?[]:[btn('Skip this step',()=>onboard(step+1)),btn('Finish later',later)])));
     o.scrollTop=scroll;
   };

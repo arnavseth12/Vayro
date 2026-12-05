@@ -1,16 +1,42 @@
 'use strict';
-const APP_VERSION='2.0';
-const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const $=s=>document.querySelector(s);
-function el(tag,props={},...children){const e=Object.assign(document.createElement(tag),props);e.append(...children);return e}
-const btn=(text,onclick,props={})=>el('button',{type:'button',textContent:text,onclick,...props});
-const same=(a,b)=>a.toLowerCase()===b.toLowerCase();
-const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-// Local calendar date as YYYY-MM-DD (toISOString would use UTC).
-const dayKey=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-const fromKey=k=>new Date(k+'T00:00:00');
-const addDays=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
-const niceDate=k=>fromKey(k).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
-function check(text,checked,onchange){const c=el('input',{type:'checkbox',checked});c.onchange=()=>onchange(c.checked);return el('label',{},c,' '+text)}
-function choose(labelText,options,value,onchange){const s=el('select',{},...options.map(([v,t])=>el('option',{value:v,textContent:t})));s.value=value;s.onchange=()=>onchange(s.value);return el('label',{},labelText+' ',s)}
-function field(placeholder,value,oninput,type='text'){const i=el('input',{placeholder,type,value:value||''});i.setAttribute('aria-label',placeholder);i.oninput=()=>oninput(i.value);return i}
+const KEY='vayro-app-v1';
+const LISTS=['classes','tasks','inbox','events','habits','routines','goals','entries'];
+const defaults=()=>({nodes:[],classes:[],tasks:[],inbox:[],events:[],habits:[],routines:[],goals:[],entries:[],draft:null,weeks:{},
+  settings:{theme:'Paper',accent:'',font:'',size:'16px',width:'720px',onboarded:false,step:0,straight:false,goals:[],stage:'College',userName:'',dayEnd:'18',wrapped:'',typeSound:true,show:{habits:true,reset:true,goals:false,areas:false,notes:false,classes:false},open:{notes:true,areas:false}}});
+
+function valid(s){return !!s&&Array.isArray(s.nodes)&&!!s.settings&&LISTS.every(k=>s[k]===undefined||Array.isArray(s[k]))&&(s.entries||[]).every(e=>e&&typeof e.text==='string'&&Array.isArray(e.photos))&&(!s.draft||typeof s.draft.text==='string'&&Array.isArray(s.draft.photos))&&s.nodes.every(n=>n&&typeof n.id==='string'&&(n.type==='folder'||Array.isArray(n.blocks)))}
+// Fills in anything an older save or backup doesn't have.
+function normalize(s){
+  const d=defaults(), out={...d,...s,settings:{...d.settings,...s.settings}};
+  delete out.pet;
+  const had=s.settings?.show, nodes=out.nodes||[];
+  // Saves from before sections existed keep everything they were already using.
+  const used=had||!s.settings?.onboarded?{}:{goals:!!out.goals?.length,notes:nodes.length>0,areas:nodes.some(n=>n.area),classes:!!out.classes?.length};
+  out.settings.show={...d.settings.show,...used,...had};
+  out.settings.open={...d.settings.open,...s.settings?.open};
+  return out;
+}
+
+let state=defaults(), view={name:'today'}, storageOK=true;
+try{const s=JSON.parse(localStorage.getItem(KEY));if(valid(s))state=normalize(s)}catch(e){console.warn('Could not read saved data',e)}
+
+function persist(){
+  if(sandbox)return;
+  try{localStorage.setItem(KEY,JSON.stringify(state));storageOK=true}
+  catch(e){if(storageOK){storageOK=false;alert('Luma could not save in this browser. Export a backup now so you do not lose work.')}}
+}
+// Call after every change: saves here first, then queues the remote copy.
+function save(){if(sandbox)return;persist();Sync.changed()}
+function replaceState(s){state=normalize(s);if(view.id&&!get(view.id))view={name:'today'};persist()}
+
+const get=id=>state.nodes.find(n=>n.id===id);
+const kids=id=>state.nodes.filter(n=>n.parent===id);
+const pages=()=>state.nodes.filter(n=>n.type==='page').sort((a,b)=>b.updated-a.updated);
+const label=n=>n.title||'Untitled';
+const block=(type='p',text='')=>({id:uid(),type,text});
+
+function create(type,parent=null,title='',extra={}){
+  const n={id:uid(),type,parent,title,updated:Date.now(),fav:false,...extra};
+  if(type==='page')n.blocks=n.blocks||[block()];
+  state.nodes.push(n);save();return n;
+}
