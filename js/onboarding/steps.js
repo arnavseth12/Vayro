@@ -6,9 +6,9 @@ const chips=(options,current,pick)=>el('div',{className:'chips'},...options.map(
 
 const STEPS=[
 {name:'Welcome',draw(w,redraw){
-  heading(w,'Welcome to Luma','A calm daily planner. It starts simple, and you add only what you want.');
+  heading(w,'Welcome to vayro','A calm daily planner. It starts simple, and you add only what you want.');
   w.append(el('h3',{textContent:'What should we call you?'}),field('Your first name (optional)',state.settings.userName,v=>{state.settings.userName=v;save()}),
-    ...(sandbox?[el('p',{className:'muted',textContent:'Import and remote save are hidden in test mode.'})]:[el('details',{},el('summary',{textContent:'I already use Luma'}),el('h3',{textContent:'Sign in'}),authForm({mode:'in',onChange:redraw}),el('h3',{textContent:'Or bring a backup'}),el('p',{},importButton()),
+    ...(sandbox?[el('p',{className:'muted',textContent:'Import and remote save are hidden in test mode.'})]:[el('details',{},el('summary',{textContent:'I already use vayro'}),el('h3',{textContent:'Sign in'}),authForm({mode:'in',onChange:redraw}),el('h3',{textContent:'Or bring a backup'}),el('p',{},importButton()),
       el('details',{},el('summary',{textContent:'Advanced: my own server'}),syncPanel(redraw)))]));
 }},
 {name:'Look',draw(w,redraw){

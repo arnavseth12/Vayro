@@ -1,5 +1,5 @@
 'use strict';
-// In-app reminders for timed tasks. They only appear while Luma is open.
+// In-app reminders for timed tasks. They only appear while vayro is open.
 const reminded=new Set();
 let shownDay=dayKey(), lastMinute='';
 function checkReminders(){

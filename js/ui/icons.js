@@ -1,5 +1,5 @@
 'use strict';
-// Luma's own line icons, drawn on a 24 x 24 grid. Add one here and use icon('name').
+// vayro's own line icons, drawn on a 24 x 24 grid. Add one here and use icon('name').
 const ICON_PATHS={
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
   calendar:'<rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/>',

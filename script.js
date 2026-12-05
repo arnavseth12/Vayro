@@ -1,6 +1,6 @@
 'use strict';
 // Online saving. The browser copy is always saved first; this mirrors it elsewhere.
-// Two places are supported: your signed-in Luma account (Account.cloud), or your own server
+// Two places are supported: your signed-in vayro account (Account.cloud), or your own server
 // identified by a long random "sync code" (the older way, under Settings > Advanced).
 const Sync=(()=>{
   const META='vayro-sync-v1';
@@ -28,7 +28,7 @@ const Sync=(()=>{
 
   function adopt(remote){
     if(sandbox)throw new Error('Paused in test mode');
-    if(!valid(remote.data))throw new Error('The server copy is not a Luma workspace');
+    if(!valid(remote.data))throw new Error('The server copy is not a vayro workspace');
     replaceState(remote.data);meta.rev=remote.rev;meta.dirty=false;keep();render();
     if(state.settings.onboarded)document.querySelector('.overlay')?.remove();
   }
@@ -48,7 +48,7 @@ const Sync=(()=>{
     if(sandbox)throw new Error('Paused in test mode');
     const sent=edits, res=await sendData(meta.rev,state);
     if(res.status===409)return conflict(res);
-    if(res.status===404)throw new Error('No Luma server found at that address');
+    if(res.status===404)throw new Error('No vayro server found at that address');
     meta.rev=res.rev;meta.dirty=edits!==sent;keep();say('Saved at '+new Date().toLocaleTimeString());
   }
 
@@ -58,7 +58,7 @@ const Sync=(()=>{
     busy=true;say('Saving…');
     try{
       const remote=await pull();
-      if(remote.status===404){if(remote.error!=='empty')throw new Error('No Luma server found at that address');meta.rev=0;await push()}
+      if(remote.status===404){if(remote.error!=='empty')throw new Error('No vayro server found at that address');meta.rev=0;await push()}
       else if(remote.rev!==meta.rev){
         if(!meta.dirty&&meta.rev>0||isEmpty()){adopt(remote);say('Loaded latest copy')}
         else await conflict(remote);
@@ -81,7 +81,7 @@ const Sync=(()=>{
       if(sandbox)return true;
       if(mode()==='cloud'&&meta.user===userId){await run();return true}
       if(meta.owner&&meta.owner!==userId&&!isEmpty()){
-        if(!confirm('This browser still has notes from a different Luma account.\n\nOK: download a backup of them, remove them from this browser, and continue with this account.\nCancel: sign out and leave them as they are.'))return false;
+        if(!confirm('This browser still has notes from a different vayro account.\n\nOK: download a backup of them, remove them from this browser, and continue with this account.\nCancel: sign out and leave them as they are.'))return false;
         await exportJSON();await clearLocalData();
       }
       meta={mode:'cloud',url:'',code:'',owner:userId,user:userId,rev:0,dirty:true};keep();

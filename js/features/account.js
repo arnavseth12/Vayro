@@ -1,8 +1,8 @@
 'use strict';
 // Sign-in and online saving through Supabase, using its REST API directly (no library to load).
-// Passwords are only ever sent to Supabase over https. Luma never stores them.
+// Passwords are only ever sent to Supabase over https. vayro never stores them.
 const Account=(()=>{
-  const SESSION='luma-session-v1', PKCE='luma-pkce-v1', OVERRIDE='luma-config-v1';
+  const SESSION='vayro-session-v1', PKCE='vayro-pkce-v1', OVERRIDE='vayro-config-v1';
   const PROVIDER_NAMES={google:'Google',apple:'Apple',github:'GitHub',azure:'Microsoft'};
   const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
   const write=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -13,7 +13,7 @@ const Account=(()=>{
 
   // Settings come from js/config.js; the Admin screen can override them in this browser for testing.
   function config(){
-    const o=read(OVERRIDE)||{}, c=typeof LUMA_CONFIG==='object'?LUMA_CONFIG:{};
+    const o=read(OVERRIDE)||{}, c=typeof vayro_CONFIG==='object'?vayro_CONFIG:{};
     return {url:String(o.url||c.supabaseUrl||'').replace(/\/+$/,''),key:String(o.key||c.supabaseKey||''),
       providers:(o.providers||c.providers||[]).filter(p=>PROVIDER_NAMES[p])};
   }
@@ -35,7 +35,7 @@ const Account=(()=>{
   }
   async function api(path,{method='POST',body,token,query={},headers={}}={}){
     const c=config();
-    if(!c.url||!c.key)throw new Error('Accounts aren\'t set up in this copy of Luma.');
+    if(!c.url||!c.key)throw new Error('Accounts aren\'t set up in this copy of vayro.');
     const q=new URLSearchParams(query).toString();
     let res;
     try{
@@ -86,7 +86,7 @@ const Account=(()=>{
     write(PKCE,{verifier,flow,at:Date.now()});
     return challenge;
   }
-  const needWeb=()=>{if(!webOK())throw new Error('Open Luma from its website address (not a file on your computer) to use this.')};
+  const needWeb=()=>{if(!webOK())throw new Error('Open vayro from its website address (not a file on your computer) to use this.')};
 
   // Runs when the page loads, in case the browser just came back from a sign-in or email link.
   async function init(){
@@ -110,7 +110,7 @@ const Account=(()=>{
   const flowBody=async flow=>webOK()?{code_challenge:await pkce(flow),code_challenge_method:'s256'}:{};
   const query=()=>webOK()?{redirect_to:returnUrl()}:{};
 
-  const cloudTable='/rest/v1/luma_workspaces';
+  const cloudTable='/rest/v1/vayro_workspaces';
   async function db(method,q,body,prefer){
     for(let tries=0;;tries++){
       const tk=await token();if(!tk)throw new Error('Signed out');

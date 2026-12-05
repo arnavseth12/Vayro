@@ -16,7 +16,7 @@ function syncPanel(redraw){
         if(!/^https?:\/\//.test(url.trim()))return alert('The server address must start with http:// or https://');
         if(code.trim()&&code.trim().length<32)return alert('A sync code is at least 32 characters.');
         Sync.connect(url,code.trim()||Sync.newCode());redraw();
-      },{className:'primary'}),el('p',{className:'muted',textContent:'Needs the Luma server (see README.md).'}));
+      },{className:'primary'}),el('p',{className:'muted',textContent:'Needs the vayro server (see README.md).'}));
   }
   return box;
 }

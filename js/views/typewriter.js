@@ -99,7 +99,7 @@ function keyboard(){
 // Layers from back to front: carriage, paper, roller, body, typebar, keys.
 function machine(sheet){
   const T=TYPEWRITER, layer=(name,extra='')=>el('img',{src:`assets/typewriter/${name}.webp?v=${APP_VERSION}`,alt:'',draggable:false,className:'layer '+extra,onerror(){
-    if(!$('#artmissing'))this.closest('.desk')?.prepend(el('p',{id:'artmissing',textContent:'The typewriter pictures didn\'t load. Make sure the whole luma folder was copied, including assets/typewriter, then restart the server.'}));
+    if(!$('#artmissing'))this.closest('.desk')?.prepend(el('p',{id:'artmissing',textContent:'The typewriter pictures didn\'t load. Make sure the whole vayro folder was copied, including assets/typewriter, then restart the server.'}));
   }});
   Object.assign(sheet.style,{left:percent(T.paper.x,T.width),top:percent(T.paper.y,T.height),width:percent(T.paper.w,T.width),height:percent(T.paper.h,T.height)});
   const bar=el('div',{id:'typebar'});bar.setAttribute('aria-hidden','true');

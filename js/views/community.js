@@ -21,7 +21,7 @@ let communityCat='All';
 function community(m){
   const cats=['All',...new Set(TEMPLATES.map(t=>t.cat))];
   m.append(el('h1',{textContent:'Community'}),el('p',{className:'lead',textContent:'Pick only the templates you want. Then change them however you like.'}),
-    el('p',{className:'muted',textContent:'These starters are made for Luma. Sharing your own will need accounts, which aren\'t here yet.'}),
+    el('p',{className:'muted',textContent:'These starters are made for vayro. Sharing your own will need accounts, which aren\'t here yet.'}),
     el('div',{className:'chips'},...cats.map(c=>{const b=btn(c,()=>{communityCat=c;render()});b.setAttribute('aria-pressed',c===communityCat);return b})),
     el('div',{className:'cards'},...TEMPLATES.filter(t=>communityCat==='All'||t.cat===communityCat).map(t=>{
       const have=installed(t);

@@ -7,7 +7,7 @@ async function exportJSON(){
   for(const id of [...copy.entries,...(copy.draft?[copy.draft]:[])].flatMap(e=>e.photos)){
     try{const url=await Photos.get(id);if(url)photos[id]=url;else missing++}catch(e){missing++}
   }
-  download('luma-backup.json',JSON.stringify({...copy,photos},null,2));
+  download('vayro-backup.json',JSON.stringify({...copy,photos},null,2));
   if(missing)toast(`${missing} photo(s) couldn't be included in this backup.`);
   return !missing;
 }
@@ -22,7 +22,7 @@ function toMarkdown(n){
 }
 function exportMarkdown(){
   const path=n=>{const out=[];for(let p=get(n.parent);p;p=get(p.parent))out.unshift(p.title||'Untitled');return out.join(' / ')};
-  download('luma-notes.md',plannerMarkdown()+'\n\n\n'+pages().map(n=>(path(n)?`<!-- ${path(n)} -->\n`:'')+toMarkdown(n)).join('\n\n\n'));
+  download('vayro-notes.md',plannerMarkdown()+'\n\n\n'+pages().map(n=>(path(n)?`<!-- ${path(n)} -->\n`:'')+toMarkdown(n)).join('\n\n\n'));
 }
 async function importJSON(file){
   try{
@@ -32,7 +32,7 @@ async function importJSON(file){
     try{for(const [id,url] of Object.entries(photos))if(Photos.safe(url))await Photos.put(id,url)}
     catch(e){alert('The photos in this backup couldn\'t be saved here, so nothing was changed.');return}
     view={name:'today'};replaceState(s);state.settings.onboarded=true;save();render();
-  }catch(e){alert('That file is not a Luma backup.')}
+  }catch(e){alert('That file is not a vayro backup.')}
 }
 function importButton(){const f=el('input',{type:'file',accept:'.json'});f.onchange=()=>f.files[0]&&importJSON(f.files[0]).then(()=>{if(state.settings.onboarded)$('.overlay')?.remove()});return el('label',{textContent:'Import a backup: '},f)}
 
