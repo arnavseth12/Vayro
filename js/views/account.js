@@ -14,14 +14,14 @@ async function afterSignIn(){
   return true;
 }
 
-function authForm({mode='up',onChange=()=>{}}={}){
+function authForm({mode='up',onChange=()=>{},split=false}={}){
   const box=el('div',{className:'auth'});
-  let email='', password='', busy=false;
+  let email='', password='', busy=false, screen=split&&Account.providers().length?'choose':'email';
   const note=el('p',{className:'auth-msg',role:'status'});
   const say=(t,bad)=>{note.textContent=t||'';note.className='auth-msg'+(bad?' error':'')};
   const guard=()=>{
     if(sandbox){say('Test mode: sign-in is switched off so your real account is not touched.',true);return false}
-    if(!Account.configured()){say('Accounts are not switched on in this copy of vayro yet. See "Accounts" in the README.',true);return false}
+    if(!Account.configured()){say('Accounts are not switched on in this copy of Luma yet. See "Accounts" in the README.',true);return false}
     return true;
   };
   async function run(fn,done){
@@ -35,22 +35,36 @@ function authForm({mode='up',onChange=()=>{}}={}){
     finally{busy=false;if(box.isConnected)box.querySelectorAll('button,input').forEach(x=>x.disabled=false)}
   }
   const emailOK=()=>{if(!EMAIL_OK.test(email.trim())){say('Enter a valid email address.',true);return false}return true};
+  const tabs=()=>el('div',{className:'chips',role:'group'},
+    ...[['up','Create account'],['in','Sign in']].map(([m,t])=>{const b=btn(t,()=>{mode=m;say('');draw()});b.setAttribute('aria-pressed',mode===m);return b}));
 
   function draw(){
     box.replaceChildren();
     if(Account.signedIn){box.append(accountPanel(onChange));return}
     const providers=Account.providers();
-    box.append(el('div',{className:'chips',role:'group'},
-      ...[['up','Create account'],['in','Sign in']].map(([m,t])=>{const b=btn(t,()=>{mode=m;say('');draw()});b.setAttribute('aria-pressed',mode===m);return b})));
-    if(providers.length){
+    box.append(tabs());
+    if(providers.length&&screen==='choose'){
+      box.append(el('div',{className:'auth-providers'},...providers.map(p=>btn((mode==='up'?'Sign up with ':'Sign in with ')+Account.PROVIDER_NAMES[p],()=>run(()=>Account.oauth(p)),{className:'provider provider-'+p})),
+        btn('Continue with email',()=>{screen='email';say('');draw()},{className:'provider'})),note);
+      if(!Account.webOK())box.append(el('p',{className:'muted',textContent:'Google, Apple and email links need Luma opened from a web address (for example http://localhost:3000), not as a file.'}));
+      return;
+    }
+    if(providers.length&&!split){
       box.append(el('div',{className:'auth-providers'},...providers.map(p=>btn((mode==='up'?'Sign up with ':'Sign in with ')+Account.PROVIDER_NAMES[p],()=>run(()=>Account.oauth(p)),{className:'provider provider-'+p}))));
-      if(!Account.webOK())box.append(el('p',{className:'muted',textContent:'Google, Apple and email links need vayro opened from a web address (for example http://localhost:3000), not as a file.'}));
+      if(!Account.webOK())box.append(el('p',{className:'muted',textContent:'Google, Apple and email links need Luma opened from a web address (for example http://localhost:3000), not as a file.'}));
       box.append(el('p',{className:'auth-or muted',textContent:'or use your email'}));
     }
-    const e=field('Email',email,v=>email=v,'email'), p=field(mode==='up'?'Password (8 or more characters)':'Password',password,v=>password=v,'password');
+    if(split&&providers.length)box.append(btn('← Other ways to sign up',()=>{screen='choose';say('');draw()},{className:'muted'}));
+    // Live checklist: only rules that are really enforced.
+    const rule=text=>{const li=el('li',{},icon('check'),el('span',{textContent:text}));return li};
+    const r8=rule('8 or more characters'), rMail=rule('A valid email address');
+    const rules=el('ul',{className:'rules'},rMail,r8);
+    const upd=()=>{r8.dataset.ok=password.length>=8;rMail.dataset.ok=EMAIL_OK.test(email.trim())};
+    const e=field('Email',email,v=>{email=v;upd()},'email'), p=field(mode==='up'?'Password (8 or more characters)':'Password',password,v=>{password=v;upd()},'password');
     e.autocomplete='email';p.autocomplete=mode==='up'?'new-password':'current-password';
     const submit=el('button',{type:'submit',className:'primary',textContent:mode==='up'?'Create account':'Sign in'});
-    const form=el('form',{className:'login'},e,p,submit);
+    const form=el('form',{className:'login'},e,p,...(mode==='up'?[rules]:[]),submit);
+    upd();
     form.onsubmit=ev=>{
       ev.preventDefault();
       if(!emailOK())return;
@@ -65,7 +79,7 @@ function authForm({mode='up',onChange=()=>{}}={}){
     box.append(form,el('div',{className:'chips'},
       btn('Email me a sign-in link',()=>{if(emailOK())run(()=>Account.magicLink(email.trim()),()=>'Check '+email.trim()+' for a sign-in link.')}),
       ...(mode==='in'?[btn('Forgot password?',()=>{if(emailOK())run(()=>Account.reset(email.trim()),()=>'If that email has an account, a reset link is on its way.')})]:[])),
-      note,el('p',{className:'muted',textContent:'Your email is used only to sign you in. Your password is handled by the sign-in service and is never saved by vayro.'}));
+      note,el('p',{className:'muted',textContent:'Your email is used only to sign you in. Your password is handled by the sign-in service and is never saved by Luma.'}));
   }
   const sub='form-'+uid();
   Account.subscribe(sub,()=>{if(!box.isConnected){Account.unsubscribe(sub);return}if(!busy)draw()});

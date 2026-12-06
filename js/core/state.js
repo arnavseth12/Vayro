@@ -2,7 +2,7 @@
 const KEY='vayro-app-v1';
 const LISTS=['classes','tasks','inbox','events','habits','routines','goals','entries'];
 const defaults=()=>({nodes:[],classes:[],tasks:[],inbox:[],events:[],habits:[],routines:[],goals:[],entries:[],draft:null,weeks:{},
-  settings:{theme:'Paper',accent:'',font:'',size:'16px',width:'720px',onboarded:false,step:0,straight:false,goals:[],stage:'College',userName:'',dayEnd:'18',wrapped:'',typeSound:true,show:{habits:true,reset:true,goals:false,areas:false,notes:false,classes:false},open:{notes:true,areas:false}}});
+  settings:{theme:'Paper',accent:'',font:'',size:'16px',width:'720px',onboarded:false,step:0,straight:false,goals:[],intents:[],load:'Steady',checklistOff:false,stage:'College',userName:'',dayEnd:'18',wrapped:'',typeSound:true,show:{habits:true,reset:true,goals:false,areas:false,notes:false,classes:false},open:{notes:true,areas:false}}});
 
 function valid(s){return !!s&&Array.isArray(s.nodes)&&!!s.settings&&LISTS.every(k=>s[k]===undefined||Array.isArray(s[k]))&&(s.entries||[]).every(e=>e&&typeof e.text==='string'&&Array.isArray(e.photos))&&(!s.draft||typeof s.draft.text==='string'&&Array.isArray(s.draft.photos))&&s.nodes.every(n=>n&&typeof n.id==='string'&&(n.type==='folder'||Array.isArray(n.blocks)))}
 // Fills in anything an older save or backup doesn't have.
@@ -23,7 +23,7 @@ try{const s=JSON.parse(localStorage.getItem(KEY));if(valid(s))state=normalize(s)
 function persist(){
   if(sandbox)return;
   try{localStorage.setItem(KEY,JSON.stringify(state));storageOK=true}
-  catch(e){if(storageOK){storageOK=false;alert('vayro could not save in this browser. Export a backup now so you do not lose work.')}}
+  catch(e){if(storageOK){storageOK=false;alert('Luma could not save in this browser. Export a backup now so you do not lose work.')}}
 }
 // Call after every change: saves here first, then queues the remote copy.
 function save(){if(sandbox)return;persist();Sync.changed()}

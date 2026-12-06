@@ -23,6 +23,7 @@ function today_(m){
   const greeting=`Good ${hour<12?'morning':hour<18?'afternoon':'evening'}${s.userName?', '+s.userName:''}`;
   m.append(el('header',{className:'hero'},el('div',{},el('div',{className:'kicker',textContent:now.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}),el('h1',{textContent:'Today'}),el('p',{className:'lead',textContent:greeting+'.'})),dayArc(now)));
   if(s.step>0)m.append(btn('Finish setup →',()=>onboard(s.step),{className:'nudge'}));
+  const gs=gettingStarted();if(gs)m.append(gs);
   const priorities=peekWeek(weekKey()).priorities.filter(Boolean);
   if(priorities.length)m.append(el('p',{className:'focusline'},el('strong',{textContent:'This week: '}),priorities.join(' · ')));
 
