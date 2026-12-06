@@ -8,6 +8,8 @@ async function afterSignIn(){
   const ok=await Sync.connectCloud(Account.user.id);
   if(!ok){await Account.signOut();return false}
   const setup=$('.overlay[aria-label="Setup"]');
+  // Signed in from the welcome screen: carry on into setup (a known account skips it, below).
+  if(!state.settings.onboarded&&setup?.dataset.gate){setup.remove();onboard(state.settings.step||0);return true}
   if(state.settings.onboarded&&setup){setup.remove();view={name:'today'};render();toast('Signed in. Your notes are here.')}
   else if(!state.settings.onboarded&&!setup)onboard(0);
   else renderSide();
@@ -134,4 +136,26 @@ function accountSetup(){
       btn('Use js/config.js instead',()=>{Account.clearConfig();note.textContent='Cleared. Reload the page.'})),
     el('p',{className:'muted',textContent:Account.configured()?'Accounts are on in this browser.':'Accounts are off. Add your project URL and key here, or in js/config.js.'}),note);
   return box;
+}
+
+// The first screen a brand-new visitor sees, so sign-up is never missed. Skippable.
+function gate(){
+  $('.overlay')?.remove();
+  const w=el('div',{className:'wrap'}), o=el('div',{className:'overlay'},w);
+  o.setAttribute('role','dialog');o.setAttribute('aria-label','Setup');o.dataset.gate='1';
+  const go_=()=>{state.settings.gateDone=true;save();o.remove();onboard(state.settings.step||0)};
+  w.append(el('h1',{textContent:'Welcome to Luma'}),el('p',{className:'lead',textContent:'A calm daily planner. Make a free account to save your notes online and open them on any device.'}),
+    authForm({mode:'up',split:true,onChange:()=>{if(o.isConnected)go_()}}),
+    el('div',{className:'nav'},btn('Continue without an account',go_,{className:'muted'})),
+    el('p',{className:'muted',textContent:'Without an account, your notes stay in this browser. You can sign up later from the sidebar.'}));
+  document.body.append(o);
+}
+// Sign in or create an account at any time (from the sidebar).
+function accountDialog(){
+  $('.overlay[aria-label="Account"]')?.remove();
+  const w=el('div',{className:'wrap'}), o=el('div',{className:'overlay'},w);
+  o.setAttribute('role','dialog');o.setAttribute('aria-label','Account');
+  w.append(el('h1',{textContent:'Your account'}),el('p',{className:'lead',textContent:'Save your notes online and open them on any device.'}),
+    authForm({mode:'up',split:true,onChange:()=>o.remove()}),el('div',{className:'nav'},btn('Close',()=>o.remove())));
+  document.body.append(o);
 }

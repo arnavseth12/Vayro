@@ -7,3 +7,4 @@
 .auth-or::before,.auth-or::after{content:"";flex:1;border-top:1px solid var(--line)}
 .auth-msg{margin:8px 0;min-height:1.4em}
 .account{margin:12px 0}
+.signin{display:block;margin:6px 0;text-align:left;text-decoration:underline}

@@ -20,7 +20,10 @@ addEventListener('mousedown',e=>{if(menu&&!menu.box.contains(e.target))closeMenu
 navigator.storage?.persist?.().catch(()=>{});
 if(state.settings.straight&&get(state.settings.last))view={name:'page',id:state.settings.last};
 render();
-if(!state.settings.onboarded&&!(adminOn()&&location.hash==='#admin'))onboard(state.settings.step||0);
+if(!state.settings.onboarded&&!(adminOn()&&location.hash==='#admin')){
+  // New visitors see sign-up first (when accounts are set up), then setup.
+  if(Account.configured()&&!Account.signedIn&&!state.settings.gateDone)gate();else onboard(state.settings.step||0);
+}
 setInterval(checkReminders,5000);
 if(adminOn()&&location.hash==='#admin'&&!$('.overlay'))go('admin');
 Sync.start();
