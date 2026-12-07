@@ -1,0 +1,70 @@
+/* vayro design tokens. Loaded first. Theme colors (--bg --side --text --accent) are OKLCH values
+   set by js/ui/theme.js. Everything below is derived from them, so every theme gets the same
+   radii, alpha borders and depth. */
+:root{
+  color-scheme:light;
+
+  /* concrete radii */
+  --r-xs:8px;      /* checkboxes, small tags */
+  --r-sm:12px;     /* menu items, small buttons */
+  --r-md:18px;     /* inputs, cards, rows */
+  --r-lg:26px;     /* panels, day cards */
+  --r-xl:34px;     /* the menu drawer */
+  --r-pill:999px;  /* buttons, chips, toasts */
+
+  /* warm brown for shadows, never pure black */
+  --shade:oklch(0.32 0.06 55);
+
+  /* alpha borders: the text color at low opacity, so they suit any surface */
+  --line:color-mix(in oklch,var(--text) 13%,transparent);
+  --edge:color-mix(in oklch,var(--text) 22%,transparent);
+  --hover:color-mix(in oklch,var(--text) 8%,transparent);
+  --muted:color-mix(in oklch,var(--text) 66%,var(--bg));
+
+  /* surfaces, lowest to highest */
+  --card:color-mix(in oklch,var(--side) 55%,var(--bg));
+  --pop:color-mix(in oklch,var(--bg) 55%,white);
+  --tint:color-mix(in oklch,var(--accent) 14%,var(--bg));
+
+  /* paper dots, multiplied onto the page */
+  --dot:color-mix(in oklch,var(--accent) 26%,white);
+
+  /* depth: a top highlight plus soft, layered, warm shadows */
+  --hi:inset 0 1px 0 color-mix(in oklch,white 60%,transparent);
+  --lift-sm:0 1px 2px color-mix(in oklch,var(--shade) 12%,transparent),0 4px 12px -4px color-mix(in oklch,var(--shade) 14%,transparent);
+  --lift:0 1px 2px color-mix(in oklch,var(--shade) 10%,transparent),0 10px 24px -8px color-mix(in oklch,var(--shade) 22%,transparent);
+  --lift-lg:0 2px 4px color-mix(in oklch,var(--shade) 8%,transparent),0 22px 48px -14px color-mix(in oklch,var(--shade) 34%,transparent);
+
+  /* icon stroke, as a share of the icon's own text size. Heavier text gets heavier icons. */
+  --ink-w:.09em;
+
+  --grad-accent:var(--accent);
+  --grad-sun:var(--accent);
+  --grad-desk:#4a2f1a;
+}
+
+/* Dark themes: depth comes from lighter surfaces, a thin top highlight and tinted shadows. */
+:root[data-scheme=dark]{
+  color-scheme:dark;
+  --shade:oklch(0.1 0.02 60);
+  --card:color-mix(in oklch,var(--bg) 93%,white);
+  --pop:color-mix(in oklch,var(--bg) 85%,white);
+  --tint:color-mix(in oklch,var(--accent) 20%,var(--bg));
+  --dot:color-mix(in oklch,var(--text) 55%,var(--bg));
+  --hi:inset 0 1px 0 color-mix(in oklch,white 9%,transparent);
+  --lift-sm:var(--hi),0 4px 12px -6px color-mix(in oklch,var(--shade) 60%,transparent);
+  --lift:var(--hi),0 10px 26px -12px color-mix(in oklch,var(--shade) 65%,transparent);
+  --lift-lg:var(--hi),0 22px 50px -18px color-mix(in oklch,var(--shade) 80%,transparent);
+}
+
+/* Gradients are mixed in OKLCH so they stay clean in the middle instead of going gray. */
+@supports (background:linear-gradient(in oklch,red,blue)){
+  :root{
+    --grad-accent:linear-gradient(in oklch,color-mix(in oklch,var(--accent) 82%,white),var(--accent));
+    --grad-sun:radial-gradient(in oklch circle at 35% 30%,color-mix(in oklch,var(--accent) 60%,white),var(--accent) 70%);
+    --grad-desk:linear-gradient(in oklch,oklch(0.42 0.06 55),oklch(0.3 0.05 50));
+  }
+}
+
+/* Fade for scrolling edges. Use on any scroll area. */
+.fade-y{mask-image:linear-gradient(to bottom,transparent 0,#000 18px,#000 calc(100% - 22px),transparent 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18px,#000 calc(100% - 22px),transparent 100%)}

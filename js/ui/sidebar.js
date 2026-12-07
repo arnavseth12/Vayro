@@ -56,6 +56,8 @@ function group(key,text,onName,active){
 function renderSide(){
   const nav=(text,name,glyph,also=[])=>ibtn(glyph,text,()=>go(name),{className:'navlink'+([name,...also].includes(view.name)?' on':'')});
   const s=$('#side'), waiting=unsorted().length;
+  // The sidebar scrolls inside a rounded shell; keep the scroll position across redraws.
+  const scrolled=s.querySelector('.side-scroll')?.scrollTop||0;
   s.replaceChildren(el('div',{className:'brand',textContent:'luma'}),
     ibtn('plus','Capture a thought',quickCapture,{className:'primary capture-main',title:'Quick capture (press C)'}),
     nav('Today','today','sun'),nav('Daily page','typewriter','typewriter',['journal']),nav('Week','week','calendar',['day','calendar']),nav(waiting?`Inbox (${waiting})`:'Inbox','inbox','inbox'),
@@ -84,4 +86,6 @@ function renderSide(){
   s.append(el('div',{className:'version',textContent:'Luma '+APP_VERSION}));
   if(Account.configured()&&!Account.signedIn&&!sandbox)s.append(btn('Sign in or create account',accountDialog,{className:'muted signin'}));
   if(Sync.info.mode)s.append(el('div',{className:'muted sync-status',textContent:'Remote save: '+Sync.info.message}));
+  const inner=el('div',{className:'side-scroll'},...s.childNodes);
+  s.replaceChildren(inner);inner.scrollTop=scrolled;
 }

@@ -1,58 +1,68 @@
-/* vayro 2.0 finishing layer */
+/* vayro finishing layer: icons, buttons, sidebar details, blurred icon swaps */
+
+/* Icons are drawn with a stroke measured against their own text size, so they match the weight
+   of the words next to them. Bold text gets a heavier line; big headings a lighter one. */
 .icon{display:inline-flex;width:1.15em;height:1.15em;flex:none;vertical-align:-.18em}
-.icon svg{width:100%;height:100%}
+.icon svg{width:100%;height:100%;stroke-width:var(--ink-w)}
+.icon svg *{vector-effect:non-scaling-stroke}
+:is(strong,b,summary,.primary,.navlink.on,.pick,.brand){--ink-w:.12em}
+:is(h1,h2,h3){--ink-w:.075em}
+.ticon{--ink-w:.07em}
 .with-icon{display:inline-flex;align-items:center;gap:8px}
 .with-icon>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis}
-.icon-only{display:inline-flex;align-items:center;justify-content:center;min-width:30px;min-height:30px;padding:4px}
+.icon-only{display:inline-flex;align-items:center;justify-content:center;min-width:32px;min-height:32px;padding:4px;border-radius:var(--r-pill)}
 .filled .icon svg{fill:currentColor}
 .titled{display:flex;align-items:center;gap:12px}
 .titled .icon{color:var(--accent);width:.85em;height:.85em}
-body{background-image:radial-gradient(color-mix(in srgb,var(--text) 6%,transparent) 1px,transparent 1.4px)}
+
+/* Blurred icon swap: the old icon blurs and shrinks away while the new one comes into focus. */
+.iconswap{display:inline-grid;width:1.15em;height:1.15em;flex:none;vertical-align:-.18em}
+.iconswap>.icon{grid-area:1/1;width:100%;height:100%}
+.icon.out{animation:iconOut .26s ease forwards}
+.icon.in{animation:iconIn .26s ease both}
+@keyframes iconOut{to{opacity:0;filter:blur(5px);transform:scale(.55) rotate(-24deg)}}
+@keyframes iconIn{from{opacity:0;filter:blur(5px);transform:scale(.55) rotate(24deg)}}
+
 main{scroll-behavior:smooth}
-button{transition:background-color .12s,box-shadow .12s,transform .06s}
-button:active:not(:disabled):not(.tkey){transform:translateY(1px)}
-/* secondary actions look like buttons, not plain text */
-main .form>button:not(.primary):not(.muted),main .nav>button:not(.primary),.twhead>button,.adder>button,.savednote button{border:1.5px solid var(--edge);background:var(--bg);box-shadow:2px 2px 0 color-mix(in srgb,var(--text) 10%,transparent);padding:6px 14px}
+button{transition:background-color .15s,box-shadow .15s,transform .08s,filter .15s}
+button:active:not(:disabled):not(.tkey){transform:translateY(1px) scale(.98)}
+/* secondary actions look like soft buttons, not plain text */
+main .form>button:not(.primary):not(.muted),main .nav>button:not(.primary),.twhead>button,.adder>button,.savednote button{border:1px solid var(--edge);background:var(--card);box-shadow:var(--hi),var(--lift-sm);padding:6px 16px}
 main .form>button:not(.primary):not(.muted):hover,.twhead>button:hover,.adder>button:hover{background:var(--tint)}
-.primary{box-shadow:3px 3px 0 color-mix(in srgb,var(--text) 22%,transparent)}
 .primary:disabled{opacity:.45;box-shadow:none;cursor:default}
 
 /* sidebar */
-aside{display:flex;flex-direction:column;gap:2px;box-shadow:5px 5px 0 color-mix(in srgb,var(--accent) 18%,transparent)}
-aside>*{flex-shrink:0}
 .brand{display:flex;align-items:baseline;font-size:34px}
 .brand:after{width:10px;height:10px;box-shadow:0 0 0 4px var(--tint)}
 aside .capture-main{display:flex;justify-content:center}
-.navlink{border:1.5px solid transparent;text-align:left}
+.navlink{border:0;text-align:left}
 .navlink .icon{color:var(--accent)}
-.navlink.on{border-color:var(--accent);box-shadow:3px 3px 0 var(--tint)}
-.row .name{display:flex;gap:8px}
+.row .name{display:flex;gap:8px;border-radius:var(--r-sm)}
 .row .name .icon{color:var(--muted)}
 .row .act{min-width:24px;min-height:24px;padding:2px}
 .foot{margin-top:auto}
 .version{font-size:11px;color:var(--muted);padding:6px 10px;letter-spacing:.08em}
 
 /* today and lists */
-.today-block{box-shadow:4px 4px 0 color-mix(in srgb,var(--text) 6%,transparent)}
 .today-block h2{display:flex;align-items:center;gap:10px}
 .today-block h2 .icon{color:var(--accent)}
 .task .star{color:var(--accent)}
 .more summary{display:flex;align-items:center;min-height:30px}
-.habit:before,.pick strong:before{content:'';display:inline-block;width:10px;height:10px;margin-right:8px;border:2px solid var(--accent);border-radius:2px}
+.habit:before,.pick strong:before{content:'';display:inline-block;width:10px;height:10px;margin-right:8px;border:2px solid var(--accent);border-radius:4px}
 .habit[aria-pressed=true]:before{background:var(--bg);border-color:var(--bg)}
 .pick[aria-pressed=true] strong:before{background:var(--accent)}
 .capturebar{display:block}
-.ticon .icon{width:28px;height:28px;color:var(--accent)}
-.ticon{border:1.5px solid var(--accent)}
+.ticon .icon{width:28px;height:28px;color:var(--accent);mix-blend-mode:multiply}
+:root[data-scheme=dark] .ticon .icon{mix-blend-mode:normal}
+.ticon{border:1px solid color-mix(in oklch,var(--accent) 60%,transparent)}
 .tcard{transition:box-shadow .15s,transform .15s}
 .tcard:hover{transform:translateY(-2px)}
 .callout>.icon{margin-top:5px;color:var(--accent)}
 
 /* daily page */
-.twhead{border-bottom:2px solid var(--text);padding-bottom:10px}
-.desk{box-shadow:0 14px 30px rgba(30,15,5,.28)}
-.desk:before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 25%,rgba(255,213,140,.2),transparent 55%),radial-gradient(ellipse at 50% 55%,transparent 55%,rgba(0,0,0,.38))}
-#artmissing{position:relative;z-index:6;background:#fff3d6;color:#4a2b00;border:2px solid #a8691b;padding:10px;margin:0 0 10px}
+.twhead{border-bottom:2px solid var(--edge);padding-bottom:10px}
+.desk:before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(ellipse at 50% 25%,rgba(255,213,140,.2),transparent 55%),radial-gradient(ellipse at 50% 55%,transparent 55%,rgba(0,0,0,.38))}
+#artmissing{position:relative;z-index:6;background:oklch(0.97 0.04 88);color:oklch(0.35 0.07 60);border:1.5px solid oklch(0.6 0.12 65);border-radius:var(--r-md);padding:10px 14px;margin:0 0 10px}
 .snap .unpin{min-width:26px;min-height:26px}
 @media(max-width:640px){.foot{margin-top:12px}.row .act{opacity:1}}
-@media(prefers-reduced-motion:reduce){button,.tcard{transition:none}.tcard:hover{transform:none}main{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){button,.tcard{transition:none}.tcard:hover{transform:none}main{scroll-behavior:auto}.icon.out,.icon.in{animation:none}}

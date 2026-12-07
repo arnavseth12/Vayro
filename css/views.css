@@ -1,11 +1,11 @@
-.card{display:block;width:100%;border:1px solid var(--line);background:var(--side);border-radius:4px;padding:16px;margin:8px 0}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.card{display:block;width:100%;border:1px solid var(--line);background:var(--card);border-radius:var(--r-md);padding:16px;margin:8px 0;box-shadow:var(--hi),var(--lift-sm)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
 .cards .card{margin:0}
-.month{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
-.month>div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:80px;padding:3px;font-size:12px;overflow:hidden}
+.month{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
+.month>div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:80px;padding:4px;font-size:12px;overflow:hidden}
 .month>.head{min-height:0;color:var(--muted)}
-.month>.today{box-shadow:inset 0 0 0 2px var(--accent)}
-.event{display:block;width:100%;padding:0 3px;margin-top:2px;border-left:3px solid var(--accent);border-radius:2px;font-size:11px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.month>.today{box-shadow:inset 0 0 0 2px var(--accent);border-radius:var(--r-xs)}
+.event{display:block;width:100%;padding:0 6px;margin-top:2px;border-left:3px solid var(--accent);border-radius:var(--r-xs);font-size:11px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:.875em}
 td,th{text-align:left;border-bottom:1px solid var(--line);padding:6px}

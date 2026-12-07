@@ -143,7 +143,13 @@ async function discardPage(){
 function typewriter(m){
   shiftOn=false;
   const sound=btn('',()=>{state.settings.typeSound=!TypeSound.on;save();paint();TypeSound.play();$('#typeinput').focus()},{id:'soundtoggle',className:'with-icon'});
-  const paint=()=>{sound.replaceChildren(icon(TypeSound.on?'soundOn':'soundOff'),el('span',{textContent:TypeSound.on?'Sound on':'Sound off'}));sound.setAttribute('aria-pressed',TypeSound.on)};
+  // The first paint builds the button; later ones blur the icon over to the new state.
+  const paint=()=>{
+    const name=TypeSound.on?'soundOn':'soundOff', text=TypeSound.on?'Sound on':'Sound off';
+    if(sound.firstChild){swapIcon(sound,name);sound.lastChild.textContent=text}
+    else sound.replaceChildren(icon(name),el('span',{textContent:text}));
+    sound.setAttribute('aria-pressed',TypeSound.on);
+  };
   paint();
   const date=state.draft?.date||dayKey();
   const input=paperInput();

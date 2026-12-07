@@ -1,15 +1,15 @@
 'use strict';
+// Sets the theme's four colors (OKLCH) on the page. Everything else, like borders, hover and
+// card surfaces, is worked out from them in css/tokens.css.
 function applyTheme(){
   testBanner();
-  const s=state.settings, t=THEMES.find(x=>x.name===s.theme)||THEMES[0], r=document.documentElement.style;
+  const s=state.settings, t=THEMES.find(x=>x.name===s.theme)||THEMES[0], root=document.documentElement, r=root.style;
   for(const k of ['bg','side','text'])r.setProperty('--'+k,t[k]);
   r.setProperty('--accent',s.accent||t.accent);
+  root.dataset.scheme=t.dark?'dark':'light';
   const font=s.font||t.font;
   r.setProperty('--font',FONTS[font]);
   r.setProperty('--size',s.size);r.setProperty('--width',s.width);
-  r.setProperty('--muted',`color-mix(in srgb, ${t.text} 68%, ${t.bg})`);
-  r.setProperty('--line',`color-mix(in srgb, ${t.text} 18%, ${t.bg})`);
-  r.setProperty('--hover',`color-mix(in srgb, ${t.text} 9%, transparent)`);
   document.body.style.letterSpacing=font==='e'?'0.03em':'';
 }
 function themeGrid(redraw,group='All'){
@@ -21,9 +21,9 @@ function themeGrid(redraw,group='All'){
 }
 function lookControls(redraw){
   const set=(k,v)=>{state.settings[k]=v;save();applyTheme();redraw()};
-  const swatches=el('div',{className:'chips'},...ACCENTS.map(c=>{
+  const swatches=el('div',{className:'chips'},...ACCENTS.map((c,n)=>{
     const b=btn('',()=>set('accent',c));b.style.cssText=`background:${c};width:28px;height:28px`;
-    b.setAttribute('aria-label','Accent '+c);b.setAttribute('aria-pressed',state.settings.accent===c);return b;
+    b.setAttribute('aria-label','Accent '+(n+1));b.setAttribute('aria-pressed',state.settings.accent===c);return b;
   }),btn('Theme default',()=>set('accent','')));
   return el('div',{},el('div',{className:'muted',textContent:'Accent color'}),swatches,
     choose('Font',[['','Theme default'],['s','Sans'],['r','Serif'],['m','Mono']],state.settings.font,v=>set('font',v)),

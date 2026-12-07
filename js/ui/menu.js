@@ -9,7 +9,7 @@ document.body.append(navBtn,navShade);
 function setNav(open){
   document.body.classList.toggle('menu-open',open);
   navBtn.setAttribute('aria-expanded',open);navBtn.setAttribute('aria-label',open?'Close menu':'Open menu');
-  navBtn.replaceChildren(icon(open?'close':'menu'));
+  swapIcon(navBtn,open?'close':'menu');
 }
 const closeNav=()=>setNav(false);
 navBtn.onclick=()=>{const open=!document.body.classList.contains('menu-open');setNav(open);if(open)$('#side button')?.focus()};

@@ -1,10 +1,14 @@
-/* Sidebar as a slide-out drawer opened by the three-line button. */
-.menubtn{position:fixed;top:10px;left:10px;z-index:9;width:42px;height:42px;padding:0;display:flex;align-items:center;justify-content:center;background:var(--side);border:1.5px solid var(--edge,var(--line));color:var(--text)}
-.menubtn svg{width:22px;height:22px}
+/* Sidebar as a rounded drawer that floats over the page, opened by the three-line button. */
+.menubtn{position:fixed;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));z-index:9;width:44px;height:44px;padding:0;display:flex;align-items:center;justify-content:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);color:var(--text);box-shadow:var(--hi),var(--lift-sm)}
+.menubtn .icon,.menubtn .iconswap{width:22px;height:22px}
 body.menu-open .menubtn{z-index:16}
-aside#side{position:fixed;top:0;left:0;bottom:0;z-index:14;margin:0;width:min(300px,86vw);max-height:none;border-radius:0;border-width:0 1.5px 0 0;box-shadow:none;transform:translateX(-105%);visibility:hidden;transition:transform .2s ease,visibility 0s linear .2s;padding-top:60px}
-body.menu-open aside#side{transform:none;visibility:visible;transition-delay:0s;box-shadow:6px 0 24px rgba(0,0,0,.18)}
-.menushade{position:fixed;inset:0;z-index:13;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s}
+/* Height is worked out from the dynamic viewport so the drawer fits above phone browser bars. */
+aside#side{position:fixed;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));z-index:14;margin:0;width:min(300px,calc(100vw - 20px));max-height:none;
+  height:calc(100vh - max(10px,env(safe-area-inset-top)) - max(10px,env(safe-area-inset-bottom)));
+  height:calc(100dvh - max(10px,env(safe-area-inset-top)) - max(10px,env(safe-area-inset-bottom)));
+  border-radius:var(--r-xl);box-shadow:none;transform:translateX(calc(-100% - 24px));visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,visibility 0s linear .3s;padding-top:62px}
+body.menu-open aside#side{transform:none;visibility:visible;transition-delay:0s;box-shadow:var(--lift-lg)}
+.menushade{position:fixed;inset:0;height:100vh;height:100dvh;z-index:13;background:color-mix(in oklch,var(--shade) 38%,transparent);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .25s}
 body.menu-open .menushade{opacity:1;pointer-events:auto}
-main{padding-top:60px}
+main{padding-top:calc(60px + env(safe-area-inset-top))}
 @media (prefers-reduced-motion:reduce){aside#side,.menushade{transition:none}}

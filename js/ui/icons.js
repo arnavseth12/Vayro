@@ -1,5 +1,6 @@
 'use strict';
 // vayro's own line icons, drawn on a 24 x 24 grid. Add one here and use icon('name').
+// Line weight is set in css/polish.css (--ink-w), not here, so it can follow the text beside it.
 const ICON_PATHS={
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
   calendar:'<rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/>',
@@ -27,7 +28,7 @@ const ICON_PATHS={
   star:'<path d="M12 3l2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.5l6.3-.8z"/>',
   edit:'<path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/>',
   close:'<path d="M6 6l12 12M18 6L6 18"/>',
-  more:'<path d="M5 12h.1M12 12h.1M19 12h.1" stroke-width="3.5"/>',
+  more:'<path d="M5 12h.1M12 12h.1M19 12h.1" stroke-width="4"/>',
   plus:'<path d="M12 5v14M5 12h14"/>',
   up:'<path d="M12 19V5M6 11l6-6 6 6"/>',
   search:'<circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/>',
@@ -40,9 +41,23 @@ const ICON_PATHS={
   pin:'<path d="M8 3h8l-1 6 3 4H6l3-4zM12 13v8"/>'
 };
 function icon(name){
-  const span=el('span',{className:'icon'});span.setAttribute('aria-hidden','true');
-  span.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON_PATHS[name]||ICON_PATHS.file}</svg>`;
+  const span=el('span',{className:'icon'});span.setAttribute('aria-hidden','true');span.dataset.name=name;
+  span.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">${ICON_PATHS[name]||ICON_PATHS.file}</svg>`;
   return span;
+}
+// Changes the icon inside a button (or any element). The old icon blurs and shrinks away while
+// the new one comes into focus. People who prefer less motion get a plain swap.
+function swapIcon(host,name){
+  host.querySelectorAll('.iconswap').forEach(s=>s.replaceWith(s.lastChild));
+  const old=host.querySelector('.icon'), next=icon(name);
+  if(old&&old.dataset.name===name)return;
+  if(!old)return host.prepend(next);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return old.replaceWith(next);
+  const stack=el('span',{className:'iconswap'});
+  old.replaceWith(stack);
+  old.classList.add('out');next.classList.add('in');
+  stack.append(old,next);
+  setTimeout(()=>{if(stack.isConnected){next.classList.remove('in');stack.replaceWith(next)}},300);
 }
 // A button with an icon before its words.
 function ibtn(name,text,onclick,props={}){const b=btn('',onclick,props);b.classList.add('with-icon');b.append(icon(name),el('span',{textContent:text}));return b}
