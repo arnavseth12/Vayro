@@ -1,7 +1,7 @@
 'use strict';
-// Lets Luma install as an app and open offline. Always tries the network first, so updates show up
+// Lets Vayro install as an app and open offline. Always tries the network first, so updates show up
 // right away; the saved copy is only used when you are offline. Account and sync requests are never cached.
-const CACHE='luma-shell-v1';
+const CACHE='vayro-sell-v1';
 self.addEventListener('install',e=>{self.skipWaiting()});
 self.addEventListener('activate',e=>{
   e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));

@@ -5,8 +5,14 @@ function applyTheme(){
   testBanner();
   const s=state.settings, t=THEMES.find(x=>x.name===s.theme)||THEMES[0], root=document.documentElement, r=root.style;
   for(const k of ['bg','side','text'])r.setProperty('--'+k,t[k]);
-  r.setProperty('--accent',s.accent||t.accent);
+  const accent=s.accent||t.accent;
+  r.setProperty('--accent',accent);
+  // Label color on accent. The cutoff gives at least 4.5:1 for either choice across every theme and accent.
+  const L=parseFloat((accent.match(/oklch\(\s*([\d.]+)/)||[])[1]);
+  r.setProperty('--on-accent',isNaN(L)?'var(--bg)':L>=0.6?'oklch(0.15 0.01 60)':'oklch(1 0 0)');
   root.dataset.scheme=t.dark?'dark':'light';
+  root.dataset.group=t.group.toLowerCase();
+  if(t.name==='High Contrast')root.dataset.contrast='high';else delete root.dataset.contrast;
   const font=s.font||t.font;
   r.setProperty('--font',FONTS[font]);
   r.setProperty('--size',s.size);r.setProperty('--width',s.width);

@@ -58,7 +58,7 @@ function renderSide(){
   const s=$('#side'), waiting=unsorted().length;
   // The sidebar scrolls inside a rounded shell; keep the scroll position across redraws.
   const scrolled=s.querySelector('.side-scroll')?.scrollTop||0;
-  s.replaceChildren(el('div',{className:'brand',textContent:'luma'}),
+  s.replaceChildren(el('div',{className:'brand',textContent:'Vayro'}),
     ibtn('plus','Capture a thought',quickCapture,{className:'primary capture-main',title:'Quick capture (press C)'}),
     nav('Today','today','sun'),nav('Daily page','typewriter','typewriter',['journal']),nav('Week','week','calendar',['day','calendar']),nav(waiting?`Inbox (${waiting})`:'Inbox','inbox','inbox'),
     ...(shows('habits')?[nav('Habits','habits','repeat')]:[]),
@@ -83,7 +83,7 @@ function renderSide(){
     }
   }
   s.append(el('div',{className:'foot'},ibtn('search','Search',palette,{title:'Ctrl or Command + K'}),ibtn('settings','Settings',()=>go('settings'),{className:view.name==='settings'||view.name==='admin'?'on':''})));
-  s.append(el('div',{className:'version',textContent:'Luma '+APP_VERSION}));
+  s.append(el('div',{className:'version',textContent:'Vayro '+APP_VERSION}));
   if(Account.configured()&&!Account.signedIn&&!sandbox)s.append(btn('Sign in or create account',accountDialog,{className:'muted signin'}));
   if(Sync.info.mode)s.append(el('div',{className:'muted sync-status',textContent:'Remote save: '+Sync.info.message}));
   const inner=el('div',{className:'side-scroll'},...s.childNodes);

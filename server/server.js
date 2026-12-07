@@ -1,4 +1,4 @@
-// Luma sync server. No packages needed: node server/server.js
+// Vayro sync server. No packages needed: node server/server.js
 'use strict';
 const http=require('http'), fs=require('fs'), path=require('path'), crypto=require('crypto');
 const ROOT=path.resolve(__dirname,'..');
@@ -31,7 +31,7 @@ function api(req,res){
     try{
       if(size>MAX_BYTES)return send(res,413,{error:'Workspace is over 5 MB'});
       const {baseRev,data}=JSON.parse(Buffer.concat(chunks).toString('utf8'));
-      if(!data||!Array.isArray(data.nodes))return send(res,400,{error:'Not a Luma workspace'});
+      if(!data||!Array.isArray(data.nodes))return send(res,400,{error:'Not a Vayro workspace'});
       const saved=read(file);
       if(!saved&&fs.readdirSync(DATA).filter(f=>f.endsWith('.json')).length>=MAX_WORKSPACES)return send(res,403,{error:'This server has reached its workspace limit'});
       // Refuse to overwrite changes the sender hasn't seen.
@@ -58,4 +58,4 @@ function files(req,res){
 }
 
 http.createServer((req,res)=>req.url.split('?')[0]==='/api/state'?api(req,res):files(req,res))
-  .listen(PORT,HOST,()=>console.log(`Luma is running at http://${HOST}:${PORT}`));
+  .listen(PORT,HOST,()=>console.log(`Vayro is running at http://${HOST}:${PORT}`));

@@ -4,7 +4,7 @@ let themeFilter='All', justDone='', accountSeen=false;
 const heading=(w,title,sub)=>w.append(el('h1',{textContent:title}),el('p',{className:'lead',textContent:sub}));
 const chips=(options,current,pick)=>el('div',{className:'chips'},...options.map(o=>{const b=btn(o,()=>pick(o));b.setAttribute('aria-pressed',current.includes(o));return b}));
 
-// What people want Luma for. Picking one switches on the sections it needs; "tag" feeds template suggestions.
+// What people want Vayro for. Picking one switches on the sections it needs; "tag" feeds template suggestions.
 const INTENTS=[
   ['Classes and assignments',['classes'],'Track classes and dates'],
   ['Daily routines',['habits'],''],
@@ -43,13 +43,13 @@ const inkLine=(w,text)=>w.append(el('p',{className:'muted',textContent:text}));
 
 const STEPS=[
 {name:'Welcome',draw(w,redraw){
-  heading(w,'Plan today in a minute.','Luma is a calm daily planner. A few questions, and it is set up for you.');
+  heading(w,'Plan today in a minute.','Vayro is a calm daily planner. A few questions, and it is set up for you.');
   w.append(miniToday(),el('h3',{textContent:'What should we call you?'}),field('Your first name (optional)',state.settings.userName,v=>{state.settings.userName=v;save()}),
-    ...(sandbox?[el('p',{className:'muted',textContent:'Import and sign-in are hidden in test mode.'})]:[el('details',{},el('summary',{textContent:'I already use Luma'}),el('h3',{textContent:'Sign in'}),authForm({mode:'in',onChange:redraw}),el('h3',{textContent:'Or bring a backup'}),el('p',{},importButton()),
+    ...(sandbox?[el('p',{className:'muted',textContent:'Import and sign-in are hidden in test mode.'})]:[el('details',{},el('summary',{textContent:'I already use Vayro'}),el('h3',{textContent:'Sign in'}),authForm({mode:'in',onChange:redraw}),el('h3',{textContent:'Or bring a backup'}),el('p',{},importButton()),
       el('details',{},el('summary',{textContent:'Advanced: my own server'}),syncPanel(redraw)))]));
 }},
 {name:'Focus',draw(w,redraw){
-  heading(w,'What brings you here?','Pick as many as you like. Luma only shows what you need.');
+  heading(w,'What brings you here?','Pick as many as you like. Vayro only shows what you need.');
   const s=state.settings;
   w.append(chips(INTENTS.map(i=>i[0]),s.intents,name=>{
     s.intents=s.intents.includes(name)?s.intents.filter(x=>x!==name):[...s.intents,name];applyIntents();redraw();
@@ -81,9 +81,9 @@ const STEPS=[
   }
   if(top.length&&!top.some(t=>t.done))w.append(el('p',{className:'muted',textContent:'Tap a task to check it off. It feels good.'}));
 }},
-{name:'Your Luma',draw(w,redraw){
+{name:'Your Vayro',draw(w,redraw){
   const s=state.settings, on=SECTIONS.filter(x=>shows(x[0])).map(x=>x[1]);
-  heading(w,'Here\'s your Luma','Built from your answers. Add anything below with one tap.');
+  heading(w,'Here\'s your Vayro','Built from your answers. Add anything below with one tap.');
   w.append(el('h3',{textContent:'Ready for you'}),el('div',{className:'chips ob-have'},...['Today','Week','Inbox','Community',...on].map(t=>el('span',{className:'ob-tag',textContent:t}))));
   const goals=s.goals, picks=TEMPLATES.filter(t=>t.goals.some(g=>goals.includes(g)));
   const ids=(picks.length?picks.map(t=>t.id):s.stage==='Work'?['project','habits','weekly']:['weekly','habits','cornell']).slice(0,3);
@@ -121,10 +121,10 @@ const STEPS=[
 }},
 {name:'Reminders',draw(w,redraw){
   const s=state.settings, h=Number(s.dayEnd), label=h===12?'12 PM':h>12?(h-12)+' PM':h+' AM';
-  heading(w,'A gentle end to the day','When should Luma offer to wrap up your day?');
+  heading(w,'A gentle end to the day','When should Vayro offer to wrap up your day?');
   w.append(el('div',{className:'ob-notify'},icon('moon'),el('div',{},el('strong',{textContent:'Wrap up your day'}),el('div',{className:'muted',textContent:`It's ${label}. Move what's left to tomorrow.`}))),
     choose('Offer wrap-up from',[['16','4 PM'],['18','6 PM'],['20','8 PM'],['22','10 PM']],s.dayEnd,v=>{s.dayEnd=v;save();redraw()}));
-  inkLine(w,'Luma only reminds you while it is open, and it never asks to send notifications to your device.');
+  inkLine(w,'Vayro only reminds you while it is open, and it never asks to send notifications to your device.');
 }},
 {name:'Save',draw(w,redraw){
   heading(w,`Keep your notes safe${state.settings.userName?', '+state.settings.userName:''}`,'A free account saves your planner online and opens it on any device. You can also do this later in Settings.');

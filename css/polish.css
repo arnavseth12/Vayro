@@ -10,10 +10,10 @@
 .ticon{--ink-w:.07em}
 .with-icon{display:inline-flex;align-items:center;gap:8px}
 .with-icon>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis}
-.icon-only{display:inline-flex;align-items:center;justify-content:center;min-width:32px;min-height:32px;padding:4px;border-radius:var(--r-pill)}
+.icon-only{display:inline-flex;align-items:center;justify-content:center;min-width:32px;min-height:32px;padding:4px;border-radius:var(--r-md)}
 .filled .icon svg{fill:currentColor}
 .titled{display:flex;align-items:center;gap:12px}
-.titled .icon{color:var(--accent);width:.85em;height:.85em}
+.titled .icon{color:var(--muted);width:.85em;height:.85em}
 
 /* Blurred icon swap: the old icon blurs and shrinks away while the new one comes into focus. */
 .iconswap{display:inline-grid;width:1.15em;height:1.15em;flex:none;vertical-align:-.18em}
@@ -27,37 +27,38 @@ main{scroll-behavior:smooth}
 button{transition:background-color .15s,box-shadow .15s,transform .08s,filter .15s}
 button:active:not(:disabled):not(.tkey){transform:translateY(1px) scale(.98)}
 /* secondary actions look like soft buttons, not plain text */
-main .form>button:not(.primary):not(.muted),main .nav>button:not(.primary),.twhead>button,.adder>button,.savednote button{border:1px solid var(--edge);background:var(--card);box-shadow:var(--hi),var(--lift-sm);padding:6px 16px}
+main .form>button:not(.primary):not(.muted),main .nav>button:not(.primary),.twhead>button,.adder>button,.savednote button{border:1px solid var(--edge);background:var(--card);box-shadow:var(--hi),var(--lift-sm);padding:8px 16px}
 main .form>button:not(.primary):not(.muted):hover,.twhead>button:hover,.adder>button:hover{background:var(--tint)}
 .primary:disabled{opacity:.45;box-shadow:none;cursor:default}
 
 /* sidebar */
-.brand{display:flex;align-items:baseline;font-size:34px}
-.brand:after{width:10px;height:10px;box-shadow:0 0 0 4px var(--tint)}
+.brand{display:flex;align-items:baseline}
 aside .capture-main{display:flex;justify-content:center}
 .navlink{border:0;text-align:left}
-.navlink .icon{color:var(--accent)}
-.row .name{display:flex;gap:8px;border-radius:var(--r-sm)}
+.navlink .icon{color:var(--muted)}
+.navlink.on .icon{color:var(--accent)}
+.row .name{display:flex;gap:8px;border-radius:var(--r-md)}
 .row .name .icon{color:var(--muted)}
-.row .act{min-width:24px;min-height:24px;padding:2px}
+.row .act{min-width:28px;min-height:28px;padding:4px}
 .foot{margin-top:auto}
 .version{font-size:11px;color:var(--muted);padding:6px 10px;letter-spacing:.08em}
 
 /* today and lists */
 .today-block h2{display:flex;align-items:center;gap:10px}
-.today-block h2 .icon{color:var(--accent)}
-.task .star{color:var(--accent)}
-.more summary{display:flex;align-items:center;min-height:30px}
-.habit:before,.pick strong:before{content:'';display:inline-block;width:10px;height:10px;margin-right:8px;border:2px solid var(--accent);border-radius:4px}
-.habit[aria-pressed=true]:before{background:var(--bg);border-color:var(--bg)}
-.pick[aria-pressed=true] strong:before{background:var(--accent)}
+.today-block h2 .icon{color:var(--muted)}
+.task .star{color:var(--muted)}
+.task .star.filled,.task .star[aria-pressed=true]{color:var(--accent)}
+.more summary{display:flex;align-items:center;min-height:32px}
+.habit:before,.pick strong:before{content:'';display:inline-block;width:10px;height:10px;margin-right:8px;border:2px solid var(--muted);border-radius:4px}
+.habit[aria-pressed=true]:before{background:var(--on-accent);border-color:var(--on-accent)}
+.pick[aria-pressed=true] strong:before{background:var(--accent);border-color:var(--accent)}
 .capturebar{display:block}
-.ticon .icon{width:28px;height:28px;color:var(--accent);mix-blend-mode:multiply}
+.ticon .icon{width:28px;height:28px;color:var(--text);mix-blend-mode:multiply}
 :root[data-scheme=dark] .ticon .icon{mix-blend-mode:normal}
-.ticon{border:1px solid color-mix(in oklch,var(--accent) 60%,transparent)}
+.ticon{border:1px solid var(--line)}
 .tcard{transition:box-shadow .15s,transform .15s}
 .tcard:hover{transform:translateY(-2px)}
-.callout>.icon{margin-top:5px;color:var(--accent)}
+.callout>.icon{margin-top:4px;color:var(--muted)}
 
 /* daily page */
 .twhead{border-bottom:2px solid var(--edge);padding-bottom:10px}
@@ -65,4 +66,6 @@ aside .capture-main{display:flex;justify-content:center}
 #artmissing{position:relative;z-index:6;background:oklch(0.97 0.04 88);color:oklch(0.35 0.07 60);border:1.5px solid oklch(0.6 0.12 65);border-radius:var(--r-md);padding:10px 14px;margin:0 0 10px}
 .snap .unpin{min-width:26px;min-height:26px}
 @media(max-width:640px){.foot{margin-top:12px}.row .act{opacity:1}}
+/* touch screens: every control reaches 44px */
+@media(pointer:coarse){.act,.chev,.icon-only,.dots button,.navlink,.more summary,.star,.chips button,.menubtn{min-width:44px;min-height:44px}.row .act{opacity:1}}
 @media(prefers-reduced-motion:reduce){button,.tcard{transition:none}.tcard:hover{transform:none}main{scroll-behavior:auto}.icon.out,.icon.in{animation:none}}

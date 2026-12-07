@@ -4,13 +4,13 @@
 :root{
   color-scheme:light;
 
-  /* concrete radii */
-  --r-xs:8px;      /* checkboxes, small tags */
-  --r-sm:12px;     /* menu items, small buttons */
-  --r-md:18px;     /* inputs, cards, rows */
-  --r-lg:26px;     /* panels, day cards */
-  --r-xl:34px;     /* the menu drawer */
-  --r-pill:999px;  /* buttons, chips, toasts */
+  /* concrete radii: four tiers, plus pill for chips and toasts.
+     Nested rule: inner radius = outer radius minus the padding between them. */
+  --r-sm:8px;      /* checkboxes, tags, things inside a 16px control */
+  --r-md:16px;     /* buttons, inputs, menu items, rows, small cards */
+  --r-lg:24px;     /* cards, panels, popovers */
+  --r-xl:32px;     /* the menu drawer */
+  --r-pill:999px;  /* chips, toasts, progress bars */
 
   /* warm brown for shadows, never pure black */
   --shade:oklch(0.32 0.06 55);
@@ -19,7 +19,10 @@
   --line:color-mix(in oklch,var(--text) 13%,transparent);
   --edge:color-mix(in oklch,var(--text) 22%,transparent);
   --hover:color-mix(in oklch,var(--text) 8%,transparent);
-  --muted:color-mix(in oklch,var(--text) 66%,var(--bg));
+  --muted:color-mix(in oklch,var(--text) 68%,var(--bg));
+
+  /* label color on top of --accent. theme.js picks dark or light text so it reaches 4.5:1 */
+  --on-accent:var(--bg);
 
   /* surfaces, lowest to highest */
   --card:color-mix(in oklch,var(--side) 55%,var(--bg));
@@ -57,14 +60,29 @@
   --lift-lg:var(--hi),0 22px 50px -18px color-mix(in oklch,var(--shade) 80%,transparent);
 }
 
-/* Gradients are mixed in OKLCH so they stay clean in the middle instead of going gray. */
+/* Accessibility themes: borders and focus rings must stay visible, so they are much stronger. */
+:root[data-group=access]{
+  --line:color-mix(in oklch,var(--text) 40%,transparent);
+  --edge:color-mix(in oklch,var(--text) 65%,transparent);
+  --hover:color-mix(in oklch,var(--text) 14%,transparent);
+  --muted:color-mix(in oklch,var(--text) 85%,var(--bg));
+}
+:root[data-contrast=high]{
+  --line:var(--text);
+  --edge:var(--text);
+  --hover:color-mix(in oklch,var(--text) 22%,transparent);
+  --muted:var(--text);
+}
+:root[data-group=access] :focus-visible{outline:3px solid var(--text);outline-offset:3px}
+:root[data-contrast=high] :focus-visible{outline-color:var(--accent)}
+
+/* Gradients are mixed in OKLCH so they stay clean in the middle instead of going gray.
+   Buttons stay flat so their label keeps its contrast. */
 @supports (background:linear-gradient(in oklch,red,blue)){
   :root{
-    --grad-accent:linear-gradient(in oklch,color-mix(in oklch,var(--accent) 82%,white),var(--accent));
+    --grad-accent:linear-gradient(in oklch,color-mix(in oklch,var(--accent) 78%,var(--bg)),var(--accent));
     --grad-sun:radial-gradient(in oklch circle at 35% 30%,color-mix(in oklch,var(--accent) 60%,white),var(--accent) 70%);
     --grad-desk:linear-gradient(in oklch,oklch(0.42 0.06 55),oklch(0.3 0.05 50));
   }
 }
-
-/* Fade for scrolling edges. Use on any scroll area. */
-.fade-y{mask-image:linear-gradient(to bottom,transparent 0,#000 18px,#000 calc(100% - 22px),transparent 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18px,#000 calc(100% - 22px),transparent 100%)}
+:root[data-group=access] .navlink.on{box-shadow:inset 0 0 0 2px var(--text)}

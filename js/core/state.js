@@ -23,7 +23,7 @@ try{const s=JSON.parse(localStorage.getItem(KEY));if(valid(s))state=normalize(s)
 function persist(){
   if(sandbox)return;
   try{localStorage.setItem(KEY,JSON.stringify(state));storageOK=true}
-  catch(e){if(storageOK){storageOK=false;alert('Luma could not save in this browser. Export a backup now so you do not lose work.')}}
+  catch(e){if(storageOK){storageOK=false;alert('Vayro could not save in this browser. Export a backup now so you do not lose work.')}}
 }
 // Call after every change: saves here first, then queues the remote copy.
 function save(){if(sandbox)return;persist();Sync.changed()}
