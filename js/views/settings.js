@@ -194,10 +194,59 @@ function connectionsPanel() {
     className: 'primary'
   });
 
-  box.append(connect, status);
 
-  return box;
+const checkCalendar = btn("Check today's calendar", async () => {
+  try {
+    checkCalendar.disabled = true;
+    status.textContent = "Reading your calendar...";
+
+    const config = Account.config();
+    const accessToken = await Account.token();
+
+    const start = new Date();
+    start.setHours(0, 0, 0, 0);
+
+    const end = new Date(start);
+    end.setDate(end.getDate() + 1);
+
+    const response = await fetch(
+      `${config.url}/functions/v1/plan-day`,
+      {
+        method: "POST",
+        headers: {
+          "apikey": config.key,
+          "Authorization": `Bearer ${accessToken}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          action: "calendar_events",
+          timeMin: start.toISOString(),
+          timeMax: end.toISOString()
+        })
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || "Calendar request failed.");
+    }
+
+    status.textContent = result.count
+      ? `${result.count} events found today: ${result.events.slice(0, 3).map(e => e.title).join(", ")}`
+      : "Calendar connected! No events found today.";
+
+  } catch (error) {
+    status.textContent = error.message;
+  } finally {
+    checkCalendar.disabled = false;
+  }
+}, { className: "primary" });
+
+box.append(connect, checkCalendar, status);
+return box;
 }
+
 
 
 // Settings screen

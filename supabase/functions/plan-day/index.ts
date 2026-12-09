@@ -94,6 +94,118 @@ Deno.serve(async (req) => {
       });
     }
 
+
+// ACTION: Read today's Google Calendar events
+if (body.action === "calendar_events") {
+  const composioKey = Deno.env.get("COMPOSIO_API_KEY");
+  const authConfigId = Deno.env.get("COMPOSIO_GOOGLE_AUTH_CONFIG_ID");
+
+  if (!composioKey || !authConfigId) {
+    return json({ error: "Missing Composio configuration." }, 500);
+  }
+
+  const timeMin = Date.parse(body.timeMin);
+  const timeMax = Date.parse(body.timeMax);
+
+  if (
+    !Number.isFinite(timeMin) ||
+    !Number.isFinite(timeMax) ||
+    timeMax <= timeMin ||
+    timeMax - timeMin > 48 * 60 * 60 * 1000
+  ) {
+    return json({ error: "Invalid calendar date range." }, 400);
+  }
+
+  // Find this user's active Google Calendar connection
+  const accountsUrl = new URL(
+    "https://backend.composio.dev/api/v3.1/connected_accounts"
+  );
+
+  accountsUrl.searchParams.set("user_ids", user.id);
+  accountsUrl.searchParams.set("auth_config_ids", authConfigId);
+  accountsUrl.searchParams.set("toolkit_slugs", "googlecalendar");
+  accountsUrl.searchParams.set("statuses", "ACTIVE");
+  accountsUrl.searchParams.set("limit", "10");
+
+  const accountsResponse = await fetch(accountsUrl, {
+    headers: {
+      "x-api-key": composioKey,
+    },
+  });
+
+  const accounts = await accountsResponse.json();
+
+  if (!accountsResponse.ok) {
+    console.error("Composio accounts error:", accounts);
+    return json({ error: "Could not check calendar connection." }, 502);
+  }
+
+  const account = accounts.items?.find(
+    (item: any) =>
+      item.status === "ACTIVE" &&
+      item.toolkit?.slug?.toLowerCase() === "googlecalendar" &&
+      item.auth_config?.id === authConfigId
+  );
+
+  if (!account) {
+    return json({
+      error: "Google Calendar is not connected. Connect it first.",
+    }, 409);
+  }
+
+  // Fetch events through Composio
+  const eventsResponse = await fetch(
+    "https://backend.composio.dev/api/v3.1/tools/execute/GOOGLECALENDAR_EVENTS_LIST",
+    {
+      method: "POST",
+      headers: {
+        "x-api-key": composioKey,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        connected_account_id: account.id,
+        user_id: user.id,
+        arguments: {
+          calendarId: "primary",
+          timeMin: new Date(timeMin).toISOString(),
+          timeMax: new Date(timeMax).toISOString(),
+          singleEvents: true,
+          orderBy: "startTime",
+          maxResults: 100,
+        },
+      }),
+    }
+  );
+
+  const execution = await eventsResponse.json();
+
+  if (!eventsResponse.ok || execution.successful === false || execution.error) {
+    console.error("Calendar events error:", execution);
+    return json({ error: "Could not retrieve calendar events." }, 502);
+  }
+
+  const payload = execution.data?.data ?? execution.data ?? execution;
+  const rawEvents = payload.items ?? [];
+
+  // Return only the event details VAYRO needs
+  const events = rawEvents
+    .filter((event: any) => event.status !== "cancelled")
+    .map((event: any) => ({
+      id: event.id,
+      title: event.summary || "Untitled event",
+      start: event.start?.dateTime || event.start?.date || null,
+      end: event.end?.dateTime || event.end?.date || null,
+      allDay: !!event.start?.date && !event.start?.dateTime,
+    }));
+
+  return json({
+    success: true,
+    count: events.length,
+    events,
+  });
+}
+
+
     // ACTION 2: Generate an AI daily plan
     const hfToken = Deno.env.get("HF_TOKEN");
     const model = Deno.env.get("HF_MODEL");
