@@ -1,186 +1,276 @@
 
-import { createClient } from "npm:@supabase/supabase-js@2";
+'use strict';
 
-const cors = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type",
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
-};
+// Remote save settings
+function syncPanel(redraw) {
+  const info = Sync.info;
+  const box = el('div');
 
-const json = (body: unknown, status = 200) =>
-  new Response(JSON.stringify(body), {
-    status,
-    headers: { ...cors, "Content-Type": "application/json" },
-  });
-
-Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") {
-    return new Response("ok", { headers: cors });
-  }
-
-  try {
-    const url = Deno.env.get("SUPABASE_URL")!;
-    const anonKey = Deno.env.get("SUPABASE_ANON_KEY")!;
-    const token = Deno.env.get("HF_TOKEN")!;
-    const model = Deno.env.get("HF_MODEL")!;
-    const composioKey = Deno.env.get("COMPOSIO_API_KEY");
-
-if (!composioKey) {
-  return json({ error: "Missing Composio API key." }, 500);
-}
-
-    if (!token || !model) {
-      return json({ error: "Missing Hugging Face secrets." }, 500);
-    }
-
-    const asUser = createClient(url, anonKey, {
-      global: {
-        headers: {
-          Authorization: req.headers.get("Authorization") ?? "",
-        },
-      },
-    });
-
-    const { data: { user }, error: authError } =
-      await asUser.auth.getUser();
-
-    if (authError || !user) {
-      return json({ error: "Sign in first." }, 401);
-    }
-
-
-// Read the requested action
-const body = await req.json().catch(() => ({}));
-
-// CONNECT GOOGLE CALENDAR
-if (body.action === "connect_google") {
-  const composioKey = Deno.env.get("COMPOSIO_API_KEY");
-  const authConfigId = Deno.env.get("COMPOSIO_GOOGLE_AUTH_CONFIG_ID");
-
-  if (!composioKey || !authConfigId) {
-    return json({ error: "Missing Composio configuration." }, 500);
-  }
-
-  const response = await fetch(
-    "https://backend.composio.dev/api/v3.1/connected_accounts/link",
-    {
-      method: "POST",
-      headers: {
-        "x-api-key": composioKey,
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        auth_config_id: authConfigId,
-        user_id: user.id
+  if (sandbox) {
+    box.append(
+      el('p', {
+        className: 'muted',
+        textContent: 'Remote save is paused and locked in test mode.'
       })
-    }
-  );
-
-  const result = await response.json();
-
-  if (!response.ok) {
-    console.error("Composio error:", result);
-    return json({ error: "Could not connect Google Calendar." }, 502);
+    );
+    return box;
   }
 
-  return json({
-    redirect_url: result.redirect_url
-  });
+  if (info.code) {
+    const code = el('input', {
+      type: 'password',
+      value: info.code,
+      readOnly: true
+    });
+
+    code.setAttribute('aria-label', 'Sync code');
+
+    box.append(
+      el('p', {
+        className: 'muted',
+        textContent: 'Server: ' + info.url
+      }),
+      code,
+      btn('Show', () => {
+        code.type = code.type === 'password' ? 'text' : 'password';
+      }),
+      btn('Copy', () => navigator.clipboard?.writeText(info.code)),
+      el('p', {
+        className: 'muted',
+        textContent: 'Photos on daily pages stay in this browser and are not remote saved. Use a JSON backup to move them.'
+      }),
+      el('p', {
+        className: 'muted',
+        textContent: 'Keep this code private. Anyone who has it can read and change your notes.'
+      }),
+      el('p', {
+        className: 'muted sync-status',
+        textContent: 'Remote save: ' + info.message
+      }),
+      btn('Save now', () => Sync.now(), {
+        className: 'primary'
+      }),
+      btn('Disconnect', () => {
+        Sync.disconnect();
+        redraw();
+      })
+    );
+  } else {
+    let url = location.protocol.startsWith('http')
+      ? location.origin
+      : 'http://127.0.0.1:3000';
+
+    let code = '';
+
+    box.append(
+      el('div', { className: 'form' },
+        field('Server address', url, v => url = v),
+        field('Sync code (leave empty to make a new one)', '', v => code = v, 'password')
+      ),
+      btn('Turn on remote save', () => {
+        if (!/^https?:\/\//.test(url.trim())) {
+          return alert('The server address must start with http:// or https://');
+        }
+
+        if (code.trim() && code.trim().length < 32) {
+          return alert('A sync code is at least 32 characters.');
+        }
+
+        Sync.connect(url, code.trim() || Sync.newCode());
+        redraw();
+      }, {
+        className: 'primary'
+      }),
+      el('p', {
+        className: 'muted',
+        textContent: 'Needs the Vayro server (see README.md).'
+      })
+    );
+  }
+
+  return box;
 }
 
 
-    const admin = createClient(
-      url,
-      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
-    );
+// Composio and Google Calendar connections
+function connectionsPanel() {
+  const box = el('div', {
+    className: 'account'
+  });
 
-    const day = new Date().toISOString().slice(0, 10);
+  const status = el('p', {
+    className: 'muted',
+    role: 'status',
+    textContent: 'Connect your Google Calendar to let VAYRO plan around your events.'
+  });
 
-    const { data: row } = await admin
-      .from("plan_runs")
-      .select("n")
-      .eq("user_id", user.id)
-      .eq("day", day)
-      .maybeSingle();
-
-    if ((row?.n ?? 0) >= 1) {
-      return json({ error: "One AI plan per day on the free plan." }, 429);
+  const connect = btn('Connect Google Calendar', async () => {
+    if (!Account.signedIn) {
+      status.textContent = 'Please sign in to VAYRO first.';
+      return;
     }
 
-const {
-  tasks = [],
-  events = [],
-  now = "09:00",
-  dayEnd = "18:00",
-} = body;
+    connect.disabled = true;
+    connect.textContent = 'Connecting...';
+    status.textContent = 'Opening Google Calendar connection...';
 
-    if (!Array.isArray(tasks) || tasks.length > 40) {
-      return json({ error: "Invalid tasks." }, 400);
-    }
+    try {
+      const config = Account.config();
+      const accessToken = await Account.token();
 
-    const r = await fetch(
-      "https://router.huggingface.co/v1/chat/completions",
-      {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          model,
-          max_tokens: 1500,
-          temperature: 0.2,
-          messages: [
-            {
-              role: "system",
-              content: `You plan one person's day.
-Schedule tasks between now and dayEnd.
-Never overlap fixed events.
-Prioritize important tasks.
-Leave short breaks.
-Return ONLY valid JSON:
-{"blocks":[{"id":"task id or null","title":"...","start":"HH:MM","end":"HH:MM"}],"note":"one short sentence"}`,
-            },
-            {
-              role: "user",
-              content: JSON.stringify({ now, dayEnd, events, tasks }),
-            },
-          ],
-        }),
+      if (!accessToken) {
+        throw new Error('Please sign in again.');
       }
-    );
 
-    if (!r.ok) {
-      const errorText = await r.text();
-      console.error("Hugging Face error:", errorText);
-      return json({ error: "Hugging Face request failed." }, 502);
+      const response = await fetch(
+        `${config.url}/functions/v1/plan-day`,
+        {
+          method: 'POST',
+          headers: {
+            'apikey': config.key,
+            'Authorization': `Bearer ${accessToken}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            action: 'connect_google'
+          })
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || 'Connection failed.');
+      }
+
+      if (!result.redirect_url) {
+        throw new Error('No connection URL received.');
+      }
+
+      window.location.assign(result.redirect_url);
+
+    } catch (error) {
+      status.textContent = error.message;
+      connect.disabled = false;
+      connect.textContent = 'Try again';
     }
+  }, {
+    className: 'primary'
+  });
 
-    const result = await r.json();
-    const text = result.choices?.[0]?.message?.content ?? "";
+  box.append(connect, status);
 
-    const cleaned = text
-      .replace(/^```(?:json)?\s*/i, "")
-      .replace(/\s*```$/, "")
-      .trim();
+  return box;
+}
 
-    const plan = JSON.parse(cleaned);
 
-    if (!Array.isArray(plan.blocks)) {
-      return json({ error: "Invalid AI plan format." }, 502);
-    }
+// Settings screen
+let themesOpen = false;
 
-    await admin.from("plan_runs").upsert({
-      user_id: user.id,
-      day,
-      n: (row?.n ?? 0) + 1,
-    });
+function settings(m) {
+  const s = state.settings;
 
-    return json(plan);
+  m.append(
+    el('h1', {
+      textContent: 'Settings'
+    }),
 
-  } catch (error) {
-    console.error("Plan function error:", error);
-    return json({ error: "Something went wrong creating your plan." }, 500);
-  }
-});
+    el('h3', {
+      textContent: 'Customize'
+    }),
+
+    el('p', {
+      className: 'muted',
+      textContent: 'Show only what you use. Hiding a section keeps everything in it.'
+    }),
+
+    sectionPicker(render),
+
+    el('details', {
+      open: themesOpen,
+      ontoggle() {
+        themesOpen = this.open;
+      }
+    },
+      el('summary', {
+        textContent: 'Theme and look: ' + s.theme
+      }),
+      themeGrid(render),
+      lookControls(render)
+    ),
+
+    // Personal settings
+    el('h3', {
+      textContent: 'You'
+    }),
+
+    field('Your name', s.userName, v => {
+      s.userName = v;
+      save();
+    }),
+
+    ' ',
+
+    choose(
+      'Offer day wrap-up from',
+      [
+        ['16', '4 PM'],
+        ['18', '6 PM'],
+        ['20', '8 PM'],
+        ['22', '10 PM']
+      ],
+      s.dayEnd,
+      v => {
+        s.dayEnd = v;
+        save();
+      }
+    ),
+
+    el('p', {},
+      check(
+        'Open straight into my last page',
+        s.straight,
+        v => {
+          s.straight = v;
+          save();
+        }
+      )
+    ),
+
+    // Connections
+    el('h3', {
+      textContent: 'Connections'
+    }),
+
+    connectionsPanel(),
+
+    // Remote save
+    el('h3', {
+      textContent: 'Remote save'
+    }),
+
+    syncPanel(render),
+
+    // Backup
+    el('h3', {
+      textContent: 'Backup'
+    }),
+
+    el('div', {
+      className: 'form'
+    },
+      btn('Export backup (JSON)', exportJSON, {
+        className: 'primary'
+      }),
+      btn('Export notes (Markdown)', exportMarkdown)
+    ),
+
+    el('p', {},
+      importButton()
+    ),
+
+    btn('Run setup again', () => onboard(1)),
+    ' ',
+    btn('Admin', () => go('admin'))
+  );
+}
