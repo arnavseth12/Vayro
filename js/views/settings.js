@@ -109,10 +109,9 @@ function syncPanel(redraw) {
 
 
 // Google Calendar connections through Composio
+
 function connectionsPanel() {
-  const box = el('div', {
-    className: 'account'
-  });
+  const box = el('div', { className: 'account' });
 
   const status = el('p', {
     className: 'muted',
@@ -126,9 +125,20 @@ function connectionsPanel() {
       return;
     }
 
+    // Open the new tab immediately to avoid popup blockers.
+    const authTab = window.open('about:blank', '_blank');
+
+    if (!authTab) {
+      status.textContent = 'Popup blocked. Please allow popups for VAYRO and try again.';
+      return;
+    }
+
+    // Prevent the new page from controlling the original tab.
+    authTab.opener = null;
+
     connect.disabled = true;
     connect.textContent = 'Connecting...';
-    status.textContent = 'Opening Google Calendar connection...';
+    status.textContent = 'Preparing Google Calendar connection...';
 
     try {
       const config = Account.config();
@@ -142,13 +152,11 @@ function connectionsPanel() {
         `${config.url}/functions/v1/plan-day`,
         {
           method: 'POST',
-
           headers: {
             'apikey': config.key,
             'Authorization': `Bearer ${accessToken}`,
             'Content-Type': 'application/json'
           },
-
           body: JSON.stringify({
             action: 'connect_google'
           })
@@ -158,19 +166,24 @@ function connectionsPanel() {
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(
-          result.error || 'Connection failed.'
-        );
+        throw new Error(result.error || 'Connection failed.');
       }
 
       if (!result.redirect_url) {
         throw new Error('No connection URL received.');
       }
 
-      window.location.assign(result.redirect_url);
+      // Send the new tab to Google's authorization flow.
+      authTab.location.replace(result.redirect_url);
+
+      status.textContent = 'Google Calendar authorization opened in a new tab.';
 
     } catch (error) {
       console.error('Google Calendar connection error:', error);
+
+      if (!authTab.closed) {
+        authTab.close();
+      }
 
       status.textContent = error.message;
       connect.disabled = false;
@@ -181,10 +194,7 @@ function connectionsPanel() {
     className: 'primary'
   });
 
-  box.append(
-    connect,
-    status
-  );
+  box.append(connect, status);
 
   return box;
 }
