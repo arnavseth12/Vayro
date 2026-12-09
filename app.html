@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vayro</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#fffaf0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vayro">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/editor.css">
+<link rel="stylesheet" href="css/views.css">
+<link rel="stylesheet" href="css/planner.css">
+<link rel="stylesheet" href="css/onboarding.css">
+<link rel="stylesheet" href="css/look.css">
+<link rel="stylesheet" href="css/typewriter.css">
+<link rel="stylesheet" href="css/account.css">
+<link rel="stylesheet" href="css/start.css">
+<link rel="stylesheet" href="css/polish.css">
+<link rel="stylesheet" href="css/menu.css">
+<link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+<aside id="side" aria-label="Sidebar"></aside>
+<main id="main"></main>
+<script src="js/data/themes.js"></script>
+<script src="js/data/templates.js"></script>
+<script src="js/data/typewriter-layout.js"></script>
+<script src="js/core/util.js"></script>
+<script src="js/core/state.js"></script>
+<script src="js/ui/icons.js"></script>
+<script src="js/config.js"></script>
+<script src="js/data/founder.js"></script>
+<script src="js/features/account.js"></script>
+<script src="script.js"></script>
+<script src="js/ui/theme.js"></script>
+<script src="js/ui/sidebar.js"></script>
+<script src="js/ui/menu.js"></script>
+<script src="js/ui/palette.js"></script>
+<script src="js/editor/commands.js"></script>
+<script src="js/editor/editor.js"></script>
+<script src="js/features/sections.js"></script>
+<script src="js/features/classes.js"></script>
+<script src="js/features/backup.js"></script>
+<script src="js/features/photos.js"></script>
+<script src="js/features/typesound.js"></script>
+<script src="js/features/planner.js"></script>
+<script src="js/admin/auth.js"></script>
+<script src="js/admin/testmode.js"></script>
+<script src="js/features/reminders.js"></script>
+<script src="js/features/checklist.js"></script>
+<script src="js/features/goals.js"></script>
+<script src="js/features/routines.js"></script>
+<script src="js/ui/parts.js"></script>
+<script src="js/ui/capture.js"></script>
+<script src="js/views/today.js"></script>
+<script src="js/views/inbox.js"></script>
+<script src="js/views/week.js"></script>
+<script src="js/views/habits.js"></script>
+<script src="js/views/planner.js"></script>
+<script src="js/views/goals.js"></script>
+<script src="js/views/areas.js"></script>
+<script src="js/views/reset.js"></script>
+<script src="js/views/page.js"></script>
+<script src="js/views/calendar.js"></script>
+<script src="js/views/community.js"></script>
+<script src="js/views/typewriter.js"></script>
+<script src="js/views/journal.js"></script>
+<script src="js/views/settings.js"></script>
+<script src="js/views/account.js"></script>
+<script src="js/views/admin.js"></script>
+<script src="js/onboarding/steps.js"></script>
+<script src="js/onboarding/onboarding.js"></script>
+<script src="js/main.js"></script>
+<script src="js/pwa.js"></script>
+<script>
+// Tells the landing page (index.html) whether someone is signed in, so signed-in people skip it.
+(function(){var f=function(){try{localStorage.setItem('vayro-account',typeof Account!=='undefined'&&Account.signedIn?'1':'0')}catch(e){}};f();setInterval(f,3000);addEventListener('pagehide',f);document.addEventListener('visibilitychange',f)})();
+
+// Links from the landing page: app.html?auth=up opens sign up, ?auth=in opens log in.
+(function(){
+  var m=(location.search.match(/[?&]auth=(in|up)/)||[])[1];
+  if(!m)return;
+  history.replaceState(null,'',location.pathname);
+  setTimeout(function(){
+    if(typeof Account==='undefined'||Account.signedIn||!Account.configured())return;
+    // A brand-new visitor already gets the welcome screen with sign-up. Use that one.
+    var gateEl=document.querySelector('.overlay[data-gate]');
+    if(gateEl){
+      if(m==='in'){var t=[].find.call(gateEl.querySelectorAll('.chips button'),function(b){return b.textContent==='Sign in'});if(t)t.click()}
+      return;
+    }
+    var scrim=el('div',{className:'auth-scrim'});
+    var close=function(){scrim.remove();removeEventListener('keydown',esc)};
+    var esc=function(e){if(e.key==='Escape')close()};
+    var x=btn('\u00d7',close,{className:'auth-x'});x.setAttribute('aria-label','Close');
+    // The form has its own Create account / Sign in tabs and finishes sign-in itself, so this card only closes.
+    var card=el('div',{className:'auth-card',role:'dialog'},x,
+      el('h1',{textContent:'Your Vayro account'}),
+      el('p',{className:'lead',textContent:'Free. Saves your planner online and opens it on any device.'}),
+      authForm({mode:m,split:true,onChange:close}),
+      el('div',{className:'auth-switch'},btn('Continue without an account',close)));
+    card.setAttribute('aria-modal','true');card.setAttribute('aria-label','Your Vayro account');
+    scrim.append(card);
+    scrim.addEventListener('mousedown',function(e){if(e.target===scrim)close()});
+    addEventListener('keydown',esc);
+    document.body.appendChild(scrim);
+    var first=card.querySelector('input');if(first)first.focus();
+  },300);
+})();
+</script>
+</body>
+</html>

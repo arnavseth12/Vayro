@@ -3,81 +3,226 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Vayro</title>
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#fffaf0">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Vayro">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>Vayro: your day, arranged</title>
+<meta name="description" content="Vayro is a calm daily planner. Next, it will connect to your apps and arrange your day so there is time for everything. Free to start.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Vayro: your day, arranged">
+<meta property="og:description" content="A calm daily planner that is learning to arrange your day for you. Free to start.">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
-<link rel="stylesheet" href="css/tokens.css">
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/layout.css">
-<link rel="stylesheet" href="css/editor.css">
-<link rel="stylesheet" href="css/views.css">
-<link rel="stylesheet" href="css/planner.css">
-<link rel="stylesheet" href="css/onboarding.css">
-<link rel="stylesheet" href="css/look.css">
-<link rel="stylesheet" href="css/typewriter.css">
-<link rel="stylesheet" href="css/account.css">
-<link rel="stylesheet" href="css/start.css">
-<link rel="stylesheet" href="css/polish.css">
-<link rel="stylesheet" href="css/menu.css">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="landing/landing.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<aside id="side" aria-label="Sidebar"></aside>
-<main id="main"></main>
-<script src="js/data/themes.js"></script>
-<script src="js/data/templates.js"></script>
-<script src="js/data/typewriter-layout.js"></script>
-<script src="js/core/util.js"></script>
-<script src="js/core/state.js"></script>
-<script src="js/ui/icons.js"></script>
-<script src="js/config.js"></script>
-<script src="js/data/founder.js"></script>
-<script src="js/features/account.js"></script>
-<script src="script.js"></script>
-<script src="js/ui/theme.js"></script>
-<script src="js/ui/sidebar.js"></script>
-<script src="js/ui/menu.js"></script>
-<script src="js/ui/palette.js"></script>
-<script src="js/editor/commands.js"></script>
-<script src="js/editor/editor.js"></script>
-<script src="js/features/sections.js"></script>
-<script src="js/features/classes.js"></script>
-<script src="js/features/backup.js"></script>
-<script src="js/features/photos.js"></script>
-<script src="js/features/typesound.js"></script>
-<script src="js/features/planner.js"></script>
-<script src="js/admin/auth.js"></script>
-<script src="js/admin/testmode.js"></script>
-<script src="js/features/reminders.js"></script>
-<script src="js/features/checklist.js"></script>
-<script src="js/features/goals.js"></script>
-<script src="js/features/routines.js"></script>
-<script src="js/ui/parts.js"></script>
-<script src="js/ui/capture.js"></script>
-<script src="js/views/today.js"></script>
-<script src="js/views/inbox.js"></script>
-<script src="js/views/week.js"></script>
-<script src="js/views/habits.js"></script>
-<script src="js/views/planner.js"></script>
-<script src="js/views/goals.js"></script>
-<script src="js/views/areas.js"></script>
-<script src="js/views/reset.js"></script>
-<script src="js/views/page.js"></script>
-<script src="js/views/calendar.js"></script>
-<script src="js/views/community.js"></script>
-<script src="js/views/typewriter.js"></script>
-<script src="js/views/journal.js"></script>
-<script src="js/views/settings.js"></script>
-<script src="js/views/account.js"></script>
-<script src="js/views/admin.js"></script>
-<script src="js/onboarding/steps.js"></script>
-<script src="js/onboarding/onboarding.js"></script>
-<script src="js/main.js"></script>
-<script src="js/pwa.js"></script>
+
+<header class="top" id="top">
+  <div class="bar">
+    <a class="logo" href="./" aria-label="Vayro home">Vayro</a>
+    <nav class="links" aria-label="Main">
+      <a href="#today">Planner</a>
+      <a href="#ai">AI planning</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="cta-row">
+      <a class="btn quiet" href="app.html?auth=in">Log in</a>
+      <a class="btn solid" href="app.html?auth=up">Get Vayro free</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- hero -->
+  <section class="hero">
+    <img class="hero-bg" src="landing/img/hero.webp" width="1536" height="1024" alt="" fetchpriority="high">
+    <div class="hero-in">
+      <p class="pill">The planner is live. AI planning is coming next.</p>
+      <h1>Your day, arranged for you.</h1>
+      <p class="lead">Vayro is a calm daily planner today. Next, it will look across the apps you use and fit everything into one day, so there is time for all of it.</p>
+      <div class="cta-row center">
+        <a class="btn solid big" href="app.html?auth=up">Get Vayro free</a>
+        <a class="btn line big" href="#ai">See what is coming</a>
+      </div>
+      <p class="fine">Free. Create an account to save your planner online.</p>
+    </div>
+    <figure class="shot">
+      <img src="landing/img/vayro-today.png" width="1070" height="730" alt="The Vayro Today page with a top three list, a daily habit button and quick capture">
+    </figure>
+  </section>
+
+  <!-- what works today -->
+  <section class="section" id="today">
+    <div class="head reveal">
+      <p class="kicker">What you can use today</p>
+      <h2>A planner that keeps the day small.</h2>
+      <p class="sub">Pick what matters, capture the rest, and let the week sort itself out. Everything below is in the app now.</p>
+    </div>
+
+    <div class="cards">
+      <article class="card c-amber reveal">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></span>
+        <h3>Today</h3>
+        <p>Choose your top three. Add a few daily habits. Everything else can wait.</p>
+      </article>
+      <article class="card c-sky reveal">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+        <h3>Week</h3>
+        <p>See the week at a glance. At the end of the day, move what is left to tomorrow.</p>
+      </article>
+      <article class="card c-sage reveal">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l2 3h4l2-3h5"/></svg></span>
+        <h3>Quick capture</h3>
+        <p>Press C anywhere to save a thought. Sort it from the inbox when you have a minute.</p>
+      </article>
+      <article class="card c-rose reveal">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11V9a3 3 0 013-3h12M16 3l3 3-3 3M20 13v2a3 3 0 01-3 3H5M8 21l-3-3 3-3"/></svg></span>
+        <h3>Habits, goals and a weekly reset</h3>
+        <p>Track small daily habits, keep bigger goals in view, and close each week with a short reset.</p>
+      </article>
+      <article class="card c-lav reveal">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5"/></svg></span>
+        <h3>Notes</h3>
+        <p>Pages and folders you can drag into order, with favorites for the ones you open every day.</p>
+      </article>
+      <article class="card c-sand reveal">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 9V3h10v6M4 9h16l1.5 11h-19zM7 13h.1M12 13h.1M17 13h.1M8 17h8"/></svg></span>
+        <h3>A daily page on a typewriter</h3>
+        <p>Write about your day. There is no backspace, so it is just you and your thoughts. Saved pages collect in a gallery.</p>
+      </article>
+    </div>
+
+    <div class="themes reveal">
+      <div>
+        <h3>25 themes, so it feels like yours.</h3>
+        <p>Paper, Lamplight, Sage, Ocean and more. Plus High Contrast, Low Blue Light and Easy Read themes for comfortable reading.</p>
+      </div>
+      <ul class="swatches" aria-label="A few of the themes">
+        <li style="--b:oklch(0.975 0.022 82);--t:oklch(0.300 0.035 58);--a:oklch(0.540 0.150 40)">Paper</li>
+        <li style="--b:oklch(0.971 0.010 131);--t:oklch(0.303 0.039 135);--a:oklch(0.536 0.109 137)">Sage</li>
+        <li style="--b:oklch(0.981 0.010 239);--t:oklch(0.314 0.053 244);--a:oklch(0.548 0.127 244)">Sky</li>
+        <li style="--b:oklch(0.978 0.011 3);--t:oklch(0.310 0.050 2);--a:oklch(0.545 0.161 5)">Sakura</li>
+        <li style="--b:oklch(0.235 0.022 60);--t:oklch(0.930 0.025 82);--a:oklch(0.780 0.130 70)">Lamplight</li>
+        <li style="--b:oklch(0.190 0.037 275);--t:oklch(0.925 0.022 280);--a:oklch(0.710 0.166 292)">Midnight</li>
+        <li style="--b:oklch(0.230 0.040 242);--t:oklch(0.944 0.024 217);--a:oklch(0.756 0.116 190)">Ocean</li>
+        <li style="--b:oklch(0.228 0.025 159);--t:oklch(0.935 0.023 152);--a:oklch(0.767 0.116 145)">Forest</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- AI -->
+  <section class="section" id="ai">
+    <div class="panel reveal">
+      <div class="panel-text">
+        <p class="pill warm">Coming soon</p>
+        <h2>Connect your apps. Get a day that fits.</h2>
+        <p class="sub">The planner is the base. The next thing we are building is a simple AI that reads across your apps and arranges the day for you.</p>
+        <ol class="steps">
+          <li><span class="n">1</span><div><h3>Connect</h3><p>Link the calendar and task apps you already use.</p></div></li>
+          <li><span class="n">2</span><div><h3>Arrange</h3><p>Vayro looks across all of them and builds one day with time for everything.</p></div></li>
+          <li><span class="n">3</span><div><h3>Stay current</h3><p>It re-checks on a schedule. When something new comes up, it finds time for it and puts it in.</p></div></li>
+        </ol>
+        <p class="fine">Not live yet. Start with the free planner and you will be first in line when it opens.</p>
+      </div>
+      <img class="panel-img" src="landing/img/meadow-path.webp" width="1536" height="1024" alt="A winding dirt path across green hills toward a setting sun" loading="lazy">
+    </div>
+  </section>
+
+  <!-- pricing -->
+  <section class="section" id="pricing">
+    <div class="head reveal">
+      <p class="kicker">Pricing</p>
+      <h2>Free to start. Pay when you want more.</h2>
+      <p class="sub">The planner is free today and nothing is billed yet. This is the plan for when AI planning opens.</p>
+    </div>
+    <div class="plans">
+      <article class="plan reveal">
+        <h3>Free</h3>
+        <p class="price"><span>$0</span> / month</p>
+        <p class="plan-note">The whole planner, and one AI plan a day.</p>
+        <ul>
+          <li>Today, Week, Inbox, Habits, Goals and Notes</li>
+          <li>The daily typewriter page and all 25 themes</li>
+          <li>Optional account to save online and use on any device</li>
+          <li>AI plans your day once a day <em>(coming soon)</em></li>
+        </ul>
+        <a class="btn line wide" href="app.html?auth=up">Get started free</a>
+      </article>
+      <article class="plan hot reveal">
+        <p class="tag">For days that keep changing</p>
+        <h3>Plus</h3>
+        <p class="price"><span>$9</span> / month</p>
+        <p class="plan-note">An AI plan that keeps up with you.</p>
+        <ul>
+          <li>Everything in Free</li>
+          <li>AI re-plans your day every 45 minutes <em>(coming soon)</em></li>
+          <li>New things get fitted in as they come up <em>(coming soon)</em></li>
+        </ul>
+        <a class="btn solid wide" href="app.html?auth=up">Start free now</a>
+        <p class="fine">Plus opens when AI planning launches.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- faq -->
+  <section class="section narrow" id="faq">
+    <div class="head reveal">
+      <h2>Questions</h2>
+    </div>
+    <div class="faq reveal">
+      <details>
+        <summary>What can I use right now?</summary>
+        <p>The planner: Today, Week, Inbox, Habits, Goals, a weekly reset, Notes and the daily typewriter page. It is free.</p>
+      </details>
+      <details>
+        <summary>Is the AI planner available?</summary>
+        <p>Not yet. It is the next thing we are building, and there is no release date. The pricing above is the plan for it, and nothing is billed today.</p>
+      </details>
+      <details>
+        <summary>Do I need an account?</summary>
+        <p>No. You can start right away and Vayro saves on your device. A free account saves your planner online and opens it on any device.</p>
+      </details>
+      <details>
+        <summary>Which apps will it connect to?</summary>
+        <p>The list is not final. It starts with calendar and task apps. You will choose what to connect.</p>
+      </details>
+      <details>
+        <summary>What happens if I already have an account?</summary>
+        <p>You will see this page too. The buttons change to Open Vayro, and one click takes you to your planner.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- closing -->
+  <section class="section">
+    <div class="closing reveal">
+      <img src="landing/img/lone-tree.webp" width="1536" height="1024" alt="A single tree on a grassy hill under a bright sky" loading="lazy">
+      <div class="closing-text">
+        <h2>Plan today in a minute.</h2>
+        <p>Add up to three things that matter, then check one off.</p>
+        <a class="btn solid big" href="app.html?auth=up">Get Vayro free</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <a class="logo" href="./">Vayro</a>
+    <nav aria-label="Footer">
+      <a href="#today">Planner</a>
+      <a href="#ai">AI planning</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="app.html">Open the app</a>
+    </nav>
+    <p>© 2026 Vayro</p>
+  </div>
+</footer>
+
+<script src="landing/landing.js"></script>
 </body>
 </html>

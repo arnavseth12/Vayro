@@ -85,6 +85,8 @@ function renderSide(){
   s.append(el('div',{className:'foot'},ibtn('search','Search',palette,{title:'Ctrl or Command + K'}),ibtn('settings','Settings',()=>go('settings'),{className:view.name==='settings'||view.name==='admin'?'on':''})));
   s.append(el('div',{className:'version',textContent:'Vayro '+APP_VERSION}));
   if(Account.configured()&&!Account.signedIn&&!sandbox)s.append(btn('Sign in or create account',accountDialog,{className:'muted signin'}));
+  // Signed in: one tap to the account panel, where Sign out and Delete my account live.
+  if(Account.signedIn&&!sandbox)s.append(ibtn('people',Account.user?.email||'Account',accountDialog,{className:'navlink',title:'Account, sign out and delete'}));
   if(Sync.info.mode)s.append(el('div',{className:'muted sync-status',textContent:'Remote save: '+Sync.info.message}));
   const inner=el('div',{className:'side-scroll'},...s.childNodes);
   s.replaceChildren(inner);inner.scrollTop=scrolled;

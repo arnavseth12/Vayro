@@ -44,7 +44,15 @@ const inkLine=(w,text)=>w.append(el('p',{className:'muted',textContent:text}));
 const STEPS=[
 {name:'Welcome',draw(w,redraw){
   heading(w,'Plan today in a minute.','Vayro is a calm daily planner. A few questions, and it is set up for you.');
-  w.append(miniToday(),el('h3',{textContent:'What should we call you?'}),field('Your first name (optional)',state.settings.userName,v=>{state.settings.userName=v;save()}),
+  // Appears as soon as a name is typed and moves on to the next step.
+  const go=btn('Continue',()=>{
+    // Go straight to the next step with the same onboard(step) call the account code uses.
+    const next=STEPS.findIndex(x=>x.name==='Welcome')+1;
+    state.settings.step=next;save();onboard(next);
+  },{className:'primary'});
+  go.hidden=!state.settings.userName.trim();
+  w.append(miniToday(),el('h3',{textContent:'What should we call you?'}),field('Your first name (optional)',state.settings.userName,v=>{state.settings.userName=v;save();go.hidden=!v.trim()}),
+    el('div',{className:'form'},go),
     ...(sandbox?[el('p',{className:'muted',textContent:'Import and sign-in are hidden in test mode.'})]:[el('details',{},el('summary',{textContent:'I already use Vayro'}),el('h3',{textContent:'Sign in'}),authForm({mode:'in',onChange:redraw}),el('h3',{textContent:'Or bring a backup'}),el('p',{},importButton()),
       el('details',{},el('summary',{textContent:'Advanced: my own server'}),syncPanel(redraw)))]));
 }},

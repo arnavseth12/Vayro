@@ -89,18 +89,24 @@ function authForm({mode='up',onChange=()=>{},split=false}={}){
   return box;
 }
 
+// After signing out or deleting the account, go back to the landing page. The flag tells it nobody is signed in.
+function leaveToLanding(){
+  try{localStorage.setItem('vayro-account','0')}catch(e){}
+  location.href='./';
+}
+
 function accountPanel(onChange=()=>{}){
   const u=Account.user, info=Sync.info, box=el('div',{className:'soft account'});
   const how=u.provider&&u.provider!=='email'?(Account.PROVIDER_NAMES[u.provider]||u.provider):'email and password';
   box.append(el('h3',{textContent:'Signed in'}),el('p',{textContent:u.email||'Your account'}),el('p',{className:'muted',textContent:'Signed in with '+how+'.'}),
     el('p',{className:'muted sync-status',textContent:'Online save: '+(info.mode==='cloud'?info.message:'starting…')}),
     el('p',{className:'muted',textContent:'Notes, tasks and daily pages save to your account. Photos stay in this browser for now. Use a JSON backup to move them.'}));
-  const out=btn('Sign out',async()=>{await Account.signOut();onChange()});
+  const out=btn('Sign out',async()=>{await Account.signOut();leaveToLanding()});
   box.append(el('div',{className:'chips'},btn('Save now',()=>Sync.now(),{className:'primary'}),
     ...((u.provider||'email')==='email'?[btn('Change password',()=>passwordDialog())]:[]),out,
     btn('Delete my account…',async()=>{
       if(prompt('This permanently deletes your account and the notes saved online. Notes already in this browser stay here.\n\nType DELETE to continue.')!=='DELETE')return;
-      try{await Account.deleteAccount();Sync.disconnect({forget:true});toast('Your account was deleted.');onChange()}
+      try{await Account.deleteAccount();Sync.disconnect({forget:true});leaveToLanding()}
       catch(e){alert('Could not delete the account: '+e.message)}
     })));
   return box;

@@ -8,4 +8,5 @@
 .mock{border:1px solid var(--line);border-radius:var(--r-md);padding:16px;background:var(--side)}
 .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;font-size:12px;margin:12px 0}
 .week>div{border:1px solid var(--line);border-radius:var(--r-md);padding:4px;min-height:60px;overflow:hidden}
-.nav{display:flex;gap:8px;margin-top:24px}
+/* Back and Next stay pinned to the bottom of the screen, so they can never scroll out of reach. */
+.nav{display:flex;gap:8px;margin-top:24px;position:sticky;bottom:0;z-index:3;padding:16px 0 max(16px,env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 70%,transparent)}
