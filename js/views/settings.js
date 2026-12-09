@@ -20,6 +20,76 @@ function syncPanel(redraw){
   }
   return box;
 }
+
+
+function connectionsPanel() {
+  const box = el('div', { className: 'account' });
+
+  const status = el('p', {
+    className: 'muted',
+    role: 'status',
+    textContent: 'Connect your Google Calendar to let VAYRO plan around your events.'
+  });
+
+  el('h3', { textContent: 'Connections' }),
+connectionsPanel(),
+
+  const connect = btn('Connect Google Calendar', async () => {
+    if (!Account.signedIn) {
+      status.textContent = 'Please sign in to VAYRO first.';
+      return;
+    }
+
+    connect.disabled = true;
+    connect.textContent = 'Connecting...';
+
+    try {
+      const config = Account.config();
+      const accessToken = await Account.token();
+
+      const response = await fetch(
+        `${config.url}/functions/v1/plan-day`,
+        {
+          method: 'POST',
+          headers: {
+            'apikey': config.key,
+            'Authorization': `Bearer ${accessToken}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            action: 'connect_google'
+          })
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || 'Connection failed.');
+      }
+
+      if (!result.redirect_url) {
+        throw new Error('No connection URL received.');
+      }
+
+      window.location.assign(result.redirect_url);
+
+    } catch (error) {
+      status.textContent = error.message;
+      connect.disabled = false;
+      connect.textContent = 'Try again';
+    }
+  }, { className: 'primary' });
+
+  box.append(
+    connect,
+    status
+  );
+
+  return box;
+}
+
+
 let themesOpen=false;
 function settings(m){
   const s=state.settings;
