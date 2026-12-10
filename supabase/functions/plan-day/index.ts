@@ -14,7 +14,7 @@ const json = (body: unknown, status = 200) =>
     headers: { ...cors, "Content-Type": "application/json" },
   });
 
-const LIMIT = 1;
+const LIMIT = 2;
 
 async function findGoogleCalendarAccount(
   composioKey: string,
@@ -432,6 +432,17 @@ Deno.serve(async (req) => {
       return json({ error: "Invalid planner time range." }, 400);
     }
 
+    // Do not spend an AI request when the planning window has ended.
+if (String(now) >= String(dayEnd)) {
+  return json({
+    blocks: [],
+    note:
+      `Your configured day ends at ${dayEnd}. ` +
+      "There is no time remaining in today's planning window. " +
+      "Update your day-end time in VAYRO Settings to plan later."
+  });
+}
+
     const adminKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
 
     if (!adminKey) {
@@ -579,6 +590,23 @@ Rules:
     if (!validBlocks) {
       return json({ error: "The AI returned invalid schedule times." }, 502);
     }
+
+    // Empty plans should not consume the daily AI allowance.
+if (plan.blocks.length === 0) {
+  const note =
+    typeof plan.note === "string" && plan.note.trim()
+      ? plan.note.trim()
+      : tasks.length > 0
+        ? "I couldn't fit any tasks into the remaining planning window. Your tasks have not been changed."
+        : events.length > 0
+          ? "Your calendar has commitments, but there are no unfinished tasks to arrange."
+          : "There are no unfinished tasks or calendar events to schedule yet. Add an item and try again.";
+
+  return json({
+    blocks: [],
+    note
+  });
+}
 
     // Save the user's daily AI usage.
     const { error: saveError } = await admin

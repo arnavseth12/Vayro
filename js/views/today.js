@@ -68,18 +68,84 @@ function dayArc(now) {
   return arc;
 }
 
+
 // -----------------------------------------------------------------------------
 // AI Daily Overview
 // -----------------------------------------------------------------------------
 
-let dailyOverviewState = {
-  date: '',
-  plan: null,
-  loading: false,
-  error: '',
-  calendarNotice: '',
-  applied: false
-};
+const DAILY_OVERVIEW_STORAGE_KEY = 'vayro-daily-overview-v1';
+
+function emptyDailyOverviewState(date = '') {
+  return {
+    date,
+    plan: null,
+    loading: false,
+    error: '',
+    calendarNotice: '',
+    applied: false,
+    taskCount: 0,
+    eventCount: 0,
+    calendarItems: [],
+    windowClosed: false
+  };
+}
+
+function restoreDailyOverviewState(date) {
+  const empty = emptyDailyOverviewState(date);
+
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem(DAILY_OVERVIEW_STORAGE_KEY) || 'null'
+    );
+
+    if (
+      !saved ||
+      saved.date !== date ||
+      !saved.plan ||
+      !Array.isArray(saved.plan.blocks)
+    ) {
+      return empty;
+    }
+
+    return {
+      ...empty,
+      ...saved,
+      date,
+      loading: false,
+      error: '',
+      calendarItems: Array.isArray(saved.calendarItems)
+        ? saved.calendarItems
+        : []
+    };
+  } catch (error) {
+    console.warn('Could not restore Daily Overview:', error);
+    return empty;
+  }
+}
+
+function persistDailyOverviewState() {
+  if (!dailyOverviewState.plan) return;
+
+  try {
+    localStorage.setItem(
+      DAILY_OVERVIEW_STORAGE_KEY,
+      JSON.stringify({
+        date: dailyOverviewState.date,
+        plan: dailyOverviewState.plan,
+        applied: dailyOverviewState.applied,
+        taskCount: dailyOverviewState.taskCount,
+        eventCount: dailyOverviewState.eventCount,
+        calendarItems: dailyOverviewState.calendarItems,
+        windowClosed: dailyOverviewState.windowClosed,
+        calendarNotice: dailyOverviewState.calendarNotice
+      })
+    );
+  } catch (error) {
+    console.warn('Could not save Daily Overview:', error);
+  }
+}
+
+let dailyOverviewState = emptyDailyOverviewState();
 
 async function callPlanDay(config, accessToken, body) {
   const response = await fetch(
@@ -101,6 +167,7 @@ async function callPlanDay(config, accessToken, body) {
     const error = new Error(
       result.error || `Request failed (${response.status}).`
     );
+
     error.status = response.status;
     throw error;
   }
@@ -122,14 +189,8 @@ function localEventForAI(event, key) {
 async function generateDailyOverview(key) {
   if (dailyOverviewState.loading) return;
 
-  dailyOverviewState = {
-    date: key,
-    plan: null,
-    loading: true,
-    error: '',
-    calendarNotice: '',
-    applied: false
-  };
+  dailyOverviewState = emptyDailyOverviewState(key);
+  dailyOverviewState.loading = true;
 
   render();
 
@@ -145,10 +206,10 @@ async function generateDailyOverview(key) {
       throw new Error('Please sign in again.');
     }
 
-    // Fetch this day's Google Calendar events. Local planner data remains usable
-    // even when Google Calendar isn't connected or temporarily unavailable.
+    // Get today's Google Calendar events.
     const start = fromKey(key);
     start.setHours(0, 0, 0, 0);
+
     const end = addDays(start, 1);
     end.setHours(0, 0, 0, 0);
 
@@ -173,15 +234,15 @@ async function generateDailyOverview(key) {
       if (error.status === 401) throw error;
 
       dailyOverviewState.calendarNotice =
-        'Google Calendar could not be read. Your VAYRO events and tasks will still be used.';
+        'Google Calendar could not be read. VAYRO will still use your local tasks and events.';
     }
 
-    // Get local events and classes for the selected day.
+    // Read VAYRO events and classes.
     const localEvents = eventsOn(fromKey(key)).map(event =>
       localEventForAI(event, key)
     );
 
-    // If a Google event was created from VAYRO, avoid sending it twice.
+    // Avoid duplicating events created through VAYRO.
     const linkedGoogleIds = new Set(
       state.events
         .map(event => event.googleCalendarId)
@@ -204,10 +265,12 @@ async function generateDailyOverview(key) {
       ...uniqueGoogleEvents
     ].slice(0, 100);
 
-    // Include unfinished tasks due today, overdue, or without a date.
-    // Tasks dated later than today are not moved into today's plan.
+    // Find unfinished tasks due today, overdue, or undated.
     const candidates = allItems()
-      .filter(item => !item.done && (!item.date || item.date <= key))
+      .filter(item =>
+        !item.done &&
+        (!item.date || item.date <= key)
+      )
       .sort((a, b) =>
         Number(!!b.top) - Number(!!a.top) ||
         (a.date || '9999').localeCompare(b.date || '9999')
@@ -215,18 +278,23 @@ async function generateDailyOverview(key) {
       .slice(0, 40);
 
     const tasks = candidates.map(item => ({
-      id: item.id,
-      title: item.title,
+      id: String(item.id),
+      title: String(item.title || 'Untitled task'),
       date: item.date || null,
       time: item.time || '',
       fixedTime: !!item.time,
       top: !!item.top,
       goal: item.goalId
-        ? state.goals.find(g => g.id === item.goalId)?.title || ''
+        ? state.goals.find(goal => goal.id === item.goalId)?.title || ''
         : ''
     }));
 
+    dailyOverviewState.taskCount = tasks.length;
+    dailyOverviewState.eventCount = events.length;
+    dailyOverviewState.calendarItems = events;
+
     const current = new Date();
+
     const now =
       `${String(current.getHours()).padStart(2, '0')}:` +
       `${String(current.getMinutes()).padStart(2, '0')}`;
@@ -234,6 +302,23 @@ async function generateDailyOverview(key) {
     const dayEnd =
       `${String(state.settings.dayEnd || '18').padStart(2, '0')}:00`;
 
+    // Do not ask the AI to schedule into an expired time window.
+    if (now >= dayEnd) {
+      dailyOverviewState.windowClosed = true;
+
+      dailyOverviewState.plan = {
+        blocks: [],
+        note:
+          `Your VAYRO day is set to end at ${clock(dayEnd)}. ` +
+          `It is now ${clock(now)}, so today's planning window has passed. ` +
+          'Change your day-end time in Settings to plan later into the evening.'
+      };
+
+      persistDailyOverviewState();
+      return;
+    }
+
+    // Generate the AI plan.
     const plan = await callPlanDay(
       config,
       accessToken,
@@ -247,15 +332,29 @@ async function generateDailyOverview(key) {
       }
     );
 
-    if (!Array.isArray(plan.blocks)) {
-      throw new Error('The AI returned an invalid schedule.');
+    if (!plan || !Array.isArray(plan.blocks)) {
+      throw new Error(
+        'The AI response did not contain a valid schedule.'
+      );
     }
 
+    plan.blocks = plan.blocks.filter(
+      block => block && typeof block === 'object'
+    );
+
+    plan.note =
+      typeof plan.note === 'string'
+        ? plan.note.trim()
+        : '';
+
     dailyOverviewState.plan = plan;
+    persistDailyOverviewState();
 
   } catch (error) {
     console.error('Daily Overview error:', error);
-    dailyOverviewState.error = error.message;
+
+    dailyOverviewState.error =
+      error.message || 'The Daily Overview could not be generated.';
 
   } finally {
     dailyOverviewState.loading = false;
@@ -265,6 +364,7 @@ async function generateDailyOverview(key) {
 
 function applyDailyOverview(key) {
   const plan = dailyOverviewState.plan;
+
   if (!plan || dailyOverviewState.applied) return;
 
   const itemMap = new Map(
@@ -273,60 +373,99 @@ function applyDailyOverview(key) {
 
   let changedCount = 0;
 
-  for (const block of plan.blocks) {
+  for (const block of plan.blocks || []) {
     if (!block || block.id == null) continue;
 
-    const validStart = /^([01]\d|2[0-3]):[0-5]\d$/.test(block.start || '');
-    const validEnd = /^([01]\d|2[0-3]):[0-5]\d$/.test(block.end || '');
+    if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(block.start || '')) {
+      continue;
+    }
 
-    if (!validStart || !validEnd || block.end <= block.start) continue;
+    if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(block.end || '')) {
+      continue;
+    }
+
+    if (block.end <= block.start) continue;
 
     const item = itemMap.get(String(block.id));
+
     if (!item) continue;
 
     const underlying = item.task || item.block;
+
     if (!underlying || underlying.time) continue;
 
     if (item.task) {
       item.task.date = key;
       item.task.time = block.start;
+
     } else if (item.block) {
       item.block.due = key;
       item.block.time = block.start;
-      if (item.page) item.page.updated = Date.now();
+
+      if (item.page) {
+        item.page.updated = Date.now();
+      }
     }
 
     changedCount++;
   }
 
-  save();
+  if (changedCount) {
+    save();
+  }
+
   dailyOverviewState.applied = true;
+  persistDailyOverviewState();
 
   toast(
     changedCount
       ? `${changedCount} task times added to your planner.`
-      : 'No task times needed updating.'
+      : 'No task times needed updating. Your original tasks were left unchanged.'
   );
 
   render();
 }
 
+function overviewEventTime(event) {
+  if (event.allDay) return 'All day';
+
+  const show = value => {
+    if (!value) return '';
+
+    const date = new Date(value);
+
+    return Number.isNaN(date.getTime())
+      ? ''
+      : date.toLocaleTimeString(undefined, {
+          hour: 'numeric',
+          minute: '2-digit'
+        });
+  };
+
+  const start = show(event.start);
+  const end = show(event.end);
+
+  return start && end
+    ? `${start} – ${end}`
+    : start || 'Time TBD';
+}
+
 function dailyOverviewPanel(key) {
   if (dailyOverviewState.date !== key) {
-    dailyOverviewState = {
-      date: key,
-      plan: null,
-      loading: false,
-      error: '',
-      calendarNotice: '',
-      applied: false
-    };
+    dailyOverviewState = restoreDailyOverviewState(key);
   }
 
   const panel = el(
     'section',
     { className: 'today-block daily-overview' },
-    el('h2', {}, icon('sparkles'), ' Daily overview'),
+
+    el(
+      'h2',
+      {},
+      icon('calendar'),
+      ' Daily overview'
+    ),
+
     el('p', {
       className: 'muted',
       textContent:
@@ -335,67 +474,168 @@ function dailyOverviewPanel(key) {
   );
 
   const hasPlan = !!dailyOverviewState.plan;
+  const hasBlocks = !!(
+    dailyOverviewState.plan?.blocks?.length
+  );
+
+  const cannotPlanToday =
+    !!dailyOverviewState.windowClosed;
+
   const generate = btn(
     dailyOverviewState.loading
       ? 'Planning your day...'
-      : hasPlan
+      : hasBlocks
         ? 'Plan generated'
-        : 'Generate my day with AI',
+        : cannotPlanToday
+          ? 'Planning window ended'
+          : hasPlan
+            ? 'Try generating again'
+            : 'Generate my day with AI',
+
     () => generateDailyOverview(key),
+
     { className: 'primary' }
   );
 
-  generate.disabled = dailyOverviewState.loading || hasPlan;
+  generate.disabled =
+    dailyOverviewState.loading ||
+    hasBlocks ||
+    cannotPlanToday;
+
   panel.append(generate);
 
   if (dailyOverviewState.calendarNotice) {
-    panel.append(hint(dailyOverviewState.calendarNotice));
+    panel.append(
+      hint(dailyOverviewState.calendarNotice)
+    );
   }
 
   if (dailyOverviewState.error) {
-    panel.append(el('p', {
-      className: 'muted',
-      role: 'alert',
-      textContent: dailyOverviewState.error
-    }));
+    panel.append(
+      el('p', {
+        className: 'muted',
+        role: 'alert',
+        textContent: dailyOverviewState.error
+      })
+    );
   }
 
   const plan = dailyOverviewState.plan;
 
-  if (plan) {
-    if (plan.note) {
-      panel.append(el('p', {
+  if (!plan) return panel;
+
+  const blocks = (
+    Array.isArray(plan.blocks)
+      ? plan.blocks
+      : []
+  )
+    .filter(block =>
+      block && typeof block === 'object'
+    )
+    .sort((a, b) =>
+      String(a.start || '').localeCompare(
+        String(b.start || '')
+      )
+    );
+
+  if (plan.note) {
+    panel.append(
+      el('p', {
         className: 'lead',
         textContent: plan.note
-      }));
+      })
+    );
+  }
+
+  panel.append(
+    hint(
+      `Reviewed ${dailyOverviewState.taskCount} unfinished task` +
+      `${dailyOverviewState.taskCount === 1 ? '' : 's'} and ` +
+      `${dailyOverviewState.eventCount} calendar item` +
+      `${dailyOverviewState.eventCount === 1 ? '' : 's'}.`
+    )
+  );
+
+  if (!blocks.length) {
+    let message;
+
+    if (dailyOverviewState.windowClosed) {
+      message =
+        'No tasks were changed. Increase your day-end time in Settings if you want VAYRO to plan later into the evening.';
+
+    } else if (
+      !dailyOverviewState.taskCount &&
+      !dailyOverviewState.eventCount
+    ) {
+      message =
+        'There is nothing scheduled yet. Add a task or calendar event, then generate your overview.';
+
+    } else if (dailyOverviewState.taskCount) {
+      message =
+        'The AI did not find a task that fits in the remaining time. Your tasks are unchanged; check your day-end time or adjust the task list.';
+
+    } else {
+      message =
+        'Your calendar has commitments, but there are no unfinished tasks for the AI to arrange.';
     }
 
+    panel.append(hint(message));
+
+    if (dailyOverviewState.calendarItems.length) {
+      panel.append(
+        el('h3', {
+          textContent: 'Calendar commitments'
+        })
+      );
+
+      for (const event of dailyOverviewState.calendarItems) {
+        panel.append(
+          el(
+            'div',
+            { className: 'ev' },
+
+            el('span', {
+              className: 'muted',
+              textContent: overviewEventTime(event)
+            }),
+
+            el('span', {
+              textContent: event.title || 'Calendar event'
+            })
+          )
+        );
+      }
+    }
+
+  } else {
     const schedule = el('div', {
       className: 'daily-overview-schedule'
     });
 
-    const blocks = [...plan.blocks].sort((a, b) =>
-      (a.start || '').localeCompare(b.start || '')
-    );
-
     for (const block of blocks) {
-      const validStart = /^([01]\d|2[0-3]):[0-5]\d$/.test(block.start || '');
-      const validEnd = /^([01]\d|2[0-3]):[0-5]\d$/.test(block.end || '');
+      const validStart =
+        /^([01]\d|2[0-3]):[0-5]\d$/.test(block.start || '');
 
-      const timeLabel = validStart && validEnd
-        ? `${clock(block.start)} – ${clock(block.end)}`
-        : validStart
-          ? clock(block.start)
-          : 'Flexible';
+      const validEnd =
+        /^([01]\d|2[0-3]):[0-5]\d$/.test(block.end || '');
+
+      const timeLabel =
+        validStart && validEnd
+          ? `${clock(block.start)} – ${clock(block.end)}`
+          : validStart
+            ? clock(block.start)
+            : 'Flexible';
 
       schedule.append(
         el(
           'div',
           { className: 'ev' },
+
           el('span', {
             className: 'muted',
             textContent: timeLabel
           }),
+
           el('span', {
             textContent: block.title || 'Scheduled activity'
           })
@@ -405,25 +645,36 @@ function dailyOverviewPanel(key) {
 
     panel.append(schedule);
 
-    const hasTaskBlocks = blocks.some(block => block.id != null);
+    const hasTaskBlocks = blocks.some(
+      block => block.id != null
+    );
 
-    if (hasTaskBlocks && !dailyOverviewState.applied) {
-      panel.append(btn(
-        'Apply schedule to my tasks',
-        () => applyDailyOverview(key),
-        { className: 'primary' }
-      ));
+    if (
+      hasTaskBlocks &&
+      !dailyOverviewState.applied
+    ) {
+      panel.append(
+        btn(
+          'Apply schedule to my tasks',
+          () => applyDailyOverview(key),
+          { className: 'primary' }
+        )
+      );
     }
 
     if (dailyOverviewState.applied) {
-      panel.append(hint(
-        'Suggested task start times have been applied to your planner.'
-      ));
+      panel.append(
+        hint(
+          'Suggested task start times have been applied to your planner.'
+        )
+      );
     }
   }
 
   return panel;
 }
+
+// -----------------------------------------------------------------------------
 
 // -----------------------------------------------------------------------------
 // Home / Today screen
