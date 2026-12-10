@@ -16,6 +16,56 @@ const json = (body: unknown, status = 200) =>
 
 const LIMIT = 1;
 
+async function findGoogleCalendarAccount(
+  composioKey: string,
+  authConfigId: string,
+  userId: string,
+) {
+  const accountsUrl = new URL(
+    "https://backend.composio.dev/api/v3.1/connected_accounts",
+  );
+
+  accountsUrl.searchParams.set("user_ids", userId);
+  accountsUrl.searchParams.set("auth_config_ids", authConfigId);
+  accountsUrl.searchParams.set("toolkit_slugs", "googlecalendar");
+  accountsUrl.searchParams.set("statuses", "ACTIVE");
+  accountsUrl.searchParams.set("limit", "10");
+
+  const response = await fetch(accountsUrl, {
+    headers: { "x-api-key": composioKey },
+  });
+
+  const result = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    console.error("Composio connected accounts error:", response.status, result);
+    throw new Error("Could not check Google Calendar connection.");
+  }
+
+  const account = result.items?.find(
+    (item: any) =>
+      item.status === "ACTIVE" &&
+      item.toolkit?.slug?.toLowerCase() === "googlecalendar" &&
+      item.auth_config?.id === authConfigId,
+  );
+
+  return account || null;
+}
+
+function localDateInTimezone(timezone: string) {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: timezone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date());
+
+  const part = (type: string) =>
+    parts.find((item) => item.type === type)?.value ?? "";
+
+  return `${part("year")}-${part("month")}-${part("day")}`;
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: cors });
@@ -26,10 +76,15 @@ Deno.serve(async (req) => {
   }
 
   try {
-    const url = Deno.env.get("SUPABASE_URL")!;
-    const anonKey = Deno.env.get("SUPABASE_ANON_KEY")!;
+    const url = Deno.env.get("SUPABASE_URL");
+    const anonKey = Deno.env.get("SUPABASE_ANON_KEY");
 
-    // Authenticate the VAYRO user
+    if (!url || !anonKey) {
+      console.error("Missing Supabase URL or anon key.");
+      return json({ error: "Supabase is not configured correctly." }, 500);
+    }
+
+    // Authenticate the VAYRO user.
     const asUser = createClient(url, anonKey, {
       global: {
         headers: {
@@ -47,14 +102,17 @@ Deno.serve(async (req) => {
       return json({ error: "Sign in first." }, 401);
     }
 
-    const body = await req.json();
+    let body: any;
+    try {
+      body = await req.json();
+    } catch {
+      return json({ error: "Request body must be valid JSON." }, 400);
+    }
 
-    // ACTION 1: Connect Google Calendar through Composio
+    // ACTION 1: Create a Google Calendar connection through Composio.
     if (body.action === "connect_google") {
       const composioKey = Deno.env.get("COMPOSIO_API_KEY");
-      const authConfigId = Deno.env.get(
-        "COMPOSIO_GOOGLE_AUTH_CONFIG_ID"
-      );
+      const authConfigId = Deno.env.get("COMPOSIO_GOOGLE_AUTH_CONFIG_ID");
 
       if (!composioKey || !authConfigId) {
         return json({ error: "Missing Composio secrets." }, 500);
@@ -72,13 +130,13 @@ Deno.serve(async (req) => {
             auth_config_id: authConfigId,
             user_id: user.id,
           }),
-        }
+        },
       );
 
       const result = await response.json().catch(() => ({}));
 
       if (!response.ok) {
-        console.error("Composio error:", response.status, result);
+        console.error("Composio connect error:", response.status, result);
         return json({
           error: "Composio could not create the connection.",
         }, 502);
@@ -94,61 +152,31 @@ Deno.serve(async (req) => {
       });
     }
 
-    // ACTION 2: Read today's Google Calendar events
-    if (body.action === "calendar_events") {
+    // These actions both require the existing Google Calendar auth config.
+    if (
+      body.action === "calendar_events" ||
+      body.action === "create_calendar_event"
+    ) {
       const composioKey = Deno.env.get("COMPOSIO_API_KEY");
-      const authConfigId = Deno.env.get(
-        "COMPOSIO_GOOGLE_AUTH_CONFIG_ID"
-      );
+      const authConfigId = Deno.env.get("COMPOSIO_GOOGLE_AUTH_CONFIG_ID");
 
       if (!composioKey || !authConfigId) {
         return json({ error: "Missing Composio configuration." }, 500);
       }
 
-      const timeMin = Date.parse(body.timeMin);
-      const timeMax = Date.parse(body.timeMax);
-
-      if (
-        !Number.isFinite(timeMin) ||
-        !Number.isFinite(timeMax) ||
-        timeMax <= timeMin ||
-        timeMax - timeMin > 48 * 60 * 60 * 1000
-      ) {
-        return json({ error: "Invalid calendar date range." }, 400);
-      }
-
-      // Find this user's active Google Calendar connection
-      const accountsUrl = new URL(
-        "https://backend.composio.dev/api/v3.1/connected_accounts"
-      );
-
-      accountsUrl.searchParams.set("user_ids", user.id);
-      accountsUrl.searchParams.set("auth_config_ids", authConfigId);
-      accountsUrl.searchParams.set("toolkit_slugs", "googlecalendar");
-      accountsUrl.searchParams.set("statuses", "ACTIVE");
-      accountsUrl.searchParams.set("limit", "10");
-
-      const accountsResponse = await fetch(accountsUrl, {
-        headers: {
-          "x-api-key": composioKey,
-        },
-      });
-
-      const accounts = await accountsResponse.json();
-
-      if (!accountsResponse.ok) {
-        console.error("Composio accounts error:", accounts);
+      let account: any;
+      try {
+        account = await findGoogleCalendarAccount(
+          composioKey,
+          authConfigId,
+          user.id,
+        );
+      } catch (error) {
+        console.error("Google Calendar account lookup failed:", error);
         return json({
-          error: "Could not check calendar connection.",
+          error: "Could not check Google Calendar connection.",
         }, 502);
       }
-
-      const account = accounts.items?.find(
-        (item: any) =>
-          item.status === "ACTIVE" &&
-          item.toolkit?.slug?.toLowerCase() === "googlecalendar" &&
-          item.auth_config?.id === authConfigId
-      );
 
       if (!account) {
         return json({
@@ -156,67 +184,208 @@ Deno.serve(async (req) => {
         }, 409);
       }
 
-      // Fetch events through Composio
-      const eventsResponse = await fetch(
-        "https://backend.composio.dev/api/v3.1/tools/execute/GOOGLECALENDAR_EVENTS_LIST",
-        {
-          method: "POST",
-          headers: {
-            "x-api-key": composioKey,
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            connected_account_id: account.id,
-            user_id: user.id,
-            arguments: {
-              calendarId: "primary",
-              timeMin: new Date(timeMin).toISOString(),
-              timeMax: new Date(timeMax).toISOString(),
-              singleEvents: true,
-              orderBy: "startTime",
-              maxResults: 100,
-            },
-          }),
+      // ACTION 2: Read Google Calendar events for a date range.
+      if (body.action === "calendar_events") {
+        const timeMin = Date.parse(body.timeMin);
+        const timeMax = Date.parse(body.timeMax);
+
+        if (
+          !Number.isFinite(timeMin) ||
+          !Number.isFinite(timeMax) ||
+          timeMax <= timeMin ||
+          timeMax - timeMin > 48 * 60 * 60 * 1000
+        ) {
+          return json({ error: "Invalid calendar date range." }, 400);
         }
-      );
 
-      const execution = await eventsResponse.json();
+        const eventsResponse = await fetch(
+          "https://backend.composio.dev/api/v3.1/tools/execute/GOOGLECALENDAR_EVENTS_LIST",
+          {
+            method: "POST",
+            headers: {
+              "x-api-key": composioKey,
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              connected_account_id: account.id,
+              user_id: user.id,
+              arguments: {
+                calendarId: "primary",
+                timeMin: new Date(timeMin).toISOString(),
+                timeMax: new Date(timeMax).toISOString(),
+                singleEvents: true,
+                orderBy: "startTime",
+                maxResults: 100,
+              },
+            }),
+          },
+        );
 
-      if (
-        !eventsResponse.ok ||
-        execution.successful === false ||
-        execution.error
-      ) {
-        console.error("Calendar events error:", execution);
+        const execution = await eventsResponse.json().catch(() => ({}));
+
+        if (
+          !eventsResponse.ok ||
+          execution.successful === false ||
+          execution.error
+        ) {
+          console.error("Calendar events error:", execution);
+          return json({
+            error: "Could not retrieve calendar events.",
+          }, 502);
+        }
+
+        const payload =
+          execution.data?.data?.response_data ??
+          execution.data?.response_data ??
+          execution.data?.data ??
+          execution.data ??
+          execution;
+
+        const rawEvents = Array.isArray(payload.items)
+          ? payload.items
+          : Array.isArray(payload.events)
+            ? payload.events
+            : [];
+
+        const events = rawEvents
+          .filter((event: any) => event.status !== "cancelled")
+          .map((event: any) => ({
+            id: event.id ?? null,
+            title: event.summary || event.title || "Untitled event",
+            start:
+              event.start?.dateTime ||
+              event.start?.date ||
+              event.start_time ||
+              null,
+            end:
+              event.end?.dateTime ||
+              event.end?.date ||
+              event.end_time ||
+              null,
+            allDay: !!event.start?.date && !event.start?.dateTime,
+          }));
+
         return json({
-          error: "Could not retrieve calendar events.",
-        }, 502);
+          success: true,
+          count: events.length,
+          events,
+        });
       }
 
-      const payload =
-        execution.data?.data ?? execution.data ?? execution;
+      // ACTION 3: Create an event in Google Calendar.
+      if (body.action === "create_calendar_event") {
+        const title = String(body.title ?? "").trim();
+        const date = String(body.date ?? "");
+        const startTime = String(body.startTime ?? "");
+        const endTime = String(body.endTime ?? "");
+        const timezone = String(body.timezone ?? "");
 
-      const rawEvents = payload.items ?? [];
+        const validDate = /^\d{4}-\d{2}-\d{2}$/.test(date);
+        const parsedDate = validDate
+          ? new Date(`${date}T12:00:00Z`)
+          : null;
+        const validStart = /^([01]\d|2[0-3]):[0-5]\d$/.test(startTime);
+        const validEnd = /^([01]\d|2[0-3]):[0-5]\d$/.test(endTime);
 
-      // Return only the event details VAYRO needs
-      const events = rawEvents
-        .filter((event: any) => event.status !== "cancelled")
-        .map((event: any) => ({
-          id: event.id,
-          title: event.summary || "Untitled event",
-          start: event.start?.dateTime || event.start?.date || null,
-          end: event.end?.dateTime || event.end?.date || null,
-          allDay: !!event.start?.date && !event.start?.dateTime,
-        }));
+        if (
+          !title ||
+          title.length > 200 ||
+          !parsedDate ||
+          Number.isNaN(parsedDate.getTime()) ||
+          parsedDate.toISOString().slice(0, 10) !== date ||
+          !validStart ||
+          !validEnd ||
+          endTime <= startTime ||
+          !timezone
+        ) {
+          return json({ error: "Invalid event details." }, 400);
+        }
 
-      return json({
-        success: true,
-        count: events.length,
-        events,
-      });
+        try {
+          new Intl.DateTimeFormat("en-US", { timeZone: timezone }).format();
+        } catch {
+          return json({ error: "Invalid timezone." }, 400);
+        }
+
+        const createResponse = await fetch(
+          "https://backend.composio.dev/api/v3.1/tools/execute/GOOGLECALENDAR_CREATE_EVENT",
+          {
+            method: "POST",
+            headers: {
+              "x-api-key": composioKey,
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              connected_account_id: account.id,
+              user_id: user.id,
+              arguments: {
+                calendar_id: "primary",
+                summary: title,
+                start_datetime: `${date}T${startTime}:00`,
+                end_datetime: `${date}T${endTime}:00`,
+                timezone,
+              },
+            }),
+          },
+        );
+
+        const execution = await createResponse.json().catch(() => ({}));
+
+        if (
+          !createResponse.ok ||
+          execution.successful === false ||
+          execution.error
+        ) {
+          console.error(
+            "Google Calendar create event error:",
+            createResponse.status,
+            execution,
+          );
+
+          if ([401, 403].includes(createResponse.status)) {
+            return json({
+              error:
+                "Google Calendar needs event-creation permission. Reconnect with calendar write access.",
+            }, 403);
+          }
+
+          return json({
+            error: "Google Calendar could not create this event.",
+          }, 502);
+        }
+
+        const payload =
+          execution.data?.data?.response_data ??
+          execution.data?.response_data ??
+          execution.data?.data ??
+          execution.data ??
+          execution;
+
+        const createdEvent = payload.event ?? payload;
+        const googleEventId = createdEvent.id ?? createdEvent.event_id ?? null;
+
+        if (!googleEventId) {
+          console.error(
+            "Composio create event response did not include an event ID:",
+            execution,
+          );
+          return json({
+            error:
+              "Google may have created the event, but VAYRO did not receive its event ID. Check Google Calendar before retrying.",
+          }, 502);
+        }
+
+        return json({
+          success: true,
+          event: {
+            id: googleEventId,
+            title: createdEvent.summary ?? title,
+          },
+        });
+      }
     }
 
-    // ACTION 3: Generate an AI daily plan with Groq
+    // ACTION 4: Generate an AI daily plan with Groq.
     const groqKey = Deno.env.get("GROQ_API_KEY");
     const model = Deno.env.get("GROQ_MODEL");
 
@@ -229,6 +398,8 @@ Deno.serve(async (req) => {
       events = [],
       now = "09:00",
       dayEnd = "18:00",
+      timezone = "UTC",
+      date = "",
     } = body;
 
     if (
@@ -240,6 +411,27 @@ Deno.serve(async (req) => {
       return json({ error: "Invalid planner data." }, 400);
     }
 
+    let today: string;
+    try {
+      today = localDateInTimezone(String(timezone));
+    } catch {
+      return json({ error: "Invalid planner timezone." }, 400);
+    }
+
+    // The Home page plans the current local day only.
+    if (date && date !== today) {
+      return json({
+        error: "Refresh VAYRO and generate the plan for today's date.",
+      }, 400);
+    }
+
+    if (
+      !/^([01]\d|2[0-3]):[0-5]\d$/.test(String(now)) ||
+      !/^([01]\d|2[0-3]):[0-5]\d$/.test(String(dayEnd))
+    ) {
+      return json({ error: "Invalid planner time range." }, 400);
+    }
+
     const adminKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
 
     if (!adminKey) {
@@ -248,9 +440,9 @@ Deno.serve(async (req) => {
 
     const admin = createClient(url, adminKey);
 
-    const day = new Date().toISOString().slice(0, 10);
+    // Use the user's local date for the daily usage allowance.
+    const day = today;
 
-    // Check the user's daily AI usage
     const { data: row, error: dbError } = await admin
       .from("plan_runs")
       .select("n")
@@ -269,7 +461,6 @@ Deno.serve(async (req) => {
       }, 429);
     }
 
-    // Send the planner request to Groq
     const response = await fetch(
       "https://api.groq.com/openai/v1/chat/completions",
       {
@@ -283,33 +474,35 @@ Deno.serve(async (req) => {
           max_completion_tokens: 2000,
           reasoning_effort: "low",
           include_reasoning: false,
-          response_format: {
-            type: "json_object",
-          },
+          response_format: { type: "json_object" },
           messages: [
             {
               role: "system",
               content: `You are VAYRO's daily planning assistant.
 
-Create a realistic, organized daily schedule.
+Create a realistic, organized daily schedule for the provided local date and timezone.
 
 Rules:
 - Schedule tasks between now and dayEnd.
-- Never overlap fixed calendar events.
-- Prioritize important and urgent tasks.
-- Respect task dates and available time.
+- Treat calendar events as fixed commitments. Never overlap them.
+- Treat tasks with fixedTime=true as fixed commitments too. Preserve their time.
+- Prioritize top tasks, urgent work, and tasks due today.
+- Overdue tasks may be scheduled today when they fit.
+- Undated tasks may be scheduled if there is room.
+- Do not schedule tasks due on a future date.
 - Leave short breaks between focused work sessions.
-- Do not schedule tasks that cannot reasonably fit.
-- Use 24-hour HH:MM time format.
-- Use each task's original ID exactly.
-- Do not invent tasks or calendar events.
-- Return ONLY valid JSON in this format:
+- Do not invent tasks, meetings, or deadlines.
+- Use each task's original ID exactly. Use null for breaks or event-only blocks.
+- A block's start and end must be valid 24-hour HH:MM values.
+- Do not overlap any blocks with fixed events or with each other.
+- If a task cannot reasonably fit, leave it out.
+- Return ONLY valid JSON in this exact general format:
 
 {
   "blocks": [
     {
       "id": "task id or null",
-      "title": "Task title",
+      "title": "Task title or break description",
       "start": "HH:MM",
       "end": "HH:MM"
     }
@@ -320,6 +513,8 @@ Rules:
             {
               role: "user",
               content: JSON.stringify({
+                date: today,
+                timezone,
                 now,
                 dayEnd,
                 events,
@@ -328,37 +523,25 @@ Rules:
             },
           ],
         }),
-      }
+      },
     );
 
     if (!response.ok) {
       const errorText = await response.text();
-
-      console.error(
-        "Groq API error:",
-        response.status,
-        errorText
-      );
-
+      console.error("Groq API error:", response.status, errorText);
       return json({
         error: `Groq request failed (${response.status}). Check Supabase logs.`,
       }, 502);
     }
 
     const result = await response.json();
-
-    const content =
-      result.choices?.[0]?.message?.content ?? "";
+    const content = result.choices?.[0]?.message?.content ?? "";
 
     if (typeof content !== "string" || !content.trim()) {
       console.error("Groq returned an empty response:", result);
-
-      return json({
-        error: "Groq returned an empty AI response.",
-      }, 502);
+      return json({ error: "Groq returned an empty AI response." }, 502);
     }
 
-    // Clean and parse the AI-generated JSON
     const cleaned = content
       .replace(/^```(?:json)?\s*/i, "")
       .replace(/\s*```$/, "")
@@ -372,21 +555,32 @@ Rules:
       console.error(
         "Could not parse Groq response:",
         parseError,
-        cleaned.slice(0, 1000)
+        cleaned.slice(0, 1000),
       );
-
       return json({
         error: "Groq returned an invalid plan. Please try again.",
       }, 502);
     }
 
-    if (!Array.isArray(plan.blocks)) {
-      return json({
-        error: "Invalid AI plan format.",
-      }, 502);
+    if (!Array.isArray(plan.blocks) || plan.blocks.length > 100) {
+      return json({ error: "Invalid AI plan format." }, 502);
     }
 
-    // Save the user's daily AI usage
+    // Confirm the model returned well-formed time blocks before storing usage.
+    const validBlocks = plan.blocks.every((block: any) =>
+      block &&
+      typeof block.title === "string" &&
+      /^([01]\d|2[0-3]):[0-5]\d$/.test(block.start || "") &&
+      /^([01]\d|2[0-3]):[0-5]\d$/.test(block.end || "") &&
+      block.end > block.start &&
+      (block.id === null || typeof block.id === "string")
+    );
+
+    if (!validBlocks) {
+      return json({ error: "The AI returned invalid schedule times." }, 502);
+    }
+
+    // Save the user's daily AI usage.
     const { error: saveError } = await admin
       .from("plan_runs")
       .upsert({
@@ -397,17 +591,13 @@ Rules:
 
     if (saveError) {
       console.error("Plan counter save error:", saveError);
-
-      return json({
-        error: "Could not save plan usage.",
-      }, 500);
+      return json({ error: "Could not save plan usage." }, 500);
     }
 
     return json(plan);
 
   } catch (error) {
     console.error("Plan function error:", error);
-
     return json({
       error: "Something went wrong creating your plan.",
     }, 500);
