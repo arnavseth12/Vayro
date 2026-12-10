@@ -457,23 +457,9 @@ function dailyOverviewPanel(key) {
 
   const panel = el(
     'section',
-    { className: 'today-block daily-overview' },
-
-    el(
-      'h2',
-      {},
-      icon('calendar'),
-      ' Daily overview'
-    ),
-
-    el('p', {
-      className: 'muted',
-      textContent:
-        'Your tasks and meetings, arranged into a realistic plan for today.'
-    })
+    { className: 'today-block daily-overview' }
   );
 
-  const hasPlan = !!dailyOverviewState.plan;
   const hasBlocks = !!(
     dailyOverviewState.plan?.blocks?.length
   );
@@ -483,16 +469,23 @@ function dailyOverviewPanel(key) {
 
   const generate = btn(
     dailyOverviewState.loading
-      ? 'Planning your day...'
+      ? 'Planning...'
       : hasBlocks
-        ? 'Plan generated'
+        ? 'Plan ready'
         : cannotPlanToday
           ? 'Planning window ended'
-          : hasPlan
-            ? 'Try generating again'
-            : 'Generate my day with AI',
+          : 'Plan my day',
 
-    () => generateDailyOverview(key),
+    () => {
+      if (!Account.signedIn) {
+        accountDialog(
+          'AI planning needs a free account. Free includes two AI plans a day.'
+        );
+        return;
+      }
+
+      generateDailyOverview(key);
+    },
 
     { className: 'primary' }
   );
@@ -502,7 +495,14 @@ function dailyOverviewPanel(key) {
     hasBlocks ||
     cannotPlanToday;
 
-  panel.append(generate);
+  panel.append(
+    el(
+      'div',
+      { className: 'overview-head' },
+      el('h2', {}, icon('calendar'), 'Daily overview'),
+      generate
+    )
+  );
 
   if (dailyOverviewState.calendarNotice) {
     panel.append(
@@ -686,10 +686,6 @@ function today_(m) {
   const key = dayKey();
   const hour = now.getHours();
 
-  const greeting =
-    `Good ${hour < 12 ? 'morning' : hour < 18 ? 'afternoon' : 'evening'}` +
-    `${s.userName ? ', ' + s.userName : ''}`;
-
   m.append(
     el(
       'header',
@@ -705,37 +701,13 @@ function today_(m) {
             day: 'numeric'
           })
         }),
-        el('h1', { textContent: 'Today' }),
-        el('p', { className: 'lead', textContent: greeting + '.' })
+        el('h1', { textContent: 'Today' })
       ),
       dayArc(now)
     )
   );
 
-  // The AI-generated schedule sits directly below the greeting.
-  m.append(dailyOverviewPanel(key));
-
-  if (s.step > 0) {
-    m.append(btn('Finish setup →', () => onboard(s.step), {
-      className: 'nudge'
-    }));
-  }
-
-  const gs = gettingStarted();
-  if (gs) m.append(gs);
-
-  const priorities = peekWeek(weekKey()).priorities.filter(Boolean);
-  if (priorities.length) {
-    m.append(
-      el(
-        'p',
-        { className: 'focusline' },
-        el('strong', { textContent: 'This week: ' }),
-        priorities.join(' · ')
-      )
-    );
-  }
-
+  // What matters most comes first.
   const items = itemsOn(key);
   const top = items.filter(i => i.top);
   const full = top.length >= MAX_TOP;
@@ -758,6 +730,30 @@ function today_(m) {
           )])
     )
   );
+
+  // The AI plan sits directly below the top tasks.
+  m.append(dailyOverviewPanel(key));
+
+  if (s.step > 0) {
+    m.append(btn('Finish setup →', () => onboard(s.step), {
+      className: 'nudge'
+    }));
+  }
+
+  const gs = gettingStarted();
+  if (gs) m.append(gs);
+
+  const priorities = peekWeek(weekKey()).priorities.filter(Boolean);
+  if (priorities.length) {
+    m.append(
+      el(
+        'p',
+        { className: 'focusline' },
+        el('strong', { textContent: 'This week: ' }),
+        priorities.join(' · ')
+      )
+    );
+  }
 
   // Sections below only appear when they have something to show.
   const coming = timeline(now, items.filter(i => !i.top));

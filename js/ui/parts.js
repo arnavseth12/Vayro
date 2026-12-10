@@ -84,6 +84,9 @@ function taskRow(i, {
     redraw();
   };
 
+  // The box stays 24px, but the whole 44px square is easy to hit.
+  const hit = el('label', { className: 'checkhit' }, box);
+
   const title = el('span', {
     className: 'tasktitle',
     textContent: i.title
@@ -92,7 +95,7 @@ function taskRow(i, {
   const row = el(
     'div',
     { className: 'task' + (i.done ? ' done' : '') },
-    box,
+    hit,
     ...(showTime && i.time
       ? [el('span', { className: 'time', textContent: clock(i.time) })]
       : []),

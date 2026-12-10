@@ -31,9 +31,10 @@ function lookControls(redraw){
     const b=btn('',()=>set('accent',c));b.style.cssText=`background:${c};width:28px;height:28px`;
     b.setAttribute('aria-label','Accent '+(n+1));b.setAttribute('aria-pressed',state.settings.accent===c);return b;
   }),btn('Theme default',()=>set('accent','')));
-  return el('div',{},el('div',{className:'muted',textContent:'Accent color'}),swatches,
-    choose('Font',[['','Theme default'],['s','Sans'],['r','Serif'],['m','Mono']],state.settings.font,v=>set('font',v)),
-    choose('Text size',[['15px','Small'],['16px','Medium'],['18px','Large']],state.settings.size,v=>set('size',v)),
-    choose('Page width',[['720px','Narrow'],['1040px','Wide']],state.settings.width,v=>set('width',v)),
-    ibtn('shuffle','Surprise me',()=>{state.settings.theme=THEMES[Math.floor(Math.random()*THEMES.length)].name;set('accent',ACCENTS[Math.floor(Math.random()*ACCENTS.length)])}));
+  return el('div',{className:'settings-rows'},
+    el('div',{className:'setting'},el('span',{className:'setting-label',textContent:'Accent color'}),swatches),
+    el('div',{className:'setting'},choose('Font',[['','Theme default'],['s','Sans'],['r','Serif'],['m','Mono']],state.settings.font,v=>set('font',v))),
+    el('div',{className:'setting'},choose('Text size',[['15px','Small'],['16px','Medium'],['18px','Large']],state.settings.size,v=>set('size',v))),
+    el('div',{className:'setting'},choose('Page width',[['720px','Narrow'],['1040px','Wide']],state.settings.width,v=>set('width',v))),
+    el('div',{className:'setting'},ibtn('shuffle','Surprise me',()=>{state.settings.theme=THEMES[Math.floor(Math.random()*THEMES.length)].name;set('accent',ACCENTS[Math.floor(Math.random()*ACCENTS.length)])})));
 }

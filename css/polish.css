@@ -29,7 +29,7 @@ button:active:not(:disabled):not(.tkey){transform:translateY(1px) scale(.98)}
 /* secondary actions look like soft buttons, not plain text */
 main .form>button:not(.primary):not(.muted),main .nav>button:not(.primary),.twhead>button,.adder>button,.savednote button{border:1px solid var(--edge);background:var(--card);box-shadow:var(--hi),var(--lift-sm);padding:8px 16px}
 main .form>button:not(.primary):not(.muted):hover,.twhead>button:hover,.adder>button:hover{background:var(--tint)}
-.primary:disabled{opacity:.45;box-shadow:none;cursor:default}
+.primary:disabled{opacity:1;color:var(--muted);background:var(--card);border:1px solid var(--line);box-shadow:none;cursor:default}
 
 /* sidebar */
 .brand{display:flex;align-items:baseline}
@@ -44,14 +44,16 @@ aside .capture-main{display:flex;justify-content:center}
 .version{font-size:11px;color:var(--muted);padding:6px 10px;letter-spacing:.08em}
 
 /* today and lists */
-.today-block h2{display:flex;align-items:center;gap:10px}
+.today-block h2{display:flex;align-items:center;gap:8px}
 .today-block h2 .icon{color:var(--muted)}
 .task .star{color:var(--muted)}
 .task .star.filled,.task .star[aria-pressed=true]{color:var(--accent)}
 .more summary{display:flex;align-items:center;min-height:32px}
-.habit:before,.pick strong:before{content:'';display:inline-block;width:10px;height:10px;margin-right:8px;border:2px solid var(--muted);border-radius:4px}
+.habit:before{content:'';display:inline-block;width:10px;height:10px;margin-right:8px;border:2px solid var(--muted);border-radius:4px}
 .habit[aria-pressed=true]:before{background:var(--on-accent);border-color:var(--on-accent)}
-.pick[aria-pressed=true] strong:before{background:var(--accent);border-color:var(--accent)}
+/* The section picker uses the same checkbox as every other setting. */
+.pick strong:before{content:'';display:inline-block;width:24px;height:24px;margin-right:8px;border:2px solid var(--muted);border-radius:var(--r-sm);vertical-align:middle;flex:none}
+.pick[aria-pressed=true] strong:before{background:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 3px var(--bg)}
 .capturebar{display:block}
 .ticon .icon{width:28px;height:28px;color:var(--text);mix-blend-mode:multiply}
 :root[data-scheme=dark] .ticon .icon{mix-blend-mode:normal}

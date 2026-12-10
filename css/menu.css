@@ -10,5 +10,5 @@ aside#side{position:fixed;top:max(10px,env(safe-area-inset-top));left:max(10px,e
 body.menu-open aside#side{transform:none;visibility:visible;transition-delay:0s;box-shadow:var(--lift-lg)}
 .menushade{position:fixed;inset:0;height:100vh;height:100dvh;z-index:13;background:color-mix(in oklch,var(--shade) 38%,transparent);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .25s}
 body.menu-open .menushade{opacity:1;pointer-events:auto}
-main{padding-top:calc(60px + env(safe-area-inset-top))}
+main{padding-top:calc(72px + env(safe-area-inset-top))}
 @media (prefers-reduced-motion:reduce){aside#side,.menushade{transition:none}}

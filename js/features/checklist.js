@@ -12,7 +12,7 @@ function gettingStarted(){
     ['Save your notes to an account',Account.signedIn,'settings']];
   if(items.every(i=>i[1])){s.checklistOff=true;save();return null}
   const left=items.filter(i=>!i[1]).length;
-  return el('details',{className:'soft start',open:true},
+  return el('details',{className:'soft start'},
     el('summary',{textContent:`Getting started · ${items.length-left} of ${items.length}`}),
     el('ul',{className:'start-list'},...items.map(([text,done,to])=>{
       const li=el('li',{className:done?'done':''},icon(done?'check':'plus'),el('span',{className:'start-text',textContent:text}));
