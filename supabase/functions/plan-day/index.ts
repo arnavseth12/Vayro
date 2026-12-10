@@ -16,6 +16,154 @@ const json = (body: unknown, status = 200) =>
 
 const LIMIT = 2;
 
+// -----------------------------------------------------------------------------
+// VAYRO integrations — all provider credentials stay in Supabase secrets.
+// -----------------------------------------------------------------------------
+
+const INTEGRATION_CONFIGS = {
+  google_calendar: {
+    name: "Google Calendar",
+    toolkit: "googlecalendar",
+    env: "COMPOSIO_GOOGLE_AUTH_CONFIG_ID",
+  },
+  gmail: {
+    name: "Gmail",
+    toolkit: "gmail",
+    env: "COMPOSIO_GMAIL_AUTH_CONFIG_ID",
+  },
+  google_tasks: {
+    name: "Google Tasks",
+    toolkit: "googletasks",
+    env: "COMPOSIO_GOOGLETASKS_AUTH_CONFIG_ID",
+  },
+  google_meet: {
+    name: "Google Meet",
+    toolkit: "googlemeet",
+    env: "COMPOSIO_GOOGLEMEET_AUTH_CONFIG_ID",
+  },
+  slack: {
+    name: "Slack",
+    toolkit: "slack",
+    env: "COMPOSIO_SLACK_AUTH_CONFIG_ID",
+  },
+  outlook: {
+    name: "Outlook",
+    toolkit: "microsoft_365",
+    env: "COMPOSIO_MICROSOFT_365_AUTH_CONFIG_ID",
+  },
+  teams: {
+    name: "Microsoft Teams",
+    toolkit: "microsoft_teams",
+    env: "COMPOSIO_MICROSOFT_TEAMS_AUTH_CONFIG_ID",
+  },
+  clickup: {
+    name: "ClickUp",
+    toolkit: "clickup",
+    env: "COMPOSIO_CLICKUP_AUTH_CONFIG_ID",
+  },
+  whatsapp_business: {
+    name: "WhatsApp Business",
+    toolkit: "whatsapp",
+    env: "COMPOSIO_WHATSAPP_AUTH_CONFIG_ID",
+  },
+} as const;
+
+type IntegrationKey = keyof typeof INTEGRATION_CONFIGS;
+
+async function findIntegrationAccount(
+  composioKey: string,
+  authConfigId: string,
+  toolkitSlug: string,
+  userId: string,
+) {
+  const accountsUrl = new URL(
+    "https://backend.composio.dev/api/v3.1/connected_accounts",
+  );
+
+  accountsUrl.searchParams.set("user_ids", userId);
+  accountsUrl.searchParams.set("auth_config_ids", authConfigId);
+  accountsUrl.searchParams.set("toolkit_slugs", toolkitSlug);
+  accountsUrl.searchParams.set("statuses", "ACTIVE");
+  accountsUrl.searchParams.set("limit", "10");
+
+  const response = await fetch(accountsUrl, {
+    headers: {
+      "x-api-key": composioKey,
+    },
+  });
+
+  const result = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    console.error(
+      "Integration account lookup failed:",
+      toolkitSlug,
+      result,
+    );
+
+    throw new Error("Could not check this integration's connection.");
+  }
+
+  const account = Array.isArray(result.items)
+    ? result.items.find(
+        (item: any) =>
+          item.status === "ACTIVE" &&
+          item.toolkit?.slug?.toLowerCase() === toolkitSlug &&
+          item.auth_config?.id === authConfigId,
+      )
+    : null;
+
+  return account || null;
+}
+
+function extractGmailPayload(root: any) {
+  const queue: any[] = [root];
+  const visited = new Set<any>();
+
+  while (queue.length) {
+    const current = queue.shift();
+
+    if (
+      !current ||
+      typeof current !== "object" ||
+      visited.has(current)
+    ) {
+      continue;
+    }
+
+    visited.add(current);
+
+    if (Array.isArray(current)) {
+      queue.push(...current);
+      continue;
+    }
+
+    if (
+      Array.isArray(current.messages) ||
+      Array.isArray(current.emails)
+    ) {
+      return current;
+    }
+
+    for (const key of [
+      "data",
+      "response_data",
+      "data_preview",
+      "response",
+    ]) {
+      if (current[key]) {
+        queue.push(current[key]);
+      }
+    }
+
+    if (Array.isArray(current.results)) {
+      queue.push(...current.results);
+    }
+  }
+
+  return {};
+}
+
 async function findGoogleCalendarAccount(
   composioKey: string,
   authConfigId: string,
@@ -108,6 +256,255 @@ Deno.serve(async (req) => {
     } catch {
       return json({ error: "Request body must be valid JSON." }, 400);
     }
+
+    // -----------------------------------------------------------------------------
+// ACTION: Check all configured integration connections.
+// -----------------------------------------------------------------------------
+
+if (body.action === "integration_status") {
+  const composioKey = Deno.env.get("COMPOSIO_API_KEY");
+
+  const integrations = await Promise.all(
+    Object.entries(INTEGRATION_CONFIGS).map(
+      async ([id, integration]) => {
+        const authConfigId = Deno.env.get(integration.env);
+
+        if (!composioKey || !authConfigId) {
+          return {
+            id,
+            name: integration.name,
+            configured: false,
+            connected: false,
+          };
+        }
+
+        try {
+          const account = await findIntegrationAccount(
+            composioKey,
+            authConfigId,
+            integration.toolkit,
+            user.id,
+          );
+
+          return {
+            id,
+            name: integration.name,
+            configured: true,
+            connected: !!account,
+          };
+        } catch {
+          return {
+            id,
+            name: integration.name,
+            configured: true,
+            connected: false,
+            error: "Could not check connection status.",
+          };
+        }
+      },
+    ),
+  );
+
+  return json({ integrations });
+}
+
+// -----------------------------------------------------------------------------
+// ACTION: Create a Composio connection link for a provider.
+// -----------------------------------------------------------------------------
+
+if (body.action === "connect_integration") {
+  const provider = String(body.provider || "");
+
+  if (
+    !Object.prototype.hasOwnProperty.call(
+      INTEGRATION_CONFIGS,
+      provider,
+    )
+  ) {
+    return json({ error: "Unknown integration." }, 400);
+  }
+
+  const integration =
+    INTEGRATION_CONFIGS[provider as IntegrationKey];
+
+  const composioKey = Deno.env.get("COMPOSIO_API_KEY");
+  const authConfigId = Deno.env.get(integration.env);
+
+  if (!composioKey || !authConfigId) {
+    return json({
+      error:
+        `${integration.name} needs a Composio Auth Config ID in Supabase.`,
+    }, 409);
+  }
+
+  const existing = await findIntegrationAccount(
+    composioKey,
+    authConfigId,
+    integration.toolkit,
+    user.id,
+  );
+
+  if (existing) {
+    return json({
+      success: true,
+      connected: true,
+      name: integration.name,
+    });
+  }
+
+  const linkResponse = await fetch(
+    "https://backend.composio.dev/api/v3.1/connected_accounts/link",
+    {
+      method: "POST",
+      headers: {
+        "x-api-key": composioKey,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        auth_config_id: authConfigId,
+        user_id: user.id,
+      }),
+    },
+  );
+
+  const result = await linkResponse.json().catch(() => ({}));
+
+  if (!linkResponse.ok || !result.redirect_url) {
+    console.error(
+      "Integration link error:",
+      provider,
+      linkResponse.status,
+      result,
+    );
+
+    return json({
+      error: `Could not start the ${integration.name} connection.`,
+    }, 502);
+  }
+
+  return json({
+    success: true,
+    connected: false,
+    redirect_url: result.redirect_url,
+  });
+}
+
+// -----------------------------------------------------------------------------
+// ACTION: Search recent Gmail messages using metadata only.
+// -----------------------------------------------------------------------------
+
+if (body.action === "gmail_scan") {
+  const composioKey = Deno.env.get("COMPOSIO_API_KEY");
+  const authConfigId = Deno.env.get(
+    "COMPOSIO_GMAIL_AUTH_CONFIG_ID",
+  );
+
+  if (!composioKey || !authConfigId) {
+    return json({
+      error: "Gmail is not configured in Supabase yet.",
+    }, 409);
+  }
+
+  const account = await findIntegrationAccount(
+    composioKey,
+    authConfigId,
+    "gmail",
+    user.id,
+  );
+
+  if (!account) {
+    return json({
+      error: "Connect Gmail in VAYRO Settings first.",
+    }, 409);
+  }
+
+  // Search only the inbox and only the last 30 days.
+  // This tool call requests metadata, not full email bodies.
+  const query =
+    "in:inbox newer_than:30d " +
+    "{homework assignment project quiz test exam deadline due class course essay presentation meeting appointment interview}";
+
+  const gmailResponse = await fetch(
+    "https://backend.composio.dev/api/v3.1/tools/execute/GMAIL_FETCH_EMAILS",
+    {
+      method: "POST",
+      headers: {
+        "x-api-key": composioKey,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        connected_account_id: account.id,
+        user_id: user.id,
+        version: "latest",
+        arguments: {
+          user_id: "me",
+          query,
+          max_results: 25,
+          include_payload: false,
+          verbose: false,
+        },
+      }),
+    },
+  );
+
+  const execution = await gmailResponse.json().catch(() => ({}));
+
+  if (
+    !gmailResponse.ok ||
+    execution.successful === false ||
+    execution.error
+  ) {
+    console.error("Gmail scan failed:", execution);
+
+    return json({
+      error: "Gmail could not retrieve your messages.",
+    }, 502);
+  }
+
+  const payload = extractGmailPayload(execution);
+
+  const messages = Array.isArray(payload.messages)
+    ? payload.messages
+    : Array.isArray(payload.emails)
+      ? payload.emails
+      : [];
+
+  const emails = messages.slice(0, 25).map((message: any) => ({
+    id: String(
+      message.messageId ??
+      message.id ??
+      "",
+    ),
+    subject: String(
+      message.subject ??
+      message.headers?.Subject ??
+      "No subject",
+    ),
+    sender: String(
+      message.sender ??
+      message.from ??
+      message.headers?.From ??
+      "Unknown sender",
+    ),
+    date: String(
+      message.messageTimestamp ??
+      message.internalDate ??
+      message.date ??
+      "",
+    ),
+    snippet: String(
+      message.snippet ??
+      message.preview ??
+      "",
+    ).slice(0, 320),
+  }));
+
+  return json({
+    success: true,
+    count: emails.length,
+    emails,
+  });
+}
 
     // ACTION 1: Create a Google Calendar connection through Composio.
     if (body.action === "connect_google") {

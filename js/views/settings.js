@@ -108,147 +108,462 @@ function syncPanel(redraw) {
 }
 
 
-// Google Calendar connections through Composio
+// -----------------------------------------------------------------------------
+// VAYRO Integrations
+// -----------------------------------------------------------------------------
+
+const VAYRO_INTEGRATIONS = [
+  {
+    id: "google_calendar",
+    name: "Google Calendar",
+    description: "Your calendar events and daily schedule."
+  },
+  {
+    id: "gmail",
+    name: "Gmail",
+    description: "Find school-related emails and turn them into tasks."
+  },
+  {
+    id: "google_tasks",
+    name: "Google Tasks",
+    description: "Bring your Google Tasks into VAYRO."
+  },
+  {
+    id: "google_meet",
+    name: "Google Meet",
+    description: "Access authorized meeting information."
+  },
+  {
+    id: "slack",
+    name: "Slack",
+    description: "Connect workspace messages and tasks."
+  },
+  {
+    id: "outlook",
+    name: "Outlook",
+    description: "Connect Microsoft 365 mail and productivity data."
+  },
+  {
+    id: "teams",
+    name: "Microsoft Teams",
+    description: "Connect authorized Teams messages and meetings."
+  },
+  {
+    id: "clickup",
+    name: "ClickUp",
+    description: "Bring project tasks and deadlines into VAYRO."
+  },
+  {
+    id: "whatsapp_business",
+    name: "WhatsApp Business",
+    description: "Connect a WhatsApp Business account."
+  }
+];
+
+async function integrationRequest(body) {
+  if (!Account.signedIn) {
+    throw new Error("Sign in to VAYRO first.");
+  }
+
+  const config = Account.config();
+  const accessToken = await Account.token();
+
+  if (!accessToken) {
+    throw new Error("Please sign in again.");
+  }
+
+  const response = await fetch(
+    `${config.url}/functions/v1/plan-day`,
+    {
+      method: "POST",
+      headers: {
+        apikey: config.key,
+        Authorization: `Bearer ${accessToken}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(body)
+    }
+  );
+
+  const result = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    throw new Error(
+      result.error || `Integration request failed (${response.status}).`
+    );
+  }
+
+  return result;
+}
 
 function connectionsPanel() {
-  const box = el('div', { className: 'account' });
-
-  const status = el('p', {
-    className: 'muted',
-    role: 'status',
-    textContent: 'Connect your Google Calendar to let VAYRO plan around your events.'
+  const box = el("div", {
+    className: "account"
   });
 
-  const connect = btn('Connect Google Calendar', async () => {
-    if (!Account.signedIn) {
-      status.textContent = 'Please sign in to VAYRO first.';
-      return;
-    }
+  const status = el("p", {
+    className: "muted",
+    role: "status",
+    textContent: "Checking your integrations..."
+  });
 
-    // Open the new tab immediately to avoid popup blockers.
-    const authTab = window.open('about:blank', '_blank');
+  const cards = el("div", {
+    className: "integration-list"
+  });
 
-    if (!authTab) {
-      status.textContent = 'Popup blocked. Please allow popups for VAYRO and try again.';
-      return;
-    }
+  const gmailResults = el("div", {
+    className: "integration-results"
+  });
 
-    // Prevent the new page from controlling the original tab.
-    authTab.opener = null;
+  const rows = new Map();
 
-    connect.disabled = true;
-    connect.textContent = 'Connecting...';
-    status.textContent = 'Preparing Google Calendar connection...';
+  // Build the provider cards.
+  for (const provider of VAYRO_INTEGRATIONS) {
+    const providerStatus = el("p", {
+      className: "muted",
+      textContent: "Checking connection..."
+    });
 
-    try {
-      const config = Account.config();
-      const accessToken = await Account.token();
-
-      if (!accessToken) {
-        throw new Error('Please sign in again.');
+    const connectButton = btn(
+      "Checking...",
+      () => connectIntegration(provider.id),
+      {
+        className: "primary",
+        disabled: true
       }
+    );
 
-      const response = await fetch(
-        `${config.url}/functions/v1/plan-day`,
+    const children = [
+      el("strong", {
+        textContent: provider.name
+      }),
+      el("p", {
+        className: "muted",
+        textContent: provider.description
+      }),
+      providerStatus,
+      connectButton
+    ];
+
+    let scanButton = null;
+
+    if (provider.id === "gmail") {
+      scanButton = btn(
+        "Scan recent school emails",
+        scanGmail,
         {
-          method: 'POST',
-          headers: {
-            'apikey': config.key,
-            'Authorization': `Bearer ${accessToken}`,
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            action: 'connect_google'
-          })
+          className: "primary",
+          disabled: true
         }
       );
 
-      const result = await response.json();
+      children.push(
+        scanButton,
+        el("p", {
+          className: "muted",
+          textContent:
+            "Searches matching Inbox messages from the last 30 days. " +
+            "VAYRO requests message metadata, not full email bodies, " +
+            "and does not send, delete, or modify messages."
+        })
+      );
+    }
 
-      if (!response.ok) {
-        throw new Error(result.error || 'Connection failed.');
+    const row = el(
+      "div",
+      { className: "integration-row" },
+      ...children
+    );
+
+    row.style.padding = "14px 0";
+    row.style.borderBottom = "1px solid var(--line)";
+
+    cards.append(row);
+
+    rows.set(provider.id, {
+      providerStatus,
+      connectButton,
+      scanButton
+    });
+  }
+
+  async function refreshStatuses() {
+    if (!Account.signedIn) {
+      status.textContent = "Sign in to VAYRO to manage integrations.";
+      return;
+    }
+
+    status.textContent = "Checking your integrations...";
+
+    try {
+      const result = await integrationRequest({
+        action: "integration_status"
+      });
+
+      const integrations = Array.isArray(result.integrations)
+        ? result.integrations
+        : [];
+
+      for (const provider of VAYRO_INTEGRATIONS) {
+        const row = rows.get(provider.id);
+
+        const info = integrations.find(
+          item => item.id === provider.id
+        );
+
+        if (!info) {
+          row.providerStatus.textContent =
+            "Connection status unavailable.";
+
+          row.connectButton.disabled = true;
+
+          if (row.scanButton) {
+            row.scanButton.disabled = true;
+          }
+
+          continue;
+        }
+
+        if (info.error) {
+          row.providerStatus.textContent = info.error;
+
+        } else if (!info.configured) {
+          row.providerStatus.textContent =
+            "Needs setup: add this provider's Auth Config ID " +
+            "to Supabase Edge Function secrets.";
+
+        } else if (info.connected) {
+          row.providerStatus.textContent = "Connected to VAYRO.";
+
+        } else {
+          row.providerStatus.textContent =
+            "Not connected yet.";
+        }
+
+        row.connectButton.disabled =
+          !info.configured || !!info.connected;
+
+        row.connectButton.textContent =
+          info.connected
+            ? "Connected"
+            : info.configured
+              ? "Connect"
+              : "Setup required";
+
+        if (row.scanButton) {
+          row.scanButton.disabled = !info.connected;
+        }
+      }
+
+      status.textContent =
+        "Integration status updated.";
+
+    } catch (error) {
+      console.error("Integration status error:", error);
+      status.textContent = error.message;
+    }
+  }
+
+  async function connectIntegration(providerId) {
+    const row = rows.get(providerId);
+
+    if (!row) return;
+
+    // Open the tab immediately to avoid popup blockers.
+    const authTab = window.open("about:blank", "_blank");
+
+    if (!authTab) {
+      status.textContent =
+        "Popup blocked. Allow popups for VAYRO and try again.";
+      return;
+    }
+
+    authTab.opener = null;
+
+    row.connectButton.disabled = true;
+    row.connectButton.textContent = "Connecting...";
+    status.textContent = "Preparing connection...";
+
+    try {
+      const result = await integrationRequest({
+        action: "connect_integration",
+        provider: providerId
+      });
+
+      if (result.connected) {
+        authTab.close();
+        status.textContent = "This account is already connected.";
+        await refreshStatuses();
+        return;
       }
 
       if (!result.redirect_url) {
-        throw new Error('No connection URL received.');
+        throw new Error("No authorization URL was returned.");
       }
 
-      // Send the new tab to Google's authorization flow.
       authTab.location.replace(result.redirect_url);
 
-      status.textContent = 'Google Calendar authorization opened in a new tab.';
+      status.textContent =
+        "Finish authorization in the new tab, then return here and refresh connections.";
 
     } catch (error) {
-      console.error('Google Calendar connection error:', error);
+      console.error("Integration connection error:", error);
 
       if (!authTab.closed) {
         authTab.close();
       }
 
       status.textContent = error.message;
-      connect.disabled = false;
-      connect.textContent = 'Try again';
+      row.connectButton.disabled = false;
+      row.connectButton.textContent = "Try again";
     }
-
-  }, {
-    className: 'primary'
-  });
-
-
-const checkCalendar = btn("Check today's calendar", async () => {
-  try {
-    checkCalendar.disabled = true;
-    status.textContent = "Reading your calendar...";
-
-    const config = Account.config();
-    const accessToken = await Account.token();
-
-    const start = new Date();
-    start.setHours(0, 0, 0, 0);
-
-    const end = new Date(start);
-    end.setDate(end.getDate() + 1);
-
-    const response = await fetch(
-      `${config.url}/functions/v1/plan-day`,
-      {
-        method: "POST",
-        headers: {
-          "apikey": config.key,
-          "Authorization": `Bearer ${accessToken}`,
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          action: "calendar_events",
-          timeMin: start.toISOString(),
-          timeMax: end.toISOString()
-        })
-      }
-    );
-
-    const result = await response.json();
-
-    if (!response.ok) {
-      throw new Error(result.error || "Calendar request failed.");
-    }
-
-    status.textContent = result.count
-      ? `${result.count} events found today: ${result.events.slice(0, 3).map(e => e.title).join(", ")}`
-      : "Calendar connected! No events found today.";
-
-  } catch (error) {
-    status.textContent = error.message;
-  } finally {
-    checkCalendar.disabled = false;
   }
-}, { className: "primary" });
 
-box.append(connect, checkCalendar, status);
-return box;
+  async function scanGmail() {
+    const gmailRow = rows.get("gmail");
+
+    if (gmailRow?.scanButton) {
+      gmailRow.scanButton.disabled = true;
+      gmailRow.scanButton.textContent = "Searching...";
+    }
+
+    gmailResults.replaceChildren();
+
+    status.textContent =
+      "Searching recent matching Inbox messages...";
+
+    try {
+      const result = await integrationRequest({
+        action: "gmail_scan"
+      });
+
+      if (!Array.isArray(result.emails) || !result.emails.length) {
+        gmailResults.append(
+          el("p", {
+            className: "muted",
+            textContent:
+              "No matching emails were found in the last 30 days."
+          })
+        );
+
+        status.textContent = "Gmail scan completed.";
+        return;
+      }
+
+      gmailResults.append(
+        el("h4", {
+          textContent: `Found ${result.count} matching emails`
+        })
+      );
+
+      for (const email of result.emails) {
+        const subject = email.subject || "No subject";
+        const sender = email.sender || "Unknown sender";
+
+        const parsedDate = email.date
+          ? new Date(email.date)
+          : null;
+
+        const dateLabel =
+          parsedDate && !Number.isNaN(parsedDate.getTime())
+            ? parsedDate.toLocaleString()
+            : "Date unavailable";
+
+        const addButton = btn(
+          "Add as VAYRO task",
+          () => {
+            addTask(
+              `Review email: ${subject}`,
+              dayKey(),
+              false
+            );
+
+            addButton.disabled = true;
+            addButton.textContent = "Added to tasks";
+
+            toast("Email added as a task in VAYRO.");
+          }
+        );
+
+        const emailCard = el(
+          "div",
+          { className: "integration-email" },
+          el("strong", {
+            textContent: subject
+          }),
+          el("p", {
+            className: "muted",
+            textContent: `From: ${sender}`
+          }),
+          el("p", {
+            className: "muted",
+            textContent: dateLabel
+          })
+        );
+
+        if (email.snippet) {
+          emailCard.append(
+            el("p", {
+              className: "muted",
+              textContent: email.snippet
+            })
+          );
+        }
+
+        emailCard.append(addButton);
+
+        emailCard.style.padding = "12px 0";
+        emailCard.style.borderBottom = "1px solid var(--line)";
+
+        gmailResults.append(emailCard);
+      }
+
+      status.textContent =
+        "Gmail scan completed. Review the results before adding tasks.";
+
+    } catch (error) {
+      console.error("Gmail scan error:", error);
+
+      gmailResults.append(
+        el("p", {
+          className: "muted",
+          role: "alert",
+          textContent: error.message
+        })
+      );
+
+      status.textContent = error.message;
+
+    } finally {
+      if (gmailRow?.scanButton) {
+        gmailRow.scanButton.disabled = false;
+        gmailRow.scanButton.textContent =
+          "Scan recent school emails";
+      }
+    }
+  }
+
+  const refreshButton = btn(
+    "Refresh connection status",
+    refreshStatuses
+  );
+
+  box.append(
+    el("p", {
+      className: "muted",
+      textContent:
+        "Connect the services you use. Each connection is authorized separately."
+    }),
+    refreshButton,
+    status,
+    cards,
+    gmailResults
+  );
+
+  refreshStatuses();
+
+  return box;
 }
-
-
-
 // Settings screen
 let themesOpen = false;
 
