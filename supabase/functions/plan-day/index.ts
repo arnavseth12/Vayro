@@ -1,4 +1,3 @@
-
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const cors = {
@@ -82,7 +81,6 @@ async function findIntegrationAccount(
 
   accountsUrl.searchParams.set("user_ids", userId);
   accountsUrl.searchParams.set("auth_config_ids", authConfigId);
-  accountsUrl.searchParams.set("toolkit_slugs", toolkitSlug);
   accountsUrl.searchParams.set("statuses", "ACTIVE");
   accountsUrl.searchParams.set("limit", "10");
 
@@ -108,7 +106,6 @@ async function findIntegrationAccount(
     ? result.items.find(
         (item: any) =>
           item.status === "ACTIVE" &&
-          item.toolkit?.slug?.toLowerCase() === toolkitSlug &&
           item.auth_config?.id === authConfigId,
       )
     : null;
@@ -164,40 +161,383 @@ function extractGmailPayload(root: any) {
   return {};
 }
 
-async function findGoogleCalendarAccount(
+// -----------------------------------------------------------------------------
+// Daily sources: read today's items from every connected app.
+// Uses Composio's proxy, so each request is the provider's own REST API.
+// -----------------------------------------------------------------------------
+
+type SourceEvent = {
+  id: string | null;
+  title: string;
+  start: string | null;
+  end: string | null;
+  allDay: boolean;
+  source: string;
+  link?: string;
+};
+
+type SourceTask = { id: string; title: string; date: string | null; source: string };
+
+type SourceMessage = { id: string; title: string; from: string; source: string };
+
+type SourceResult = {
+  events?: SourceEvent[];
+  tasks?: SourceTask[];
+  messages?: SourceMessage[];
+  note?: string;
+};
+
+// `urls` lists equivalent addresses; the next one is tried if the first is refused.
+async function proxyGet(
   composioKey: string,
-  authConfigId: string,
+  accountId: string,
   userId: string,
-) {
-  const accountsUrl = new URL(
-    "https://backend.composio.dev/api/v3.1/connected_accounts",
-  );
+  urls: string | string[],
+  query: [string, string][] = [],
+  headers: [string, string][] = [],
+): Promise<any> {
+  let failure = "";
 
-  accountsUrl.searchParams.set("user_ids", userId);
-  accountsUrl.searchParams.set("auth_config_ids", authConfigId);
-  accountsUrl.searchParams.set("toolkit_slugs", "googlecalendar");
-  accountsUrl.searchParams.set("statuses", "ACTIVE");
-  accountsUrl.searchParams.set("limit", "10");
+  for (const endpoint of [urls].flat()) {
+    const response = await fetch(
+      "https://backend.composio.dev/api/v3.1/tools/execute/proxy",
+      {
+        method: "POST",
+        headers: { "x-api-key": composioKey, "Content-Type": "application/json" },
+        signal: AbortSignal.timeout(12000),
+        body: JSON.stringify({
+          connected_account_id: accountId,
+          user_id: userId,
+          endpoint,
+          method: "GET",
+          parameters: [
+            ...query.map(([name, value]) => ({ name, value, type: "query" })),
+            ...headers.map(([name, value]) => ({ name, value, type: "header" })),
+          ],
+        }),
+      },
+    );
 
-  const response = await fetch(accountsUrl, {
-    headers: { "x-api-key": composioKey },
-  });
+    const result = await response.json().catch(() => ({}));
 
-  const result = await response.json().catch(() => ({}));
+    // Slack answers 200 with ok:false when it refuses a request.
+    if (response.ok && result.status < 400 && result.data?.ok !== false) {
+      return result.data ?? {};
+    }
 
-  if (!response.ok) {
-    console.error("Composio connected accounts error:", response.status, result);
-    throw new Error("Could not check Google Calendar connection.");
+    failure = String(
+      result.data?.error?.message ?? result.data?.error ?? result.data?.err ??
+        result.error?.message ?? `status ${result.status ?? response.status}`,
+    );
+    console.error("Proxy request failed:", endpoint, failure);
   }
 
-  const account = result.items?.find(
-    (item: any) =>
-      item.status === "ACTIVE" &&
-      item.toolkit?.slug?.toLowerCase() === "googlecalendar" &&
-      item.auth_config?.id === authConfigId,
+  throw new Error(failure.slice(0, 160));
+}
+
+type Reader = (
+  get: (
+    urls: string | string[],
+    query?: [string, string][],
+    headers?: [string, string][],
+  ) => Promise<any>,
+  day: { date: string; timeMin: string; timeMax: string },
+) => Promise<SourceResult>;
+
+const READERS: Record<IntegrationKey, Reader> = {
+  google_calendar: async (get, day) => {
+    const data = await get(
+      "https://www.googleapis.com/calendar/v3/calendars/primary/events",
+      [
+        ["timeMin", day.timeMin],
+        ["timeMax", day.timeMax],
+        ["singleEvents", "true"],
+        ["orderBy", "startTime"],
+        ["maxResults", "50"],
+      ],
+    );
+
+    return {
+      events: (data.items ?? [])
+        .filter((e: any) => e.status !== "cancelled" && e.transparency !== "transparent")
+        .map((e: any) => ({
+          id: e.id ?? null,
+          title: e.summary || "Untitled event",
+          start: e.start?.dateTime ?? e.start?.date ?? null,
+          end: e.end?.dateTime ?? e.end?.date ?? null,
+          allDay: !e.start?.dateTime,
+          source: "Google Calendar",
+          link: e.hangoutLink,
+        })),
+    };
+  },
+
+  outlook: async (get, day) => {
+    const events = await get(
+      "https://graph.microsoft.com/v1.0/me/calendarView",
+      [
+        ["startDateTime", day.timeMin],
+        ["endDateTime", day.timeMax],
+        ["$select", "id,subject,start,end,isAllDay,isCancelled,showAs,onlineMeeting"],
+        ["$top", "50"],
+      ],
+      [["Prefer", 'outlook.timezone="UTC"']],
+    );
+
+    const since = new Date(Date.now() - 3 * 864e5).toISOString();
+    const mail = await get(
+      "https://graph.microsoft.com/v1.0/me/mailFolders/inbox/messages",
+      [
+        ["$filter", `receivedDateTime ge ${since} and isRead eq false`],
+        ["$orderby", "receivedDateTime desc"],
+        ["$select", "id,subject,from"],
+        ["$top", "8"],
+      ],
+    );
+
+    const utc = (value?: string) => (value ? `${value.slice(0, 19)}Z` : null);
+
+    return {
+      events: (events.value ?? [])
+        .filter((e: any) => !e.isCancelled && e.showAs !== "free")
+        .map((e: any) => ({
+          id: e.id,
+          title: e.subject || "Untitled event",
+          start: e.isAllDay ? e.start?.dateTime?.slice(0, 10) : utc(e.start?.dateTime),
+          end: e.isAllDay ? e.end?.dateTime?.slice(0, 10) : utc(e.end?.dateTime),
+          allDay: !!e.isAllDay,
+          source: "Outlook",
+          link: e.onlineMeeting?.joinUrl,
+        })),
+      messages: (mail.value ?? []).map((m: any) => ({
+        id: m.id,
+        title: m.subject || "No subject",
+        from: m.from?.emailAddress?.name ?? "",
+        source: "Outlook",
+      })),
+    };
+  },
+
+  gmail: async (get) => {
+    const base = [
+      "https://gmail.googleapis.com/gmail/v1/users/me/messages",
+      "https://www.googleapis.com/gmail/v1/users/me/messages",
+    ];
+    const list = await get(base, [
+      ["q", "in:inbox is:unread newer_than:3d -category:promotions -category:social"],
+      ["maxResults", "8"],
+    ]);
+
+    const messages = await Promise.all(
+      (list.messages ?? []).map(async ({ id }: any) => {
+        const m = await get(base.map((url) => `${url}/${id}`), [
+          ["format", "metadata"],
+          ["metadataHeaders", "Subject"],
+          ["metadataHeaders", "From"],
+        ]);
+        const header = (name: string) =>
+          m.payload?.headers?.find((h: any) => h.name === name)?.value ?? "";
+
+        return {
+          id,
+          title: header("Subject") || "No subject",
+          from: header("From").replace(/\s*<.*>$/, ""),
+          source: "Gmail",
+        };
+      }),
+    );
+
+    return { messages };
+  },
+
+  google_tasks: async (get, day) => {
+    const base = [
+      "https://tasks.googleapis.com/tasks/v1",
+      "https://www.googleapis.com/tasks/v1",
+    ];
+    const lists = await get(base.map((b) => `${b}/users/@me/lists`));
+
+    const perList = await Promise.all(
+      (lists.items ?? []).slice(0, 8).map((list: any) =>
+        get(base.map((b) => `${b}/lists/${list.id}/tasks`), [
+          ["showCompleted", "false"],
+          ["maxResults", "100"],
+        ])
+      ),
+    );
+
+    return {
+      tasks: perList
+        .flatMap((data: any) => data.items ?? [])
+        .filter((t: any) => t.title && (!t.due || t.due.slice(0, 10) <= day.date))
+        .map((t: any) => ({
+          id: `gtask:${t.id}`,
+          title: t.title,
+          date: t.due ? t.due.slice(0, 10) : null,
+          source: "Google Tasks",
+        })),
+    };
+  },
+
+  clickup: async (get, day) => {
+    const base = "https://api.clickup.com/api/v2";
+    const [me, teams] = await Promise.all([get(`${base}/user`), get(`${base}/team`)]);
+
+    const perTeam = await Promise.all(
+      (teams.teams ?? []).slice(0, 3).map((team: any) =>
+        get(`${base}/team/${team.id}/task`, [
+          ["assignees[]", String(me.user?.id)],
+          ["due_date_lt", String(Date.parse(day.timeMax))],
+          ["include_closed", "false"],
+          ["subtasks", "true"],
+        ])
+      ),
+    );
+
+    return {
+      tasks: perTeam
+        .flatMap((data: any) => data.tasks ?? [])
+        .map((t: any) => ({
+          id: `clickup:${t.id}`,
+          title: t.name,
+          date: t.due_date ? new Date(Number(t.due_date)).toISOString().slice(0, 10) : null,
+          source: "ClickUp",
+        })),
+    };
+  },
+
+  slack: async (get) => {
+    const after = new Date(Date.now() - 3 * 864e5).toISOString().slice(0, 10);
+    const data = await get("https://slack.com/api/search.messages", [
+      ["query", `to:me after:${after}`],
+      ["count", "8"],
+      ["sort", "timestamp"],
+    ]);
+
+    return {
+      messages: (data.messages?.matches ?? []).map((m: any) => ({
+        id: `${m.channel?.id}:${m.ts}`,
+        title: String(m.text ?? "").slice(0, 140) || "Message",
+        from: m.username ?? "",
+        source: "Slack",
+      })),
+    };
+  },
+
+  teams: async (get) => {
+    const data = await get("https://graph.microsoft.com/v1.0/me/chats", [
+      ["$expand", "lastMessagePreview"],
+      ["$top", "20"],
+    ]);
+    const since = Date.now() - 3 * 864e5;
+
+    return {
+      messages: (data.value ?? [])
+        .filter((c: any) => Date.parse(c.lastMessagePreview?.createdDateTime) > since)
+        .slice(0, 8)
+        .map((c: any) => ({
+          id: c.id,
+          title: String(c.lastMessagePreview.body?.content ?? "")
+            .replace(/<[^>]*>/g, " ").trim().slice(0, 140) || "Message",
+          from: c.lastMessagePreview.from?.user?.displayName ?? c.topic ?? "",
+          source: "Microsoft Teams",
+        })),
+    };
+  },
+
+  google_meet: async () => ({
+    note: "Meet links arrive with your Google Calendar events.",
+  }),
+
+  whatsapp_business: async () => ({
+    note: "Connected. WhatsApp has no way to read past messages, so nothing is added to the plan.",
+  }),
+};
+
+async function readDaySources(
+  userId: string,
+  day: { date: string; timeMin: string; timeMax: string },
+) {
+  const composioKey = Deno.env.get("COMPOSIO_API_KEY");
+  const events: SourceEvent[] = [];
+  const tasks: SourceTask[] = [];
+  const messages: SourceMessage[] = [];
+  const sources: { name: string; ok: boolean; detail: string }[] = [];
+
+  if (!composioKey) return { events, tasks, messages, sources };
+
+  await Promise.all(
+    (Object.keys(INTEGRATION_CONFIGS) as IntegrationKey[]).map(async (key) => {
+      const integration = INTEGRATION_CONFIGS[key];
+      const authConfigId = Deno.env.get(integration.env);
+      if (!authConfigId) return;
+
+      try {
+        const account = await findIntegrationAccount(
+          composioKey,
+          authConfigId,
+          integration.toolkit,
+          userId,
+        );
+        if (!account) return;
+
+        const result = await READERS[key](
+          (urls, query, headers) =>
+            proxyGet(composioKey, account.id, userId, urls, query, headers),
+          day,
+        );
+
+        events.push(...(result.events ?? []));
+        tasks.push(...(result.tasks ?? []));
+        messages.push(...(result.messages ?? []));
+
+        const counts = [
+          result.events && `${result.events.length} events`,
+          result.tasks && `${result.tasks.length} tasks`,
+          result.messages && `${result.messages.length} messages`,
+        ].filter(Boolean).join(", ");
+
+        sources.push({ name: integration.name, ok: true, detail: result.note ?? counts });
+      } catch (error) {
+        console.error("Source failed:", key, error);
+        sources.push({
+          name: integration.name,
+          ok: false,
+          detail: error instanceof Error ? error.message : "Could not read.",
+        });
+      }
+    }),
   );
 
-  return account || null;
+  return { events, tasks, messages, sources };
+}
+
+const toMinutes = (time: string) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5));
+
+// Turns any event time into HH:MM on the user's own clock for `date`.
+function localClock(value: unknown, timezone: string, date: string, fallback: string) {
+  const text = String(value ?? "");
+  if (!text.includes("T")) return fallback;
+
+  // No offset means it is already local time.
+  if (!/(Z|[+-]\d\d:?\d\d)$/.test(text)) {
+    const day = text.slice(0, 10);
+    return day < date ? "00:00" : day > date ? "23:59" : text.slice(11, 16);
+  }
+
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: timezone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(new Date(text));
+  const get = (type: string) => parts.find((p) => p.type === type)?.value ?? "";
+  const day = `${get("year")}-${get("month")}-${get("day")}`;
+
+  return day < date ? "00:00" : day > date ? "23:59" : `${get("hour")}:${get("minute")}`;
 }
 
 function localDateInTimezone(timezone: string) {
@@ -506,6 +846,27 @@ if (body.action === "gmail_scan") {
   });
 }
 
+    // ACTION: Today's events, tasks and messages from every connected app.
+    if (body.action === "day_sources") {
+      const timeMin = Date.parse(body.timeMin);
+      const timeMax = Date.parse(body.timeMax);
+      const date = String(body.date ?? "");
+
+      if (
+        !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
+        !(timeMax > timeMin) ||
+        timeMax - timeMin > 48 * 60 * 60 * 1000
+      ) {
+        return json({ error: "Invalid date range." }, 400);
+      }
+
+      return json(await readDaySources(user.id, {
+        date,
+        timeMin: new Date(timeMin).toISOString(),
+        timeMax: new Date(timeMax).toISOString(),
+      }));
+    }
+
     // ACTION 1: Create a Google Calendar connection through Composio.
     if (body.action === "connect_google") {
       const composioKey = Deno.env.get("COMPOSIO_API_KEY");
@@ -563,9 +924,10 @@ if (body.action === "gmail_scan") {
 
       let account: any;
       try {
-        account = await findGoogleCalendarAccount(
+        account = await findIntegrationAccount(
           composioKey,
           authConfigId,
+          "googlecalendar",
           user.id,
         );
       } catch (error) {
@@ -865,13 +1227,51 @@ if (String(now) >= String(dayEnd)) {
 
     if ((row?.n ?? 0) >= LIMIT) {
       return json({
-        error: "One AI plan per day on the free plan.",
+        error: `You have used all ${LIMIT} AI plans for today.`,
       }, 429);
     }
 
-    const response = await fetch(
-      "https://api.groq.com/openai/v1/chat/completions",
+    // Give the model one simple clock: everything in the user's local time.
+    const busy = events
+      .filter((e: any) => !e.allDay && e.start)
+      .map((e: any) => {
+        const start = localClock(e.start, String(timezone), today, "00:00");
+        const end = localClock(e.end, String(timezone), today, "");
+        return {
+          title: String(e.title ?? "Event").slice(0, 200),
+          start,
+          end: end > start ? end : start,
+        };
+      });
+    const allDay = events.filter((e: any) => e.allDay).map((e: any) => String(e.title));
+
+    const messages = [
       {
+        role: "system",
+        content: `You are VAYRO's daily planning assistant.
+
+Create a realistic schedule for today. All times are the user's local 24-hour clock.
+
+Rules:
+- Schedule tasks between now and dayEnd.
+- "busy" entries are fixed commitments. Never overlap them and do not repeat them as blocks.
+- A task with fixedTime=true keeps its time.
+- Prioritize top tasks, urgent work, and tasks due today, then overdue, then undated.
+- Estimate a sensible length for each task from its title.
+- Leave short breaks between focused sessions.
+- Do not invent tasks, meetings, or deadlines.
+- Copy each task id exactly. Use null as the id for breaks.
+- Leave out a task that cannot reasonably fit.
+- Return ONLY JSON: {"blocks":[{"id":"task id or null","title":"...","start":"HH:MM","end":"HH:MM"}],"note":"One short sentence explaining the plan."}`,
+      },
+      {
+        role: "user",
+        content: JSON.stringify({ date: today, now, dayEnd, busy, allDay, tasks }),
+      },
+    ];
+
+    const askGroq = (extra: Record<string, unknown>) =>
+      fetch("https://api.groq.com/openai/v1/chat/completions", {
         method: "POST",
         headers: {
           Authorization: `Bearer ${groqKey}`,
@@ -879,60 +1279,16 @@ if (String(now) >= String(dayEnd)) {
         },
         body: JSON.stringify({
           model,
-          max_completion_tokens: 2000,
-          reasoning_effort: "low",
-          include_reasoning: false,
+          max_completion_tokens: 4000,
           response_format: { type: "json_object" },
-          messages: [
-            {
-              role: "system",
-              content: `You are VAYRO's daily planning assistant.
-
-Create a realistic, organized daily schedule for the provided local date and timezone.
-
-Rules:
-- Schedule tasks between now and dayEnd.
-- Treat calendar events as fixed commitments. Never overlap them.
-- Treat tasks with fixedTime=true as fixed commitments too. Preserve their time.
-- Prioritize top tasks, urgent work, and tasks due today.
-- Overdue tasks may be scheduled today when they fit.
-- Undated tasks may be scheduled if there is room.
-- Do not schedule tasks due on a future date.
-- Leave short breaks between focused work sessions.
-- Do not invent tasks, meetings, or deadlines.
-- Use each task's original ID exactly. Use null for breaks or event-only blocks.
-- A block's start and end must be valid 24-hour HH:MM values.
-- Do not overlap any blocks with fixed events or with each other.
-- If a task cannot reasonably fit, leave it out.
-- Return ONLY valid JSON in this exact general format:
-
-{
-  "blocks": [
-    {
-      "id": "task id or null",
-      "title": "Task title or break description",
-      "start": "HH:MM",
-      "end": "HH:MM"
-    }
-  ],
-  "note": "One short sentence explaining the plan."
-}`,
-            },
-            {
-              role: "user",
-              content: JSON.stringify({
-                date: today,
-                timezone,
-                now,
-                dayEnd,
-                events,
-                tasks,
-              }),
-            },
-          ],
+          messages,
+          ...extra,
         }),
-      },
-    );
+      });
+
+    let response = await askGroq({ reasoning_effort: "low", include_reasoning: false });
+    // Some models reject the reasoning options.
+    if (response.status === 400) response = await askGroq({});
 
     if (!response.ok) {
       const errorText = await response.text();
@@ -974,19 +1330,29 @@ Rules:
       return json({ error: "Invalid AI plan format." }, 502);
     }
 
-    // Confirm the model returned well-formed time blocks before storing usage.
-    const validBlocks = plan.blocks.every((block: any) =>
-      block &&
-      typeof block.title === "string" &&
-      /^([01]\d|2[0-3]):[0-5]\d$/.test(block.start || "") &&
-      /^([01]\d|2[0-3]):[0-5]\d$/.test(block.end || "") &&
-      block.end > block.start &&
-      (block.id === null || typeof block.id === "string")
-    );
+    // Keep every usable block. Drop only the bad or overlapping ones.
+    const isClock = (v: unknown) => /^([01]\d|2[0-3]):[0-5]\d$/.test(String(v));
+    const taken = busy.map((e: any) => [toMinutes(e.start), toMinutes(e.end)]);
+    const taskIds = new Set(tasks.map((t: any) => String(t.id)));
 
-    if (!validBlocks) {
-      return json({ error: "The AI returned invalid schedule times." }, 502);
-    }
+    plan.blocks = plan.blocks
+      .filter((b: any) =>
+        b && typeof b.title === "string" && isClock(b.start) && isClock(b.end) &&
+        b.end > b.start && b.start >= now && b.end <= dayEnd
+      )
+      .sort((a: any, b: any) => a.start.localeCompare(b.start))
+      .filter((b: any) => {
+        const [start, end] = [toMinutes(b.start), toMinutes(b.end)];
+        if (taken.some(([from, to]: number[]) => start < to && end > from)) return false;
+        taken.push([start, end]);
+        return true;
+      })
+      .map((b: any) => ({
+        id: taskIds.has(String(b.id)) ? String(b.id) : null,
+        title: b.title,
+        start: b.start,
+        end: b.end,
+      }));
 
     // Empty plans should not consume the daily AI allowance.
 if (plan.blocks.length === 0) {

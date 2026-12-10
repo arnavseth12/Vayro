@@ -7,3 +7,6 @@ const vayro_CONFIG={
   providers:['google','apple','github'], // only list providers you have switched on in Supabase: google, apple, github, azure (Microsoft)
   adminTools:true            // set to false before sharing vayro with testers, to hide the local Admin screen
 };
+
+// The Admin entry is shown unless a deployment turns adminTools off.
+const adminOn=()=>vayro_CONFIG.adminTools!==false;

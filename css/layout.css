@@ -1,22 +1,24 @@
 aside{width:260px;flex:none;background:var(--side);border:1px solid var(--line);border-radius:var(--r-xl);padding:12px 8px;overflow:hidden;font-size:14px;display:flex;flex-direction:column;box-shadow:var(--lift)}
 /* The sidebar's contents scroll inside the rounded shell and fade out at both edges. */
-.side-scroll{display:flex;flex-direction:column;gap:2px;flex:1;min-height:0;overflow:auto;padding:16px 8px 24px 8px;scrollbar-width:thin;scrollbar-color:var(--edge) transparent;
+.side-scroll{display:flex;flex-direction:column;gap:4px;flex:1;min-height:0;overflow:auto;padding:16px 8px 24px 8px;scrollbar-width:thin;scrollbar-color:var(--edge) transparent;
   mask-image:linear-gradient(to bottom,transparent 0,#000 18px,#000 calc(100% - 22px),transparent 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18px,#000 calc(100% - 22px),transparent 100%)}
 .side-scroll>*{flex-shrink:0}
 .side-scroll>button{display:block;width:100%}
-.label{color:var(--muted);font-size:12px;margin:14px 8px 4px}
+.label{color:var(--muted);font-size:12px;margin:16px 8px 4px}
 .row{display:flex;align-items:center}
 .row .name{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .row .act{opacity:.6;padding:4px 8px}
 .row:hover .act,.row:focus-within .act,.row.on .act{opacity:1}
 .row.before{box-shadow:0 -2px 0 var(--accent)}
+/* Keep scrolled sections below the fixed menu on phones and desktop. */
+html{scroll-padding-top:88px}
 /* The page fades in under the menu button as it scrolls. */
-main{flex:1;overflow:auto;padding:40px 24px calc(200px + env(safe-area-inset-bottom));scrollbar-width:thin;scrollbar-color:var(--edge) transparent;
+main{flex:1;overflow:auto;padding:40px 24px calc(200px + env(safe-area-inset-bottom));scroll-padding-top:88px;scrollbar-width:thin;scrollbar-color:var(--edge) transparent;
   mask-image:linear-gradient(to bottom,transparent 0,#000 36px);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 36px)}
 .wrap{max-width:var(--width,720px);margin:auto}
 .pop{position:fixed;background:var(--pop);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--lift-lg);padding:8px;z-index:20;max-height:300px;overflow:auto;min-width:240px}
 .pop button{display:block;width:100%;border-radius:var(--r-md)}
 @media(max-width:640px){body{display:block;height:auto}main{padding:24px 16px calc(160px + env(safe-area-inset-bottom))}.row .act{opacity:1}}
-.brand{font-weight:600;font-size:18px;padding:2px 8px 8px}
+.brand{font-weight:600;font-size:18px;padding:4px 8px 8px}
 .sub{margin-left:16px}
 .sub button{display:block;width:100%}

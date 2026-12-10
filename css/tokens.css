@@ -19,7 +19,7 @@
   --line:color-mix(in oklch,var(--text) 13%,transparent);
   --edge:color-mix(in oklch,var(--text) 22%,transparent);
   --hover:color-mix(in oklch,var(--text) 8%,transparent);
-  --muted:color-mix(in oklch,var(--text) 68%,var(--bg));
+  --muted:color-mix(in oklch,var(--text) 73%,var(--bg));
 
   /* label color on top of --accent. theme.js picks dark or light text so it reaches 4.5:1 */
   --on-accent:var(--bg);

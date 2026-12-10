@@ -157,11 +157,11 @@ function gate(){
   document.body.append(o);
 }
 // Sign in or create an account at any time (from the sidebar).
-function accountDialog(){
+function accountDialog(reason){
   $('.overlay[aria-label="Account"]')?.remove();
   const w=el('div',{className:'wrap'}), o=el('div',{className:'overlay'},w);
   o.setAttribute('role','dialog');o.setAttribute('aria-label','Account');
-  w.append(el('h1',{textContent:'Your account'}),el('p',{className:'lead',textContent:'Save your notes online and open them on any device.'}),
+  w.append(el('h1',{textContent:'Your account'}),el('p',{className:'lead',textContent:reason||'Save your notes online and open them on any device.'}),
     authForm({mode:'up',split:true,onChange:()=>o.remove()}),el('div',{className:'nav'},btn('Close',()=>o.remove())));
   document.body.append(o);
 }

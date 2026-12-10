@@ -46,8 +46,28 @@ aside .capture-main{margin-bottom:12px;padding:8px}
 .today-block h2{font-size:1.25em;font-weight:600;color:var(--text);margin:16px 0 8px}
 .task{border-bottom:1px solid var(--line);padding:8px 0}
 .task:last-child{border-bottom:0}
-.task input[type=checkbox],.routine input[type=checkbox]{appearance:none;width:24px;height:24px;flex:none;margin:0;padding:0;border:2px solid var(--muted);border-radius:var(--r-sm);background:var(--bg);cursor:pointer;vertical-align:middle}
-.task input[type=checkbox]:checked,.routine input[type=checkbox]:checked{background:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 3px var(--bg)}
+/* One checkbox style for tasks, routines and settings. */
+input[type=checkbox]{appearance:none;-webkit-appearance:none;width:24px;height:24px;flex:none;margin:0;padding:0;border:2px solid var(--muted);border-radius:var(--r-sm);background:var(--bg);cursor:pointer;vertical-align:middle}
+input[type=checkbox]:hover{border-color:var(--text)}
+input[type=checkbox]:checked{background:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 3px var(--bg)}
+input[type=checkbox]:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+input[type=checkbox]:disabled{opacity:.45;cursor:default}
+.checkhit{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:none;margin:-10px;border-radius:var(--r-md);cursor:pointer}
+.task{min-height:44px}
+
+/* settings: one labeled row per field */
+.settings-rows{display:grid;margin:8px 0 16px}
+.setting code{font-size:.9em}
+.setting{display:flex;flex-direction:column;gap:8px;padding:16px 0;border-bottom:1px solid var(--line)}
+.setting>label{display:flex;flex-direction:column;gap:8px;align-items:stretch;margin:0;max-width:none;font-weight:600}
+.setting input:not([type=checkbox]),.setting select{width:100%;min-height:44px;margin:0}
+.setting.check{padding:8px 0}
+.setting.check>label{flex-direction:row;align-items:center;gap:12px;min-height:44px;font-weight:500}
+.setting-label{display:block;font-weight:600}
+.setting .muted{margin:0;font-size:13px}
+.wrap>details>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:8px 0;font-weight:600}
+.wrap>details>summary::after{content:'';width:8px;height:8px;flex:none;border:solid var(--muted);border-width:2px 2px 0 0;transform:rotate(45deg) translateY(-2px);transition:transform .15s}
+.wrap>details[open]>summary::after{transform:rotate(135deg) translateY(-2px)}
 .task[data-rank]:before{content:attr(data-rank);font:600 1.75em/1 var(--display);color:var(--accent);width:24px;flex:none}
 .habit{border:1px solid var(--edge)!important;padding:8px 16px}
 .habit[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)!important}
@@ -74,3 +94,14 @@ aside .capture-main{margin-bottom:12px;padding:8px}
 details>summary{cursor:pointer}
 @media(max-width:640px){.arc{width:88px}.hero h1{font-size:2.5em}}
 label{max-width:100%}input[type=file]{width:100%;max-width:100%}
+
+/* File inputs keep the paper look instead of the browser's blue button. */
+input[type=file]{width:100%;min-height:44px;padding:8px}
+input[type=file]::file-selector-button{font:inherit;font-weight:600;color:var(--text);background:var(--card);border:1px solid var(--edge);border-radius:var(--r-md);padding:8px 16px;margin-right:12px;cursor:pointer}
+input[type=file]::file-selector-button:hover{background:var(--tint)}
+
+/* Every button keeps a 44px touch target. */
+button{min-width:44px;min-height:44px}
+
+/* Placeholders are real text, so they use the readable muted token. */
+::placeholder{color:var(--muted);opacity:1}
