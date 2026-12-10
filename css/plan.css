@@ -1,0 +1,344 @@
+/* ==========================================================================
+   Blumi — the plan
+   One paper band, one detailed day sheet, one replay.
+   ========================================================================== */
+
+.plan {
+  background: var(--paper);
+}
+
+.plan__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: clamp(48px, 6vw, 80px);
+  align-items: start;
+}
+
+.plan__intro {
+  position: sticky;
+  top: calc(var(--nav-h) + 48px);
+}
+
+.plan__intro .lead {
+  margin-top: 20px;
+  font-size: 17.5px;
+}
+
+.plan__note {
+  margin-top: 36px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.plan__note-label {
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.plan__note p:last-child {
+  max-width: 270px;
+  margin-top: 7px;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+
+.plan__replay {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 28px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--line-strong);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+  transition: border-color var(--dur-1) var(--ease);
+}
+
+.plan__replay:hover {
+  border-bottom-color: var(--ink);
+}
+
+.plan__replay svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* ---- the day sheet ----------------------------------------------------- */
+
+.plan__window {
+  width: 100%;
+  max-width: 760px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--white);
+}
+
+.plan__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px 28px 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.plan__date {
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+.plan__top h3 {
+  margin-top: 3px;
+  font-size: 27px;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.plan__status {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 240px;
+  padding-top: 2px;
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.plan__status svg {
+  width: 14px;
+  height: 14px;
+  margin-top: 2px;
+  flex: none;
+}
+
+.plan__status strong {
+  display: block;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.plan__summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding: 11px 28px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-3);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.plan__summary span + span::before {
+  content: "·";
+  margin-right: 16px;
+  color: var(--line-strong);
+}
+
+/* ---- timeline ---------------------------------------------------------- */
+
+.timeline {
+  padding: 6px 28px 10px;
+}
+
+.tl {
+  display: grid;
+  grid-template-columns: 50px 14px minmax(0, 1fr);
+  gap: 12px;
+  align-items: stretch;
+  padding: 10px 0;
+}
+
+.tl + .tl {
+  border-top: 1px solid #f0eeea;
+}
+
+.tl__time {
+  padding-top: 2px;
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.tl__rail {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.tl__rail::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  bottom: -10px;
+  width: 1px;
+  background: var(--line);
+}
+
+.tl:first-child .tl__rail::before {
+  top: 10px;
+}
+
+.tl:last-child .tl__rail::before {
+  bottom: 10px;
+}
+
+.tl__dot {
+  position: relative;
+  z-index: 1;
+  width: 7px;
+  height: 7px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: #d2cfc8;
+  box-shadow: 0 0 0 4px var(--white);
+}
+
+.tl--focus .tl__dot {
+  background: var(--ink-2);
+}
+
+.tl--moved .tl__dot {
+  background: var(--accent);
+}
+
+.tl__body {
+  min-width: 0;
+  padding-bottom: 1px;
+}
+
+.tl__title {
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.tl__why {
+  margin-top: 2px;
+  color: var(--ink-3);
+  font-size: 13.5px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.tl__why span {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tl--moved .tl__why {
+  color: var(--accent);
+}
+
+.tl__flag {
+  display: inline-block;
+  margin-left: 7px;
+  color: var(--accent);
+  font-size: 12px;
+}
+
+.tl--break .tl__title {
+  color: var(--ink-2);
+}
+
+.plan__foot {
+  padding: 13px 28px;
+  border-top: 1px solid var(--line);
+}
+
+.plan__foot p {
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ---- responsive -------------------------------------------------------- */
+
+@media (max-width: 1080px) {
+  .plan__grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .plan__intro {
+    position: static;
+    max-width: 620px;
+  }
+
+  .plan__note p:last-child {
+    max-width: 420px;
+  }
+
+  .plan__window {
+    max-width: 760px;
+  }
+}
+
+@media (max-width: 800px) {
+  .plan__top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 20px;
+  }
+
+  .plan__top h3 {
+    font-size: 23px;
+  }
+
+  .plan__status {
+    max-width: none;
+    padding-top: 0;
+    font-size: 12px;
+    text-align: left;
+  }
+
+  .plan__summary {
+    padding: 10px 20px;
+    gap: 4px 14px;
+  }
+
+  .plan__summary span + span::before {
+    display: none;
+  }
+
+  .timeline {
+    padding: 4px 20px 8px;
+  }
+
+  .tl {
+    grid-template-columns: 42px 12px minmax(0, 1fr);
+    gap: 10px;
+    padding: 10px 0;
+  }
+
+  .tl--optional {
+    display: none;
+  }
+
+  .plan__foot {
+    padding: 12px 20px;
+  }
+}
+
+@media (max-width: 520px) {
+  .plan__intro .lead {
+    font-size: 16.5px;
+  }
+
+  .plan__note {
+    margin-top: 28px;
+  }
+}

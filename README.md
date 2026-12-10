@@ -1,80 +1,126 @@
-# vayro
+# Blumi — landing page
 
-A calm daily planner: Today, day and week planner, quick capture, habits and routines, goals, life areas and weekly reset. It starts simple; switch on notes, goals, life areas or classes in Settings > Customize. Pick templates on the Community page.
+The landing page for **Blumi**, a quiet planning assistant. Blumi reads the
+calendar, tasks, mail and messages you already use, then writes one calm plan for
+the day and re-sorts it when the day moves.
 
-## Quick start
-
-vayro has no packages to install. You only need [Node.js](https://nodejs.org) 18 or newer. From the folder that contains this README, run:
-
-```bash
-node server/server.js
-```
-
-Then open http://127.0.0.1:3000 in your browser.
+This is a static page: HTML, CSS and a few JavaScript modules. No build step, no
+packages, no framework.
 
 ## Run it
-- Quickest: double-click `index.html`.
-- With remote save: install Node.js, run `node server/server.js` in this folder, open http://127.0.0.1:3000,
-  then Settings > Remote save > Turn on remote save.
 
-## Daily page
-A typewriter for writing about your day. There is no delete or paste. Sound can be turned off.
-Saved pages appear in the gallery. Photos are stored in this browser (IndexedDB): they are included in
-JSON backups but are **not** copied by remote save.
+ES modules need a web address. Do not open `index.html` directly as a file.
 
-## Admin and test mode
-Open **Settings > Admin** (or open `index.html#admin`) and create a login. There is no default password.
-Test mode lets you try onboarding, any setup step or sample data without saving or syncing anything.
-The login is stored only in this browser and is not real security: it does not protect or encrypt your data.
+```bash
+PORT=4173 node serve.cjs
+```
 
-## Accounts (sign up and sign in)
+Then open **http://127.0.0.1:4173**.
 
-vayro uses **Supabase** for accounts. It stores emails and password hashes, handles Google, Apple and GitHub sign-in, and holds each person's saved planner. Nothing else runs on your side: the app stays plain files.
+Any static host works too. Upload the whole `blumi/` folder.
 
-1. Create a free project at supabase.com.
-2. In **SQL Editor**, paste and run `supabase/schema.sql`. This creates the table and the rules that let each person see only their own notes.
-3. In **Project Settings > API**, copy the Project URL and the `anon` (publishable) key into `js/config.js`. Never use the `service_role` key.
-4. In **Authentication > URL Configuration**, set Site URL to where vayro is served (for example `http://localhost:3000`) and add the same address under Redirect URLs. Add your real address when you deploy.
-5. In **Authentication > Providers**, switch on Email, then each of Google, Apple and GitHub you want. Each shows the callback URL to paste into that provider's developer console. Remove any provider you do not enable from `providers` in `js/config.js`.
-6. Run `node server/server.js` and open http://localhost:3000. The last setup step now creates real accounts.
+## The design
 
-Good to know:
-- Email confirmation is on by default. For quick testing you can turn it off under Authentication > Providers > Email.
-- Google, Apple, GitHub and email links need vayro opened from a web address, not a file. Email and password also works from a file.
-- Apple needs a paid Apple Developer account. Start with Google and GitHub.
-- Supabase's built-in email sender is limited to a few emails an hour. Add your own SMTP before inviting many testers.
-- Notes and daily pages save to the account. Photos stay in the browser for now.
-- Before sharing publicly, set `adminTools:false` in `js/config.js`, add a privacy page, and follow each provider's official sign-in button rules.
-- Signing in on a browser that holds another account's notes downloads a backup and clears them first.
-- The Admin screen can point a browser at a different Supabase project for testing without editing files.
+A white page, not a wallpaper. The page is built around one large product
+moment: the **Today** window, framed in black desktop chrome.
 
-## Remote save
-Notes save in the browser first, then copy to the server about 2 seconds later.
-There are no accounts yet; a random sync code identifies your workspace. Treat it like a password.
+- White ground, black ink, one ember accent. No background image.
+- Schibsted Grotesk, self-hosted. One variable font file. Large display type,
+  tabular numbers in the plan.
+- The hero is centered: a two-line statement, one black pill, one quiet text
+  link, then the plan window. The detailed plan gets its own paper band below.
+- The privacy section uses a dark permission window. The page stays white.
+- Blumi stays a plain white circle with two round dots. On a white page, the
+  white circle sits on a small dark app tile, so it stays visible.
+- One entrance for the page. The detailed plan writes in when it reaches the
+  screen and can be replayed. Nothing else loops.
 
-By default the server only accepts connections from the same computer. To reach it from other devices,
-host it somewhere with HTTPS and a disk that persists, and set `HOST=0.0.0.0`.
-Never send the sync code over plain http across a network. Data is stored unencrypted in `server/data/`.
+The visual direction follows concepts from
+[VoiceOS](https://www.voiceos.com/): the calm white field, the oversized centered
+headline, one black pill, and a large product window near the fold. It is not a
+copy. The wordmark, the plan, the dark permission sheet, the ember accent and the
+Blumi are Blumi's own. There is no VoiceOS logo, copy, orb, blue palette, YC badge
+or desktop wallpaper on the page.
 
-Settings: `PORT`, `HOST`, `vayro_DATA`, `vayro_MAX_WORKSPACES` (default 5; anyone who can reach the
-server can create a workspace until the limit is reached). This is a personal-use server, not ready for public sign-ups.
+## The design skill
 
-When accounts are added: replace the sync code in `script.js` (`request`) and `server/server.js` (`api`).
+The build follows [Impeccable](https://github.com/pbakaus/impeccable) by Paul
+Bakaus (Apache 2.0). The rules that shaped it:
 
-## Folders
-- `script.js` remote saving
-- `assets/typewriter/` typewriter picture layers (key positions are in `js/data/typewriter-layout.js`)
-- `css/` styles
-- `js/core/` data and helpers
-- `js/admin/` local admin login and test mode
-- `js/data/` themes and templates (add a template here)
-- `js/editor/` block editor and slash commands
-- `js/features/` planner, sections, goals, routines, classes, backup
-- `js/views/` screens (today, inbox, week, habits, reset...)
-- `js/ui/` theme, sidebar, search
-- `js/onboarding/` setup steps
-- `server/` sync server
+- One accent, used for real state, not decoration.
+- No eyebrow labels above headings. The heading carries its own weight.
+- No glass or blur as decoration. No gradient text. No gloss.
+- One authored motion, with a reduced-motion path.
+- Body and small text at 4.5:1 contrast or better.
+- Declare elevation once: a border or a shadow, not both.
+- Real controls, real form states, visible focus.
 
-## Seeing an old version?
-The bottom of the sidebar should say **vayro 2.0**. If not, stop the old server (Ctrl+C), start it again from inside this `vayro` folder, and hard-refresh (Ctrl+Shift+R, or Cmd+Shift+R on a Mac).
-If you copied files into your own layout, copy everything, including `assets/typewriter/`.
+The earlier unslop pass (Damir Sokolovsky, CC BY 4.0) still informs the flat
+surfaces and the one-accent rule.
+
+## The font
+
+`assets/fonts/schibsted-grotesk.woff2` is **Schibsted Grotesk**, under the SIL
+Open Font License 1.1. It is self-hosted so the page needs no font request.
+
+Schibsted Grotesk keeps the clean, modern grotesque the page needs, with
+character in the a, t and g.
+
+## What is in here
+
+```text
+blumi/
+├── index.html                 structure and copy
+├── serve.cjs                  zero-dependency local server
+├── README.md
+├── FILE-TREE.md
+├── assets/
+│   ├── favicon.svg            white Blumi on an ink tile
+│   ├── icons.svg              the line icons used on the page
+│   └── fonts/
+│       └── schibsted-grotesk.woff2  self-hosted variable font
+├── css/
+│   ├── tokens.css             colour, type, layout, motion
+│   ├── base.css               reset, font face, type, buttons
+│   ├── motion.css             one entrance and the plan replay
+│   ├── nav.css                white sticky bar and mobile sheet
+│   ├── hero.css               hero, today window, why column
+│   ├── steps.css              centered four-step section
+│   ├── plan.css               paper band, detailed plan, replay
+│   ├── reading.css            the app table
+│   ├── privacy.css            copy and the dark permission window
+│   ├── closing.css            early-access form and footer
+│   └── mascot.css             the white circle and two eyes
+└── js/
+    ├── main.js                boot
+    ├── mascot.js              builds Blumi, blinks, eyes follow the pointer
+    ├── nav.js                 active link and mobile menu
+    ├── reveal.js              scroll reveals
+    ├── plan.js                plan entrance and replay
+    └── waitlist.js            email check and preview success state
+```
+
+## Editing
+
+- **Copy and links:** `index.html`.
+- **Colour and type:** `css/tokens.css`.
+- **Sections:** each has its own stylesheet, so a change stays local.
+- **Icons:** add a symbol to `assets/icons.svg`, then call it with
+  `<svg><use href="assets/icons.svg#i-name"></use></svg>`.
+- **Blumi:** the white circle is built by `js/mascot.js` and styled in
+  `css/mascot.css`. Keep it plain: two dots, a blink, no mouth, no gradient.
+
+## Honest notes
+
+- The early access form is a **design preview**. It checks the address and shows
+  the success state. It sends nothing and stores nothing.
+- The plan window is a preview. No calendar is connected on this page.
+- The app list is the first wave Blumi is being built for, not a promise that all
+  nine are live today.
+- Motion respects `prefers-reduced-motion`. Keyboard focus is visible. The
+  decorative Blumi marks are hidden from screen readers.
+
+## Browser support
+
+Current Chrome, Safari, Firefox and Edge. The page uses ES modules and
+`clamp()`. No backdrop filter, no external image, no network font request.

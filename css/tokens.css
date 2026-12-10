@@ -1,0 +1,66 @@
+/* ==========================================================================
+   Blumi — tokens
+   White paper, black ink, one ember. No glass, no wallpaper, no gradient.
+   ========================================================================== */
+
+:root {
+  /* surfaces */
+  --white: #ffffff;
+  --paper: #f6f5f2;
+  --dark: #101112;
+
+  /* ink */
+  --ink: #111213;
+  --ink-2: #4e4e4a;
+  --ink-3: #696963;
+
+  /* dark surfaces */
+  --dark-ink: #f3f2ef;
+  --dark-2: #b3b2ac;
+  --dark-3: #8f8e88;
+  --dark-line: #292927;
+
+  /* lines */
+  --line: #e7e5e0;
+  --line-strong: #d6d3cc;
+
+  /* one accent: ember. Light tint only on the dark surface. */
+  --accent: #7c3303;
+  --accent-light: #f0a37a;
+
+  /* shape */
+  --radius-lg: 18px;
+  --radius-xl: 26px;
+  --pill: 999px;
+
+  /* depth: one soft shadow, no inner gloss, no colored halo */
+  --shadow-demo:
+    0 44px 90px -52px rgba(17, 18, 19, 0.6),
+    0 2px 4px rgba(17, 18, 19, 0.05);
+  --shadow-card: 0 34px 70px -48px rgba(17, 18, 19, 0.42);
+
+  /* type */
+  --font-sans: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+
+  /* layout */
+  --wrap: 1240px;
+  --gutter: clamp(20px, 4vw, 40px);
+  --nav-h: 76px;
+  --section-y: clamp(88px, 9vw, 132px);
+
+  /* motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-1: 160ms;
+  --dur-2: 240ms;
+  --dur-4: 720ms;
+
+  /* z */
+  --z-nav: 50;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --nav-h: 64px;
+    --section-y: 80px;
+  }
+}

@@ -1,0 +1,51 @@
+/* ==========================================================================
+   Blumi — Blumi himself
+   A solid white circle. Two round dots. No gradient, no glass, no glow.
+   ========================================================================== */
+
+.blumi {
+  --size: 20px;
+  --eye: #17181a;
+
+  position: relative;
+  display: inline-block;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: #ffffff;
+  flex: none;
+}
+
+.blumi__face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.18em;
+  padding-top: 0.01em;
+  transform: translate(var(--ex, 0em), var(--ey, 0em));
+  transition: transform 500ms var(--ease);
+  will-change: transform;
+}
+
+.blumi__eye {
+  width: 0.15em;
+  height: 0.15em;
+  border-radius: 50%;
+  background: var(--eye);
+  transform-origin: 50% 50%;
+  transition: transform var(--dur-1) var(--ease);
+}
+
+/* the only expression: a blink */
+.blumi.is-blinking .blumi__eye {
+  transform: scaleY(0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blumi__face,
+  .blumi__eye {
+    transition: none;
+  }
+}

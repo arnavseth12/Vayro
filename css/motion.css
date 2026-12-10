@@ -1,0 +1,65 @@
+/* ==========================================================================
+   Blumi — motion
+   One entrance, one plan replay. No loops on the page itself.
+   ========================================================================== */
+
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity var(--dur-4) var(--ease),
+    transform var(--dur-4) var(--ease);
+  transition-delay: var(--delay, 0ms);
+}
+
+html.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* the detailed plan writes itself in once, then can be replayed */
+html.js .timeline .tl {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+html.js .timeline.is-live .tl {
+  animation: tl-in 420ms var(--ease) forwards;
+  animation-delay: calc(var(--i, 0) * 38ms + 60ms);
+}
+
+@keyframes tl-in {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  html.js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .timeline .tl {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  .btn,
+  .btn svg,
+  .hero__link,
+  .text-link,
+  .plan__replay,
+  .blumi__face,
+  .blumi__eye,
+  .nav__sheet {
+    transition: none !important;
+  }
+}
