@@ -1,0 +1,9 @@
+# Minimal config for the Supabase CLI. `supabase init` writes a longer one;
+# this short version is enough to deploy the function.
+project_id = "vayro"
+
+[functions.plan-day]
+verify_jwt = true
+
+[functions.stripe-webhook]
+verify_jwt = false

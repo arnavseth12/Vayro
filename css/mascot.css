@@ -11,8 +11,9 @@
   display: inline-block;
   width: var(--size);
   height: var(--size);
+  border: max(1.5px, calc(var(--size) * 0.055)) solid var(--eye);
   border-radius: 50%;
-  background: #ffffff;
+  background: transparent;
   flex: none;
 }
 
@@ -22,20 +23,52 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.18em;
-  padding-top: 0.01em;
+  gap: calc(var(--size) * 0.17);
+  padding-top: calc(var(--size) * 0.01);
   transform: translate(var(--ex, 0em), var(--ey, 0em));
   transition: transform 500ms var(--ease);
   will-change: transform;
 }
 
 .blumi__eye {
-  width: 0.15em;
-  height: 0.15em;
-  border-radius: 50%;
+  width: calc(var(--size) * 0.13);
+  height: calc(var(--size) * 0.185);
+  border-radius: 999px;
   background: var(--eye);
   transform-origin: 50% 50%;
   transition: transform var(--dur-1) var(--ease);
+}
+
+/* the faces from the brand sheet */
+.blumi.mood-blink .blumi__eye,
+.blumi.mood-sleep .blumi__eye {
+  height: calc(var(--size) * 0.035);
+  border-radius: 999px;
+}
+
+.blumi.mood-wink .blumi__eye:first-child {
+  height: calc(var(--size) * 0.035);
+}
+
+.blumi.mood-left .blumi__face {
+  transform: translateX(calc(var(--size) * -0.05));
+}
+
+.blumi.mood-happy .blumi__eye {
+  width: calc(var(--size) * 0.14);
+  height: calc(var(--size) * 0.075);
+  border-radius: calc(var(--size) * 0.14) calc(var(--size) * 0.14) 0 0;
+  background: transparent;
+  box-shadow: inset 0 calc(var(--size) * 0.032) 0 var(--eye);
+}
+
+.blumi.mood-think .blumi__eye:first-child {
+  height: calc(var(--size) * 0.09);
+}
+
+.blumi.mood-wow .blumi__eye {
+  width: calc(var(--size) * 0.13);
+  height: calc(var(--size) * 0.13);
 }
 
 /* the only expression: a blink */
@@ -49,3 +82,13 @@
     transition: none;
   }
 }
+
+/* On dark surfaces the ring and the eyes turn white. */
+.brand__tile .blumi,
+.demo__brand .blumi,
+.day__brand .blumi,
+.app-brand__mark .blumi {
+  --eye: #ffffff;
+  border-color: #ffffff;
+}
+

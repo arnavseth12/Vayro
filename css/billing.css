@@ -1,0 +1,138 @@
+/* ==========================================================================
+   Blumi — membership
+   One cream card, one price, one way in.
+   ========================================================================== */
+
+.billing-card {
+  max-width: 430px;
+}
+
+.billing-kicker {
+  margin-top: 18px;
+  color: #8c4a24;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: center;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.billing-card .auth-title {
+  margin-top: 6px;
+}
+
+.billing-price {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 22px;
+  color: #17130f;
+}
+
+.billing-price strong {
+  font-size: 54px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.billing-price span {
+  color: #685b4f;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.billing-cancel {
+  margin-top: 5px;
+  color: #685b4f;
+  font-size: 12.5px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.billing-list {
+  margin-top: 22px;
+  border-top: 1px solid rgba(94, 72, 54, 0.14);
+}
+
+.billing-list li {
+  position: relative;
+  padding: 10px 0 10px 24px;
+  border-bottom: 1px solid rgba(94, 72, 54, 0.14);
+  color: #3b332b;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.billing-list li::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: 2px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2f6b4f;
+}
+
+.billing-status {
+  min-height: 18px;
+  margin-top: 14px;
+  color: #685b4f;
+  font-size: 12.5px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.billing-status.is-error {
+  color: #8a3a14;
+}
+
+.billing-status.is-ok {
+  color: #2f6b4f;
+}
+
+.billing-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.billing-actions .auth-submit {
+  margin-top: 0;
+}
+
+.billing-open {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.billing-open[hidden] {
+  display: none;
+}
+
+.billing-signout {
+  align-self: center;
+  margin-top: 2px;
+  border-bottom: 0;
+  color: #6f6255;
+}
+
+.billing-signout:hover {
+  color: #17130f;
+}
+
+.billing-card .auth-fine {
+  margin-top: 16px;
+}
+
+@media (max-width: 460px) {
+  .billing-price strong {
+    font-size: 48px;
+  }
+}

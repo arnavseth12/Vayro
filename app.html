@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Blumi — Today</title>
+  <meta name="description" content="Your day and your replies, ready for you.">
+  <meta name="theme-color" content="#f7eee6">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preload" href="assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/mascot.css">
+  <link rel="stylesheet" href="css/today.css">
+</head>
+
+<body class="app-page">
+  <a class="skip-link" href="#appMain">Skip to content</a>
+
+  <header class="app-nav">
+    <a class="app-brand" href="index.html" aria-label="Blumi home">
+      <span class="app-brand__mark" aria-hidden="true"><span data-mascot data-size="26"></span></span>
+      <span>Blumi</span>
+    </a>
+
+    <nav class="app-tabs" aria-label="Blumi">
+      <button class="app-tab is-active" type="button" data-view="home" aria-current="page">
+        <svg aria-hidden="true"><use href="assets/icons.svg#i-home"></use></svg>
+        Home
+      </button>
+      <button class="app-tab" type="button" data-view="connections">
+        <svg aria-hidden="true"><use href="assets/icons.svg#i-plug"></use></svg>
+        Connections
+      </button>
+      <button class="app-tab" type="button" data-view="account">
+        <svg aria-hidden="true"><use href="assets/icons.svg#i-user"></use></svg>
+        Account
+      </button>
+    </nav>
+  </header>
+
+  <main class="app-main" id="appMain">
+    <section class="app-view" id="viewHome" aria-labelledby="dayTitle">
+      <article class="sheet">
+        <header class="sheet__head">
+          <span class="sheet__face" aria-hidden="true">
+            <span data-mascot data-size="64" data-mood="idle"></span>
+          </span>
+
+          <div class="sheet__headcopy">
+            <p class="sheet__date" id="dayDate">Thursday, December 10</p>
+            <h1 class="sheet__title" id="dayTitle">Send Priya your answer before lunch, then protect the afternoon for the proposal.</h1>
+            <p class="sheet__meta" id="dayMeta">2 meetings · 3 to do · updated 10:20</p>
+          </div>
+
+          <button class="pill refresh" id="refreshBtn" type="button">
+            <svg aria-hidden="true"><use href="assets/icons.svg#i-refresh"></use></svg>
+            <span>Refresh</span>
+          </button>
+        </header>
+
+        <p class="sheet__state" id="dayState" role="status" hidden></p>
+
+        <div class="daybar" aria-hidden="true">
+          <span class="daybar__track" id="dayBar"></span>
+        </div>
+        <div class="daybar__scale" aria-hidden="true">
+          <span>09:00</span>
+          <span>18:00</span>
+        </div>
+
+        <ol class="plan" id="planList" aria-label="Today's plan"></ol>
+
+        <footer class="sheet__sources" id="sources" aria-live="polite">
+          <span><i class="dot"></i>Gmail 14 to check</span>
+          <span><i class="dot"></i>Google Calendar 2 events</span>
+          <span><i class="dot"></i>Google Tasks 1 tasks</span>
+        </footer>
+      </article>
+
+      <article class="sheet sheet--todo" id="todoCard" aria-labelledby="todoTitle">
+        <header class="todo__head">
+          <h2 id="todoTitle">To do</h2>
+        </header>
+
+        <ul class="todo__list" id="todoList"></ul>
+
+        <form class="todo__add" id="todoForm" novalidate>
+          <label class="visually-hidden" for="todoInput">Add a to-do</label>
+          <input class="todo__input" id="todoInput" name="todo" type="text"
+                 placeholder="Add a to-do" autocomplete="off" maxlength="160">
+          <button class="pill pill--outline todo__addbtn" type="submit">
+            <svg aria-hidden="true"><use href="assets/icons.svg#i-plus"></use></svg>
+            Add
+          </button>
+        </form>
+        <p class="todo__fine" id="todoFine">New to-dos stay in this browser.</p>
+      </article>
+    </section>
+
+    <section class="app-view" id="viewConnections" hidden aria-labelledby="connectionsTitle">
+      <article class="sheet sheet--panel">
+        <header class="panel__head">
+          <div>
+            <p class="panel__kicker">Read-only</p>
+            <h2 id="connectionsTitle">Connections</h2>
+            <p class="panel__lead">Blumi reads your day. It never sends, moves or deletes anything.</p>
+          </div>
+          <button class="pill" id="connectionsRefresh" type="button">
+            <svg aria-hidden="true"><use href="assets/icons.svg#i-refresh"></use></svg>
+            <span>Refresh</span>
+          </button>
+        </header>
+
+        <ul class="connect-list" id="connectList"></ul>
+        <p class="panel__note" id="connectNote" role="status">Checking your connections…</p>
+      </article>
+    </section>
+
+    <section class="app-view" id="viewAccount" hidden aria-labelledby="accountTitle">
+      <article class="sheet sheet--panel">
+        <header class="panel__head">
+          <div>
+            <p class="panel__kicker">Your account</p>
+            <h2 id="accountTitle">Account</h2>
+            <p class="panel__lead" id="accountEmail">Signed in.</p>
+          </div>
+          <span class="account__face" aria-hidden="true"><span data-mascot data-size="48" data-mood="happy"></span></span>
+        </header>
+
+        <div class="account__rows">
+          <div class="account__row">
+            <div>
+              <strong>Plan again</strong>
+              <span>Use one of your two AI plans for today.</span>
+            </div>
+            <button class="pill" id="planAgainBtn" type="button">Plan again</button>
+          </div>
+          <div class="account__row">
+            <div>
+              <strong>Read access</strong>
+              <span>Blumi never writes, sends or deletes.</span>
+            </div>
+            <button class="pill" type="button" data-view="connections">Manage</button>
+          </div>
+          <div class="account__row">
+            <div>
+              <strong>Membership</strong>
+              <span>$9 a month · manage or cancel</span>
+            </div>
+            <a class="pill" href="billing.html">Manage</a>
+          </div>
+          <div class="account__row">
+            <div>
+              <strong>Sign out</strong>
+              <span>Your plan stays on this device until tomorrow.</span>
+            </div>
+            <button class="pill pill--dark" id="signOutBtn" type="button">Sign out</button>
+          </div>
+        </div>
+
+        <p class="panel__note">Blumi · one plan for today.</p>
+      </article>
+    </section>
+  </main>
+
+  <nav class="app-dock" aria-label="Blumi">
+    <button class="dock__tab is-active" type="button" data-view="home">
+      <svg aria-hidden="true"><use href="assets/icons.svg#i-home"></use></svg>
+      <span>Home</span>
+    </button>
+    <button class="dock__tab" type="button" data-view="connections">
+      <svg aria-hidden="true"><use href="assets/icons.svg#i-plug"></use></svg>
+      <span>Connections</span>
+    </button>
+    <button class="dock__tab" type="button" data-view="account">
+      <svg aria-hidden="true"><use href="assets/icons.svg#i-user"></use></svg>
+      <span>Account</span>
+    </button>
+  </nav>
+
+  <script src="js/config.js"></script>
+  <script src="js/account.js"></script>
+  <script type="module" src="js/today.js"></script>
+</body>
+</html>

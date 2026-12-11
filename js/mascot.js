@@ -37,6 +37,7 @@ export function createBlumi(host, { size } = {}) {
 
   host.dataset.mascotReady = '1';
   host.classList.add('blumi');
+  if (host.dataset.mood) host.classList.add(`mood-${host.dataset.mood}`);
   host.setAttribute('aria-hidden', 'true');
 
   const px = Number(size || host.dataset.size || 120);

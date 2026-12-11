@@ -1,0 +1,217 @@
+/* ==========================================================================
+   Blumi — sign in
+   One warm room, one cream card, one way in.
+   ========================================================================== */
+
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 28px 20px;
+  background:
+    radial-gradient(1000px 650px at 12% -10%, #f8ceb6 0%, rgba(248, 206, 182, 0) 58%),
+    radial-gradient(940px 720px at 94% -6%, #f0a47d 0%, rgba(240, 164, 125, 0) 60%),
+    radial-gradient(900px 600px at 100% 78%, #f2d3c1 0%, rgba(242, 211, 193, 0) 58%),
+    linear-gradient(180deg, #f8eee7 0%, #fbf7f1 52%, #ffffff 100%);
+  background-attachment: fixed;
+  color: #1a1714;
+}
+
+.auth {
+  width: 100%;
+  max-width: 404px;
+}
+
+.auth-card {
+  padding: 34px 32px 26px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 28px;
+  background: rgba(255, 250, 244, 0.82);
+  box-shadow:
+    0 34px 70px -46px rgba(76, 44, 20, 0.55),
+    0 2px 6px rgba(76, 44, 20, 0.04);
+  backdrop-filter: blur(24px) saturate(1.04);
+}
+
+.auth-logo {
+  display: flex;
+  justify-content: center;
+  color: #17130f;
+}
+
+.auth-logo .blumi {
+  --eye: #17130f;
+  border-color: #17130f;
+}
+
+.auth-title {
+  margin-top: 18px;
+  color: #17130f;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.032em;
+  text-align: center;
+}
+
+.auth-sub {
+  margin-top: 7px;
+  color: #685b4f;
+  font-size: 13.5px;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: pretty;
+}
+
+.auth-form {
+  margin-top: 24px;
+}
+
+.auth-field + .auth-field {
+  margin-top: 13px;
+}
+
+.auth-field label {
+  display: block;
+  margin-bottom: 6px;
+  color: #3b332b;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.auth-field input {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid rgba(94, 72, 54, 0.16);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.86);
+  color: #17130f;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.auth-field input:focus {
+  border-color: rgba(94, 72, 54, 0.46);
+  box-shadow: 0 0 0 3px rgba(143, 105, 74, 0.1);
+}
+
+.auth-field input[aria-invalid="true"] {
+  border-color: rgba(138, 58, 20, 0.55);
+}
+
+.auth-msg {
+  min-height: 18px;
+  margin-top: 10px;
+  color: #685b4f;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.auth-msg.is-error {
+  color: #8a3a14;
+}
+
+.auth-submit {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 8px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: #17130f;
+  color: #fffdf9;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.auth-submit:hover {
+  background: #2b2621;
+}
+
+.auth-submit:active {
+  transform: scale(0.99);
+}
+
+.auth-submit[disabled],
+.auth-social__btn[disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.auth-social {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.auth-social__btn {
+  min-height: 38px;
+  padding: 0 10px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 999px;
+  background: rgba(255, 253, 249, 0.72);
+  box-shadow: 0 2px 8px -5px rgba(76, 44, 20, 0.4);
+  color: #332c25;
+  font-size: 12.5px;
+  font-weight: 500;
+  transition: background-color 160ms ease;
+}
+
+.auth-social__btn:hover {
+  background: #fffdf9;
+}
+
+.auth-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 20px;
+  margin-top: 18px;
+}
+
+.auth-link {
+  padding: 2px 0;
+  border-bottom: 1px solid rgba(94, 72, 54, 0.36);
+  color: #77695c;
+  font-size: 12.5px;
+  line-height: 1.45;
+  transition: color 160ms ease, border-color 160ms ease;
+}
+
+.auth-link:hover {
+  border-bottom-color: #17130f;
+  color: #17130f;
+}
+
+.auth-link[hidden] {
+  display: none;
+}
+
+.auth-fine {
+  margin-top: 18px;
+  color: #6f6255;
+  font-size: 12px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+@media (max-width: 460px) {
+  .auth-page {
+    padding: 14px;
+    background-attachment: scroll;
+  }
+
+  .auth-card {
+    padding: 28px 20px 22px;
+    border-radius: 24px;
+  }
+
+  .auth-title {
+    font-size: 24px;
+  }
+}

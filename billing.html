@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Membership — Blumi</title>
+  <meta name="description" content="One calm plan for today. $9 a month. Cancel any time.">
+  <meta name="theme-color" content="#f7eee6">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preload" href="assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/mascot.css">
+  <link rel="stylesheet" href="css/signin.css">
+  <link rel="stylesheet" href="css/billing.css">
+</head>
+
+<body class="auth-page billing-page">
+  <main class="auth">
+    <section class="auth-card billing-card" aria-labelledby="billingTitle">
+      <a class="auth-logo" href="index.html" aria-label="Blumi home">
+        <span data-mascot data-size="66" data-mood="happy"></span>
+      </a>
+
+      <p class="billing-kicker">Blumi membership</p>
+      <h1 class="auth-title" id="billingTitle">One calm plan, every day.</h1>
+      <p class="auth-sub">Your calendar, mail and tasks, turned into one clear day.</p>
+
+      <p class="billing-price"><strong>$9</strong><span>a month</span></p>
+      <p class="billing-cancel">Cancel any time.</p>
+
+      <ul class="billing-list">
+        <li>One plan for today</li>
+        <li>Calendar, Gmail and Google Tasks</li>
+        <li>Two AI plans a day</li>
+        <li>Read-only access</li>
+      </ul>
+
+      <p class="billing-status" id="billingStatus" role="status">Checking your membership…</p>
+
+      <div class="billing-actions">
+        <button class="auth-submit" id="checkoutBtn" type="button">Start subscription</button>
+        <a class="auth-submit billing-open" id="openApp" href="app.html" hidden>Open Blumi</a>
+        <button class="auth-link billing-signout" id="signOutBtn" type="button">Sign out</button>
+      </div>
+
+      <p class="auth-fine">Secure payment by Stripe. Blumi never sees your card.</p>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/account.js"></script>
+  <script type="module" src="js/billing.js"></script>
+</body>
+</html>
