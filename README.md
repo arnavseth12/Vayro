@@ -8,7 +8,8 @@ The site has four pages:
 - `signin.html` — email and password sign-in, plus Google, Apple and GitHub.
 - `billing.html` — the $9 a month membership and Stripe checkout.
 
-No build step. HTML, CSS and ES modules.
+No build step. HTML, CSS and ES modules. `js/liquid-glass.js` is a prebuilt
+bundle of `liquid-glass-react`; the site does not compile it.
 
 ## Run it
 
@@ -33,10 +34,15 @@ the billing screen.
   `plan-day` function, then asks it for `{ blocks, note }`.
 - The app shows calendar events and planned blocks on one timeline.
 - `Refresh` reads the apps again. `Plan again` in Account uses another AI plan.
-- Connections starts the Calendar, Gmail and Google Tasks links. It is
-  read-only: Blumi does not send, move or delete anything.
-- `To do` lists mail and tasks. `Open email` opens a Gmail search for that
-  subject. `Dismiss` hides the item in this browser.
+- Connections lists nine apps and starts each link: Google Calendar, Gmail,
+  Google Tasks, Google Meet, Slack, Microsoft 365 (Outlook), Microsoft Teams,
+  ClickUp and WhatsApp Business. It is read-only: Blumi does not send, move or
+  delete anything.
+- Every plan block has a `reason` and a `priority` (`now`, `today`, `later`).
+  The app shows the reason under the block and colours the rail by priority.
+- `To do` lists mail and messages from every connected message app. `Open
+  email` appears for Gmail and Microsoft 365 subjects. `Dismiss` hides the item
+  in this browser.
 - A new to-do is saved in this browser only. It is not sent to Google Tasks.
 - Signed out, the app shows a clearly marked sample day.
 
@@ -106,20 +112,54 @@ When the row is active, it opens the app. The app checks the same row before it
 loads. If the check itself fails, the app stays open, so a database outage does
 not lock out paying users.
 
+## Liquid glass and theme
+
+All cards use `<liquid-glass-surface>`: the local bundle `js/liquid-glass.js`
+wraps the `liquid-glass-react` shader behind the normal HTML, so text, links and
+buttons stay real page elements. `css/glass.css` holds the glass surfaces and the
+small controls. `css/theme.css` holds the dark theme.
+
+The sun and moon buttons set `data-theme` on `<html>` and save the choice in
+`localStorage` under `blumi-theme`. `js/theme.js` reads and writes it; a small
+inline script in each page applies the saved theme before first paint.
+
+To rebuild the bundle after changing `scripts/liquid-glass-entry.jsx`:
+
+```shell
+npx esbuild scripts/liquid-glass-entry.jsx --bundle --format=esm --minify \
+  --jsx=automatic --outfile=blumi/js/liquid-glass.js --loader:.jsx=jsx
+```
+
+Attributes on the element: `radius`, `blur`, `displacement`, `saturation`,
+`aberration`, `elasticity`, `mode` and `over-light` (`auto` follows the theme).
+
 ## Settings
 
 `js/config.js` holds the public Supabase URL and publishable key. These are
 public by design. **Never put a `service_role` key in this file.**
 
-The edge function needs these Supabase secrets (they are already set if the old
-AI worked):
+The `plan-day` function needs these Supabase secrets:
 
-- `GROQ_API_KEY`, `GROQ_MODEL`
+- `HF_TOKEN` and `HF_MODEL` (optional, defaults to
+  `openai/gpt-oss-120b:fireworks-ai`). The token is a Hugging Face access token.
 - `COMPOSIO_API_KEY`
 - `COMPOSIO_GOOGLE_AUTH_CONFIG_ID`
 - `COMPOSIO_GMAIL_AUTH_CONFIG_ID`
 - `COMPOSIO_GOOGLETASKS_AUTH_CONFIG_ID`
+- `COMPOSIO_GOOGLEMEET_AUTH_CONFIG_ID`
+- `COMPOSIO_SLACK_AUTH_CONFIG_ID`
+- `COMPOSIO_MICROSOFT_365_AUTH_CONFIG_ID`
+- `COMPOSIO_MICROSOFT_TEAMS_AUTH_CONFIG_ID`
+- `COMPOSIO_CLICKUP_AUTH_CONFIG_ID`
+- `COMPOSIO_WHATSAPP_AUTH_CONFIG_ID`
 - `SUPABASE_SERVICE_ROLE_KEY`
+
+Each `COMPOSIO_*_AUTH_CONFIG_ID` is the auth config id of that app in Composio.
+An app without its id stays listed but cannot connect. Deploy with:
+
+```shell
+supabase functions deploy plan-day
+```
 
 The page itself only uses the publishable key. Keep the existing
 `supabase/` folder, including `plan_runs` SQL.
@@ -186,6 +226,8 @@ the whole page.
 | `css/today.css` | The app screen. |
 | `css/signin.css` | The sign-in screen. |
 | `css/billing.css` | The membership screen. |
+| `css/glass.css` | Liquid glass surfaces, controls and the theme switch. |
+| `css/theme.css` | The dark theme for every page. |
 | `js/config.js` | Public Supabase URL and key. |
 | `js/account.js` | Supabase Auth over REST, PKCE, password, reset, OAuth. |
 | `js/main.js` | Boots the landing page. |
@@ -193,7 +235,12 @@ the whole page.
 | `js/signin.js` | The sign-in form and modes. |
 | `js/billing.js` | Membership check and Stripe link. |
 | `js/mascot.js` | Builds Blumi, blinks and faces. |
+| `js/theme.js` | Applies and saves the light or dark theme. |
+| `js/liquid-glass.js` | Prebuilt bundle: the `liquid-glass-surface` element. |
 | `js/nav.js`, `reveal.js`, `plan.js`, `waitlist.js` | Landing page behaviour. |
+| `BOOSTERS.md` | Accelerator, fellowship and credit programs, with dates. |
+| `PLAN-2027-2030.md` | The multi-year plan, gates and risks. |
+| `REDDIT-POSTS.md` | Reddit drafts and the posting notes. |
 
 ## Honest notes
 
@@ -204,3 +251,6 @@ the whole page.
 - The to-do actions open Gmail or hide the item. There is no draft writer and no
   calendar write in this build.
 - A new to-do made in the app stays in this browser.
+- The Composio app links and the Hugging Face plan need their secrets. Without
+  them the app shows the sample day and a message. Neither was tested with real
+  accounts in this build.

@@ -14,10 +14,28 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/mascot.css">
   <link rel="stylesheet" href="css/signin.css">
+  <link rel="stylesheet" href="css/glass.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <script>
+    try {
+      var t = localStorage.getItem('blumi-theme');
+      if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+    } catch (error) {}
+  </script>
 </head>
 
 <body class="auth-page">
+  <div class="theme-switch auth-switch" role="group" aria-label="Theme">
+    <button class="theme-switch__btn" type="button" data-set-theme="light" aria-pressed="true" aria-label="Light theme">
+      <svg aria-hidden="true"><use href="assets/icons.svg#i-sun"></use></svg>
+    </button>
+    <button class="theme-switch__btn" type="button" data-set-theme="dark" aria-pressed="false" aria-label="Dark theme">
+      <svg aria-hidden="true"><use href="assets/icons.svg#i-moon"></use></svg>
+    </button>
+  </div>
+
   <main class="auth">
+    <liquid-glass-surface class="auth-shell" radius="28" blur="0.02" displacement="72" saturation="190" aberration="2.6" over-light="false">
     <section class="auth-card" aria-labelledby="authTitle">
       <a class="auth-logo" href="index.html" aria-label="Blumi home">
         <span data-mascot data-size="66" data-mood="idle"></span>
@@ -58,10 +76,13 @@
 
       <p class="auth-fine" id="authFine">Two AI plans a day. Read-only apps.</p>
     </section>
+    </liquid-glass-surface>
   </main>
 
   <script src="js/config.js"></script>
   <script src="js/account.js"></script>
+  <script src="js/theme.js"></script>
+  <script type="module" src="js/liquid-glass.js"></script>
   <script type="module" src="js/signin.js"></script>
 </body>
 </html>

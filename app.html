@@ -14,6 +14,14 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/mascot.css">
   <link rel="stylesheet" href="css/today.css">
+  <link rel="stylesheet" href="css/glass.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <script>
+    try {
+      var t = localStorage.getItem('blumi-theme');
+      if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+    } catch (error) {}
+  </script>
 </head>
 
 <body class="app-page">
@@ -39,10 +47,20 @@
         Account
       </button>
     </nav>
+
+    <div class="theme-switch" role="group" aria-label="Theme">
+      <button class="theme-switch__btn" type="button" data-set-theme="light" aria-pressed="true" aria-label="Light theme">
+        <svg aria-hidden="true"><use href="assets/icons.svg#i-sun"></use></svg>
+      </button>
+      <button class="theme-switch__btn" type="button" data-set-theme="dark" aria-pressed="false" aria-label="Dark theme">
+        <svg aria-hidden="true"><use href="assets/icons.svg#i-moon"></use></svg>
+      </button>
+    </div>
   </header>
 
   <main class="app-main" id="appMain">
     <section class="app-view" id="viewHome" aria-labelledby="dayTitle">
+      <liquid-glass-surface class="glass-shell" radius="26" blur="0.02" displacement="72" saturation="190" aberration="2.6" over-light="false">
       <article class="sheet">
         <header class="sheet__head">
           <span class="sheet__face" aria-hidden="true">
@@ -79,7 +97,9 @@
           <span><i class="dot"></i>Google Tasks 1 tasks</span>
         </footer>
       </article>
+      </liquid-glass-surface>
 
+      <liquid-glass-surface class="glass-shell" radius="26" blur="0.02" displacement="72" saturation="190" aberration="2.6" over-light="false">
       <article class="sheet sheet--todo" id="todoCard" aria-labelledby="todoTitle">
         <header class="todo__head">
           <h2 id="todoTitle">To do</h2>
@@ -98,9 +118,11 @@
         </form>
         <p class="todo__fine" id="todoFine">New to-dos stay in this browser.</p>
       </article>
+      </liquid-glass-surface>
     </section>
 
     <section class="app-view" id="viewConnections" hidden aria-labelledby="connectionsTitle">
+      <liquid-glass-surface class="glass-shell" radius="26" blur="0.02" displacement="72" saturation="190" aberration="2.6" over-light="false">
       <article class="sheet sheet--panel">
         <header class="panel__head">
           <div>
@@ -117,9 +139,11 @@
         <ul class="connect-list" id="connectList"></ul>
         <p class="panel__note" id="connectNote" role="status">Checking your connections…</p>
       </article>
+      </liquid-glass-surface>
     </section>
 
     <section class="app-view" id="viewAccount" hidden aria-labelledby="accountTitle">
+      <liquid-glass-surface class="glass-shell" radius="26" blur="0.02" displacement="72" saturation="190" aberration="2.6" over-light="false">
       <article class="sheet sheet--panel">
         <header class="panel__head">
           <div>
@@ -163,6 +187,7 @@
 
         <p class="panel__note">Blumi · one plan for today.</p>
       </article>
+      </liquid-glass-surface>
     </section>
   </main>
 
@@ -183,6 +208,8 @@
 
   <script src="js/config.js"></script>
   <script src="js/account.js"></script>
+  <script src="js/theme.js"></script>
+  <script type="module" src="js/liquid-glass.js"></script>
   <script type="module" src="js/today.js"></script>
 </body>
 </html>

@@ -54,9 +54,15 @@ const DEMO = {
 };
 
 const APPS = [
-  { id: 'google_calendar', name: 'Google Calendar', what: 'Meetings and the gaps between them', icon: 'i-calendar' },
-  { id: 'gmail', name: 'Gmail', what: 'Deadlines, requests and replies', icon: 'i-mail' },
-  { id: 'google_tasks', name: 'Google Tasks', what: 'Due dates and unfinished work', icon: 'i-task' }
+  { id: 'google_calendar', name: 'Google Calendar', what: 'Meetings and the gaps between them', icon: 'i-calendar', group: 'Calendar' },
+  { id: 'outlook', name: 'Microsoft 365', what: 'Outlook mail and calendar', icon: 'i-outlook', group: 'Calendar' },
+  { id: 'google_tasks', name: 'Google Tasks', what: 'Due dates and unfinished work', icon: 'i-task', group: 'Tasks' },
+  { id: 'clickup', name: 'ClickUp', what: 'Tasks, owners and dates', icon: 'i-clickup', group: 'Tasks' },
+  { id: 'gmail', name: 'Gmail', what: 'Deadlines, requests and replies', icon: 'i-mail', group: 'Messages' },
+  { id: 'slack', name: 'Slack', what: 'Asks, updates and promises in chat', icon: 'i-slack', group: 'Messages' },
+  { id: 'teams', name: 'Microsoft Teams', what: 'Chats that need an answer', icon: 'i-teams', group: 'Messages' },
+  { id: 'google_meet', name: 'Google Meet', what: 'Meet links from your calendar', icon: 'i-meet', group: 'Meetings' },
+  { id: 'whatsapp_business', name: 'WhatsApp Business', what: 'Client messages and appointments', icon: 'i-whatsapp', group: 'Messages' }
 ];
 
 const state = {
@@ -251,7 +257,7 @@ function buildTasks() {
   const tasks = [];
   const seen = new Set();
 
-  const add = (id, title, date) => {
+  const add = (id, title, date, extra = {}) => {
     const key = String(id || '').trim();
     if (!key || seen.has(key)) return;
     seen.add(key);
@@ -261,17 +267,24 @@ function buildTasks() {
       date: date || null,
       time: '',
       fixedTime: false,
-      top: false,
-      goal: ''
+      top: Boolean(extra.top),
+      goal: '',
+      source: String(extra.source || ''),
+      from: String(extra.from || '')
     });
   };
 
   for (const task of (state.sources?.tasks || []).slice(0, 25)) {
-    add(task.id, task.title, task.date);
+    add(task.id, task.title, task.date, { source: task.source });
   }
 
   for (const message of (state.sources?.messages || []).slice(0, 15)) {
-    add(`mail:${message.id}`, `Email — ${message.title || 'No subject'}`, todayKey());
+    add(
+      `mail:${message.source || 'mail'}:${message.id}`,
+      `${message.source || 'Message'} — ${message.title || 'No subject'}`,
+      todayKey(),
+      { source: message.source, from: message.from }
+    );
   }
 
   return tasks.slice(0, 40);
@@ -450,7 +463,12 @@ function fixedEvents() {
 function sourceLabel(block) {
   const id = block.id == null ? '' : String(block.id);
   if (!id) return block.fixed ? 'Calendar' : 'Break';
-  if (id.startsWith('mail:')) return 'Email';
+  if (id.startsWith('mail:Gmail:')) return 'Gmail';
+  if (id.startsWith('mail:Microsoft 365:')) return 'Microsoft 365';
+  if (id.startsWith('mail:Slack:')) return 'Slack';
+  if (id.startsWith('mail:Microsoft Teams:')) return 'Microsoft Teams';
+  if (id.startsWith('mail:WhatsApp')) return 'WhatsApp';
+  if (id.startsWith('mail:')) return 'Message';
   if (id.startsWith('gtask:')) return 'Google Tasks';
   if (id.startsWith('clickup:')) return 'ClickUp';
   return block.fixed ? 'Calendar' : 'Task';
@@ -470,8 +488,12 @@ function realRows() {
       title: block.title || 'Scheduled activity',
       start: block.start || '',
       end: block.end || '',
-      why: sourceLabel(block),
-      tone: ['peach', 'dark', 'sage', 'brown'][index % 4],
+      why: block.reason ? `${sourceLabel(block)} · ${block.reason}` : sourceLabel(block),
+      tone: block.priority === 'now'
+        ? 'dark'
+        : block.priority === 'today'
+          ? 'peach'
+          : ['sage', 'brown'][index % 2],
       join: '',
       fixed: false
     }))
@@ -540,14 +562,15 @@ function todoItems() {
     return [...DEMO.todos, ...local].filter((item) => !state.dismissed.has(item.id));
   }
 
-  for (const message of messages.slice(0, 4)) {
+  for (const message of messages.slice(0, 6)) {
+    const source = message.source || 'Message';
     items.push({
-      id: `mail:${message.id}`,
+      id: `mail:${source}:${message.id}`,
       kind: 'mail',
-      eyebrow: 'Waiting on you · Gmail',
+      eyebrow: `Waiting on you · ${source}`,
       title: message.title || 'No subject',
       text: message.from ? `From ${message.from}` : '',
-      source: 'Gmail',
+      source,
       search: message.title || ''
     });
   }
@@ -693,21 +716,35 @@ function renderSources() {
     return;
   }
 
-  const events = state.sources.events.length;
-  const messages = state.sources.messages.length;
-  const tasks = state.sources.tasks.length;
-  const labels = [];
+  const counts = new Map();
+  const add = (source, kind) => {
+    const name = source || 'App';
+    const entry = counts.get(name) || { events: 0, tasks: 0, messages: 0 };
+    entry[kind] += 1;
+    counts.set(name, entry);
+  };
 
-  if (messages) labels.push(`Gmail ${messages} to check`);
-  if (events) labels.push(`Google Calendar ${events} event${events === 1 ? '' : 's'}`);
-  if (tasks) labels.push(`Google Tasks ${tasks} task${tasks === 1 ? '' : 's'}`);
+  state.sources.events.forEach((event) => add(event.source, 'events'));
+  state.sources.tasks.forEach((task) => add(task.source, 'tasks'));
+  state.sources.messages.forEach((message) => add(message.source, 'messages'));
+
+  const labels = [...counts.entries()].map(([name, count]) => {
+    const parts = [];
+    if (count.events) parts.push(`${count.events} event${count.events === 1 ? '' : 's'}`);
+    if (count.tasks) parts.push(`${count.tasks} task${count.tasks === 1 ? '' : 's'}`);
+    if (count.messages) parts.push(`${count.messages} to check`);
+    return `${name} ${parts.join(' · ')}`;
+  });
 
   if (!labels.length) {
     const failed = state.sources.sources.filter((source) => !source.ok).map((source) => source.name);
+    const notes = state.sources.sources.filter((source) => source.ok && source.detail).map((source) => `${source.name}: ${source.detail}`);
     const span = document.createElement('span');
     span.textContent = failed.length
       ? `${failed.join(', ')} could not be read.`
-      : 'No items in your connected apps today.';
+      : notes.length
+        ? notes.join(' · ')
+        : 'No items in your connected apps today.';
     refs.sources.append(span);
     return;
   }
@@ -785,7 +822,7 @@ function renderTodos() {
     const actions = document.createElement('div');
     actions.className = 'todo__actions';
 
-    if (data.kind === 'mail' || data.kind === 'calendar') {
+    if (data.kind === 'mail' && /gmail|microsoft 365|outlook/i.test(data.source || '')) {
       const open = document.createElement('a');
       open.className = 'pill pill--dark';
       open.href = openMail(data.search || data.title);
