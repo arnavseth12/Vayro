@@ -6,13 +6,14 @@
 
 import { mountAll } from './mascot.js';
 
-const PLAN_KEY = 'blumi-plan-v2';
+const PLAN_KEY = 'blumi-plan-v3';
 const LOCAL_TODO_KEY = 'blumi-local-todos-v1';
 const DISMISS_KEY = 'blumi-dismissed-v1';
 const HISTORY_KEY = 'blumi-plan-history-v1';
 const HISTORY_DAYS = 21;
 const TOAST_MS = 6000;
-const DAY_END = '22:00';
+const DAY_END = '23:59';
+const PLANNER_VERSION = 3;
 const MOODS = ['idle', 'blink', 'wink', 'left', 'happy', 'think', 'sleep', 'wow'];
 
 const DEMO = {
@@ -312,7 +313,10 @@ function buildTasks() {
       top: Boolean(extra.top),
       goal: '',
       source: String(extra.source || ''),
-      from: String(extra.from || '')
+      from: String(extra.from || ''),
+      detail: String(extra.detail || '').slice(0, 500),
+      received: extra.received || null,
+      self: Boolean(extra.self)
     });
   };
 
@@ -320,12 +324,26 @@ function buildTasks() {
     add(task.id, task.title, task.date, { source: task.source });
   }
 
-  for (const message of (state.sources?.messages || []).slice(0, 15)) {
+  /* Take turns between apps, so one busy inbox cannot crowd out the rest. */
+  const bySource = new Map();
+  for (const message of state.sources?.messages || []) {
+    if (!bySource.has(message.source)) bySource.set(message.source, []);
+    bySource.get(message.source).push(message);
+  }
+  const queues = [...bySource.values()];
+  const mixed = [];
+  while (queues.some((queue) => queue.length)) {
+    for (const queue of queues) {
+      if (queue.length) mixed.push(queue.shift());
+    }
+  }
+
+  for (const message of mixed.slice(0, 15)) {
     add(
       `mail:${message.source || 'mail'}:${message.id}`,
       `${message.source || 'Message'} — ${message.title || 'No subject'}`,
       todayKey(),
-      { source: message.source, from: message.from }
+      { source: message.source, from: message.from, detail: message.snippet, received: message.received, self: message.self }
     );
   }
 
@@ -380,12 +398,17 @@ async function makePlan({ silent = false } = {}) {
         .filter((block) => block && typeof block === 'object')
         .sort((a, b) => String(a.start || '').localeCompare(String(b.start || ''))),
       note: typeof result.note === 'string' ? result.note.trim() : '',
+      actions: Array.isArray(result.actions) ? result.actions : [],
+      seen: tasks.map((task) => task.id),
       plannedAt: nowClock(),
       taskCount: tasks.length,
       eventCount: events.length
     };
 
     savePlan(state.plan);
+    if (result.version !== PLANNER_VERSION) {
+      state.error = 'The planner on Supabase is still the old one. Deploy the plan-day function.';
+    }
     setMood(state.plan.blocks.length ? 'happy' : 'idle');
   } catch (error) {
     if (error.status === 401) {
@@ -605,13 +628,17 @@ function todoItems() {
     return [...DEMO.todos, ...local].filter((item) => !state.dismissed.has(item.id));
   }
 
-  for (const message of messages.slice(0, 6)) {
+  /* Only mail the planner says needs something from you. */
+  const actions = new Map((state.plan?.actions || []).map((action) => [action.id, action.title]));
+  const keyOf = (message) => `mail:${message.source || 'mail'}:${message.id}`;
+
+  for (const message of messages.filter((entry) => actions.has(keyOf(entry))).slice(0, 6)) {
     const source = message.source || 'Message';
     items.push({
       id: `mail:${source}:${message.id}`,
       kind: 'mail',
       eyebrow: `Waiting on you · ${source}`,
-      title: message.title || 'No subject',
+      title: actions.get(keyOf(message)) || message.title || 'No subject',
       text: message.from ? `From ${message.from}` : '',
       source,
       search: message.title || ''
@@ -1550,7 +1577,7 @@ function setView(name) {
 function renderAccount() {
   const email = window.Account?.user?.email || 'Signed in';
   refs.accountEmail.textContent = state.signedIn
-    ? `${email} · two AI plans a day`
+    ? `${email} · free while we test`
     : 'Preview mode. Sign in to see your own day.';
 }
 
@@ -1613,7 +1640,9 @@ function bind() {
     await loadSources();
     state.busy = false;
 
-    if (!state.plan && (state.sources?.events?.length || state.sources?.tasks?.length || state.sources?.messages?.length)) {
+    /* Plan again when something new has arrived since the last plan. */
+    const seen = new Set(state.plan?.seen || []);
+    if (buildTasks().some((task) => !seen.has(task.id))) {
       await makePlan({ silent: true });
     } else {
       render();
@@ -1678,9 +1707,14 @@ async function boot() {
     return;
   }
 
-  /* Open beta: there is no Stripe link yet, so a signed-in person uses the app
-     free. Set stripePaymentLink in js/config.js to bring this check back. */
-  const takesPayment = Boolean((window.VAYRO_CONFIG?.stripePaymentLink || '').trim());
+  /* Payments are behind paymentsOn in js/config.js. While it is false, a
+     signed-in person uses the app free and sees no membership row. */
+  const paymentsOn = Boolean(window.VAYRO_CONFIG?.paymentsOn);
+  const takesPayment = paymentsOn && Boolean((window.VAYRO_CONFIG?.stripePaymentLink || '').trim());
+
+  if (!paymentsOn) {
+    document.querySelector('a[href="billing.html"]')?.closest('.account__row')?.remove();
+  }
 
   if (takesPayment && state.signedIn && !state.preview) {
     const active = await hasSubscription();

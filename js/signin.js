@@ -18,7 +18,7 @@ const MODES = {
     modeBtn: 'Create an account',
     forgot: true,
     back: false,
-    fine: 'Two AI plans a day. Read-only apps.',
+    fine: 'Free while we test. Read-only apps.',
     passwordLabel: 'Password',
     passwordAuto: 'current-password'
   },
@@ -32,7 +32,7 @@ const MODES = {
     modeBtn: 'I have an account',
     forgot: false,
     back: false,
-    fine: 'Two AI plans a day. Read-only apps.',
+    fine: 'Free while we test. Read-only apps.',
     passwordLabel: 'Password (8+ characters)',
     passwordAuto: 'new-password'
   },
@@ -204,7 +204,7 @@ async function submit(event) {
       await window.Account.signUp(email, password);
       if (window.Account.signedIn) {
         /* Open beta: no payment link means the new account opens the app. */
-        if ((window.VAYRO_CONFIG?.stripePaymentLink || '').trim()) goBilling();
+        if (window.VAYRO_CONFIG?.paymentsOn && (window.VAYRO_CONFIG.stripePaymentLink || '').trim()) goBilling();
         else goApp();
         return;
       }

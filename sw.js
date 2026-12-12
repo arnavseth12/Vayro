@@ -6,7 +6,7 @@
    later. Cross-origin calls (Supabase, Stripe) are never cached.
    ========================================================================== */
 
-const VERSION = 'blumi-v1';
+const VERSION = 'blumi-v4';
 const SHELL_CACHE = `${VERSION}-shell`;
 
 const SHELL = [

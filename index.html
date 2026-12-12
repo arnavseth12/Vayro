@@ -70,7 +70,7 @@
             <svg aria-hidden="true"><use href="assets/icons.svg#i-moon"></use></svg>
           </button>
         </div>
-        <a class='btn btn--primary btn--small' href='#access'>Join waitlist</a>
+        <a class='btn btn--primary btn--small' href='signin.html?mode=signup'>Sign up</a>
         <button class="nav__burger" id="navBurger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navSheet">
           <span></span><span></span><span></span>
         </button>
@@ -83,7 +83,7 @@
         <a class="nav__sheet-link" href="#plan">The plan</a>
         <a class="nav__sheet-link" href="#reading">What it reads</a>
         <a class="nav__sheet-link" href="#privacy">Privacy</a>
-        <a class='btn btn--primary btn--block' href='#access'>Join waitlist</a>
+        <a class='btn btn--primary btn--block' href='signin.html?mode=signup'>Sign up</a>
       </div>
     </div>
   </header>
@@ -107,8 +107,8 @@
         </p>
 
         <div class="hero__actions" data-reveal style="--delay: 120ms">
-          <a class='btn btn--primary' href='#access'>
-            Join the waitlist
+          <a class='btn btn--primary' href='signin.html?mode=signup'>
+            Sign up free
             <svg aria-hidden="true"><use href="assets/icons.svg#i-arrow"></use></svg>
           </a>
           <a class="hero__link" href="#plan">
@@ -117,7 +117,7 @@
           </a>
         </div>
 
-        <p class="hero__meta" data-reveal style="--delay: 180ms">Early access · the app is not open yet</p>
+        <p class="hero__meta" data-reveal style="--delay: 180ms">Free while we test</p>
       </div>
 
       <div class="wrap demo-wrap">
@@ -588,33 +588,14 @@
          ================================================================== -->
     <section class="access" id="access" aria-labelledby="accessTitle">
       <div class="wrap access__inner">
-        <h2 class="access__title" id="accessTitle" data-reveal>Get one note when something lands.</h2>
+        <h2 class="access__title" id="accessTitle" data-reveal>Start using Blumi today.</h2>
         <p class="access__lead" data-reveal style="--delay: 60ms">
-          Blumi is not open yet. Leave your email and we will send one note when it is
-          ready to try.
+          Blumi is free while we test it. Create an account and get your first plan.
         </p>
 
-        <div class="access__formwrap" id="accessFormWrap" data-reveal style="--delay: 120ms">
-          <form class="access__form" id="accessForm" novalidate>
-            <label class="visually-hidden" for="accessEmail">Your email</label>
-            <input class="access__input" id="accessEmail" name="email" type="email"
-                   inputmode="email" autocomplete="email" aria-describedby="accessError accessFine"
-                   placeholder="you@example.com" required>
-            <button class="btn btn--primary" type="submit">Join the list</button>
-          </form>
-          <p class="access__error" id="accessError" role="alert"></p>
-          <p class="access__fine" id="accessFine">One email when it is ready. No other mail.</p>
-
-          <div class="access__done" aria-live="polite">
-            <span class="access__check">
-              <svg aria-hidden="true"><use href="assets/icons.svg#i-check"></use></svg>
-            </span>
-            <span>
-              <strong>You are on the list</strong>
-              <small>We will send one note to <span id="accessDoneEmail">your address</span> when it is ready.</small>
-            </span>
-          </div>
-        </div>
+        <p data-reveal style="--delay: 120ms">
+          <a class="btn btn--primary" href="signin.html?mode=signup">Sign up free</a>
+        </p>
       </div>
     </section>
   </main>

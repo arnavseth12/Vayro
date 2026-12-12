@@ -6,6 +6,9 @@ window.VAYRO_CONFIG = {
   supabaseUrl: 'https://hnjnslzdwavqptcmpjyw.supabase.co',
   supabaseKey: 'sb_publishable_82kY06zNOqxGROB7IKEZvg_xlVRD62O',
   providers: ['google'],
+  /* Payments switch. false = free for everyone, no pay screen. To charge,
+     set this to true and add stripePaymentLink below. */
+  paymentsOn: false,
   stripePaymentLink: '',
   /* Yearly Stripe Payment Link. Leave empty until the yearly price exists. */
   stripeAnnualLink: '',

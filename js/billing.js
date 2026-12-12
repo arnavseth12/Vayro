@@ -330,6 +330,11 @@ async function signOut() {
 }
 
 async function boot() {
+  if (!window.VAYRO_CONFIG?.paymentsOn) {
+    window.location.replace('app.html');
+    return;
+  }
+
   mountAll();
   bindPlanSwitch();
 
