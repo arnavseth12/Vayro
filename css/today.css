@@ -932,6 +932,345 @@
   }
 }
 
+/* ==========================================================================
+   Week, move a block, undo
+   ========================================================================== */
+
+/* ---- week view ---------------------------------------------------------- */
+
+.week {
+  padding-bottom: 20px;
+}
+
+.week__scroll {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(184px, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+  padding-bottom: 10px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(121, 94, 70, 0.35) transparent;
+}
+
+.week__scroll::-webkit-scrollbar {
+  height: 8px;
+}
+
+.week__scroll::-webkit-scrollbar-thumb {
+  border-radius: 99px;
+  background: rgba(121, 94, 70, 0.3);
+}
+
+.week__scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.week-card {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-height: 196px;
+  padding: 14px 15px 12px;
+  border: 1px solid var(--app-line);
+  border-radius: 18px;
+  background:
+    linear-gradient(180deg, var(--g-fill-top), var(--g-fill-mid) 58%, var(--g-fill-low)),
+    var(--surface);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 14px 30px -26px rgba(76, 44, 20, 0.5);
+  scroll-snap-align: start;
+}
+
+.week-card.is-today {
+  border-color: rgba(121, 94, 70, 0.4);
+  box-shadow:
+    inset 0 0 0 1px rgba(121, 94, 70, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 18px 34px -26px rgba(76, 44, 20, 0.55);
+}
+
+.week-card__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.week-card__day {
+  color: #8c4a24;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.week-card__date {
+  color: var(--app-muted);
+  font-size: 12px;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+.week-card__list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.week-card__block {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+}
+
+.week-card__time {
+  color: var(--app-muted);
+  font-size: 11.5px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+.week-card__title {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--app-ink);
+  font-size: 13px;
+  line-height: 1.35;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.week-card__more {
+  color: var(--app-muted);
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+.week-card__empty {
+  margin-top: auto;
+  color: var(--app-muted);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.week-card__foot {
+  margin-top: auto;
+  padding-top: 9px;
+  border-top: 1px solid var(--app-line);
+  color: var(--app-soft);
+  font-size: 11.5px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- move a block ------------------------------------------------------- */
+
+.plan__row.is-movable {
+  cursor: grab;
+}
+
+.plan__row.is-movable:active {
+  cursor: grabbing;
+}
+
+.plan__row.is-dragging {
+  opacity: 0.45;
+}
+
+.plan__row.is-drop {
+  background: var(--surface);
+  box-shadow: inset 0 2px 0 var(--peach);
+}
+
+.plan__row:focus-visible {
+  border-radius: 10px;
+  outline: 2px solid var(--app-ink);
+  outline-offset: 3px;
+}
+
+.plan__move {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.plan__movebtn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--app-line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--app-ink);
+  font-size: 15px;
+  line-height: 1;
+}
+
+.plan__movebtn:hover {
+  border-color: rgba(121, 94, 70, 0.34);
+}
+
+.plan__hint {
+  margin: 4px 0 2px;
+  color: var(--app-soft);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ---- undo toast --------------------------------------------------------- */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(22px + env(safe-area-inset-bottom));
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: min(430px, calc(100vw - 28px));
+  padding: 11px 11px 11px 18px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 18px;
+  background:
+    linear-gradient(180deg, var(--g-fill-top), var(--g-fill-mid) 58%, var(--g-fill-low)),
+    var(--surface);
+  box-shadow:
+    var(--g-shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  color: var(--app-ink);
+  backdrop-filter: blur(22px) saturate(1.06);
+  opacity: 0;
+  transform: translateX(-50%) translateY(10px);
+  transition: opacity 200ms ease, transform 240ms var(--ease);
+}
+
+.toast[hidden] {
+  display: none;
+}
+
+.toast.is-in {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.toast__text {
+  font-size: 13.5px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.toast__action {
+  flex: none;
+  min-height: 38px;
+  padding: 0 15px;
+  border-radius: 999px;
+  background: var(--app-ink);
+  color: var(--surface-solid);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.toast__action:hover {
+  opacity: 0.9;
+}
+
+.toast__close {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  color: var(--app-muted);
+  font-size: 18px;
+  line-height: 1;
+}
+
+.toast__close:hover {
+  color: var(--app-ink);
+}
+
+.toast__bar {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: var(--peach);
+  opacity: 0.85;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.toast__bar.is-running {
+  animation: toast-bar var(--toast-ms, 6000ms) linear forwards;
+}
+
+@keyframes toast-bar {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+@media (max-width: 760px) {
+  .app-dock {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .week__scroll {
+    grid-auto-columns: minmax(168px, 76%);
+    scroll-padding-inline: 2px;
+  }
+
+  .week-card {
+    min-height: 184px;
+  }
+
+  .toast {
+    right: 12px;
+    bottom: calc(96px + env(safe-area-inset-bottom));
+    left: 12px;
+    max-width: none;
+    transform: translateY(10px);
+  }
+
+  .toast.is-in {
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 761px) and (max-width: 940px) {
+  .app-tab {
+    padding: 0 11px;
+    font-size: 13px;
+  }
+
+  .app-tab svg {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    transition: none;
+  }
+
+  .toast__bar.is-running {
+    animation: none;
+    opacity: 0.4;
+    transform: scaleX(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .app-page *,
   .app-page *::before,

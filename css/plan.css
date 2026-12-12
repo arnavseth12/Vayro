@@ -159,7 +159,7 @@
 }
 
 .tl + .tl {
-  border-top: 1px solid #f0eeea;
+  border-top: 1px solid var(--line);
 }
 
 .tl__time {

@@ -1,0 +1,289 @@
+/* ==========================================================================
+   Blumi — install pill and the morning note card
+   The same glass recipe as the rest of the chrome: a thin rim, a light fill,
+   a bright top edge. Both sit in a fixed stack in the corner.
+   ========================================================================== */
+
+.pwa-stack {
+  position: fixed;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(360px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.pwa-stack > * {
+  pointer-events: auto;
+}
+
+/* App: above the dock on a phone, bottom-left on a wide screen. */
+.pwa-stack--app {
+  left: 16px;
+  bottom: calc(92px + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 761px) {
+  .pwa-stack--app {
+    bottom: 20px;
+  }
+}
+
+/* Landing: bottom-right, clear of the footer links. */
+.pwa-stack--landing {
+  right: 16px;
+  bottom: 16px;
+  align-items: flex-end;
+}
+
+/* ---- the install pill --------------------------------------------------- */
+
+.pwa-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 0 18px 0 14px;
+  border: 1px solid var(--g-rim);
+  border-radius: 999px;
+  background: linear-gradient(
+    155deg,
+    var(--g-fill-top) 0%,
+    var(--g-fill-mid) 44%,
+    var(--g-fill-low) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.4),
+    0 14px 30px -22px rgba(66, 41, 22, 0.6);
+  -webkit-backdrop-filter: blur(14px) saturate(1.5);
+  backdrop-filter: blur(14px) saturate(1.5);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  transition: transform 160ms var(--ease), opacity 160ms var(--ease);
+}
+
+.pwa-pill:hover {
+  transform: translateY(-1px);
+}
+
+.pwa-pill:active {
+  transform: scale(0.985);
+}
+
+.pwa-pill:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.pwa-pill__ring {
+  flex: none;
+  width: 13px;
+  height: 13px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.8;
+}
+
+/* ---- the morning note card --------------------------------------------- */
+
+.pwa-card {
+  width: 100%;
+  padding: 15px 16px 13px;
+  border: 1px solid var(--g-rim);
+  border-radius: 22px;
+  background: linear-gradient(
+    160deg,
+    var(--g-fill-top) 0%,
+    var(--g-fill-mid) 46%,
+    var(--g-fill-low) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.35),
+    0 26px 54px -34px rgba(66, 41, 22, 0.6);
+  -webkit-backdrop-filter: blur(22px) saturate(1.6);
+  backdrop-filter: blur(22px) saturate(1.6);
+  color: var(--ink);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 220ms var(--ease), transform 220ms var(--ease);
+}
+
+.pwa-card.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.pwa-card__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.pwa-card__head h2 {
+  flex: 1;
+  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.pwa-card__close {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  margin: -4px -6px 0 0;
+  border-radius: 999px;
+  color: var(--ink-3);
+  font-size: 17px;
+  line-height: 1;
+}
+
+.pwa-card__close:hover {
+  background: rgba(255, 255, 255, 0.5);
+  color: var(--ink);
+}
+
+.pwa-card__body,
+.pwa-note {
+  margin-top: 6px;
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.pwa-note[data-kind="ok"] {
+  color: var(--ink);
+}
+
+.pwa-note[data-kind="error"] {
+  color: #9a3412;
+}
+
+[data-theme="dark"] .pwa-note[data-kind="error"] {
+  color: #f2a17c;
+}
+
+.pwa-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.pwa-btn {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1;
+  transition: background-color 160ms var(--ease), color 160ms var(--ease);
+}
+
+.pwa-btn:hover {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.pwa-btn--dark {
+  background: #17130f;
+  color: #fffdf9;
+}
+
+.pwa-btn--dark:hover {
+  background: #2c2824;
+  color: #fffdf9;
+}
+
+[data-theme="dark"] .pwa-btn--dark {
+  background: #f5f0e8;
+  color: #17130f;
+}
+
+[data-theme="dark"] .pwa-btn--dark:hover {
+  background: #e6ddcd;
+  color: #17130f;
+}
+
+[data-theme="dark"] .pwa-btn:hover {
+  background: rgba(255, 242, 226, 0.12);
+}
+
+[data-theme="dark"] .pwa-card__close:hover {
+  background: rgba(255, 242, 226, 0.14);
+}
+
+/* ---- leaving ------------------------------------------------------------ */
+
+.pwa-pill.is-out,
+.pwa-card.is-out {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+/* ---- edge cases --------------------------------------------------------- */
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .pwa-pill,
+  .pwa-card {
+    background: #fffdfa;
+    border-color: rgba(60, 38, 22, 0.18);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  [data-theme="dark"] .pwa-pill,
+  [data-theme="dark"] .pwa-card {
+    background: #241e18;
+    border-color: rgba(255, 240, 222, 0.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pwa-pill,
+  .pwa-card,
+  .pwa-card.is-in,
+  .pwa-pill.is-out,
+  .pwa-card.is-out {
+    transition: none;
+    transform: none;
+  }
+
+  .pwa-pill:hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 390px) {
+  .pwa-stack {
+    width: calc(100vw - 24px);
+    left: 12px;
+    right: 12px;
+  }
+
+  .pwa-stack--app {
+    bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+
+  .pwa-stack--landing {
+    bottom: 12px;
+  }
+
+  .pwa-card {
+    padding: 14px 14px 12px;
+    border-radius: 20px;
+  }
+
+  .pwa-btn {
+    min-height: 42px;
+    padding: 0 14px;
+  }
+}

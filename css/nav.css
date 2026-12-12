@@ -20,6 +20,22 @@
   height: var(--nav-h);
   margin-inline: auto;
   padding-inline: var(--gutter);
+  /* The scrolled state turns this row into a glass pill; glass.css sets it. */
+  transition:
+    height var(--dur-2) var(--ease),
+    width var(--dur-2) var(--ease),
+    max-width var(--dur-2) var(--ease),
+    margin var(--dur-2) var(--ease),
+    padding var(--dur-2) var(--ease),
+    border-radius var(--dur-2) var(--ease),
+    background-color var(--dur-2) var(--ease),
+    box-shadow var(--dur-2) var(--ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav__inner {
+    transition: none;
+  }
 }
 
 /* ---- brand ------------------------------------------------------------- */
@@ -62,7 +78,7 @@
 }
 
 .nav__link {
-  padding: 9px 12px;
+  padding: 11px 14px;
   border-radius: var(--pill);
   color: var(--ink-2);
   font-size: 14.5px;

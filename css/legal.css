@@ -1,0 +1,371 @@
+/* ==========================================================================
+   Blumi — legal pages
+   Long-form documents. One readable column, real bullets, no glass.
+   ========================================================================== */
+
+.legal-page {
+  background: var(--white);
+  color: var(--ink-2);
+}
+
+/* ---- top bar ----------------------------------------------------------- */
+
+.legal-nav {
+  border-bottom: 1px solid var(--line);
+  background: var(--white);
+}
+
+.legal-nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 72px;
+  padding-block: 12px;
+}
+
+.legal-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.legal-nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.legal-back {
+  color: var(--ink-2);
+  font-size: 14.5px;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 4px;
+}
+
+.legal-back:hover {
+  color: var(--ink);
+  text-decoration-color: var(--ink);
+}
+
+/* ---- page -------------------------------------------------------------- */
+
+.legal-main {
+  padding-block: clamp(40px, 6vw, 72px) clamp(56px, 8vw, 104px);
+}
+
+.legal-wrap {
+  max-width: 820px;
+}
+
+.legal-kicker {
+  margin-bottom: 10px;
+  color: var(--ink-3);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.legal-title {
+  margin-bottom: 14px;
+  color: var(--ink);
+  font-size: clamp(36px, 5.6vw, 60px);
+  font-weight: 600;
+  line-height: 1.03;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.legal-meta {
+  color: var(--ink-3);
+  font-size: 14.5px;
+}
+
+.legal-lead {
+  margin-top: 18px;
+  color: var(--ink);
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+/* ---- draft note -------------------------------------------------------- */
+
+.legal-draft {
+  margin-top: 24px;
+  padding: 12px 16px;
+  border: 1px solid #eec894;
+  border-radius: 12px;
+  background: #fff6e9;
+  color: #6f3c05;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+[data-theme="dark"] .legal-draft {
+  border-color: rgba(226, 162, 121, 0.4);
+  background: rgba(226, 162, 121, 0.14);
+  color: #f6c3a3;
+}
+
+/* ---- a field to fill in ------------------------------------------------ */
+
+.fill {
+  padding: 0 3px;
+  border-radius: 3px;
+  border-bottom: 1px dashed #b4690e;
+  background: #fff1d6;
+  color: #7a3d03;
+}
+
+[data-theme="dark"] .fill {
+  border-bottom-color: #e2a279;
+  background: rgba(226, 162, 121, 0.18);
+  color: #f6c3a3;
+}
+
+/* ---- contents ---------------------------------------------------------- */
+
+.legal-toc {
+  margin-top: 32px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+}
+
+.legal-toc__label {
+  margin-bottom: 8px;
+  color: var(--ink-3);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.legal-toc ol {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+  columns: 2;
+  column-gap: 24px;
+}
+
+.legal-toc li {
+  margin-bottom: 6px;
+  break-inside: avoid;
+}
+
+.legal-toc a {
+  color: var(--ink-2);
+  font-size: 14.5px;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+}
+
+.legal-toc a:hover {
+  color: var(--ink);
+}
+
+/* ---- body copy --------------------------------------------------------- */
+
+.legal-section {
+  margin-top: 44px;
+  padding-top: 4px;
+}
+
+.legal-section h2 {
+  margin-bottom: 12px;
+  color: var(--ink);
+  font-size: clamp(21px, 2.4vw, 25px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.legal-section h3 {
+  margin: 22px 0 8px;
+  color: var(--ink);
+  font-size: 16.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.legal-section p + p {
+  margin-top: 12px;
+}
+
+.legal-page .legal-section ul,
+.legal-page .legal-section ol {
+  margin: 12px 0 0;
+  padding-left: 1.2em;
+  list-style: disc;
+}
+
+.legal-page .legal-section ol {
+  list-style: decimal;
+}
+
+.legal-page .legal-section li {
+  margin-bottom: 8px;
+  padding-left: 2px;
+}
+
+.legal-page .legal-section li::marker {
+  color: var(--ink-3);
+}
+
+.legal-section a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--line-strong);
+}
+
+.legal-section a:hover {
+  text-decoration-color: var(--ink);
+}
+
+.legal-strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.legal-note {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-left: 3px solid var(--line-strong);
+  background: var(--paper);
+  border-radius: 0 10px 10px 0;
+  font-size: 15px;
+}
+
+/* ---- table ------------------------------------------------------------- */
+
+.legal-scroll {
+  margin-top: 14px;
+  overflow-x: auto;
+}
+
+.legal-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.legal-table th,
+.legal-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.legal-table th {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ---- footer links ------------------------------------------------------ */
+
+.legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 48px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+}
+
+.legal-links a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--line-strong);
+}
+
+.legal-links a[aria-current="page"] {
+  text-decoration-color: var(--ink);
+  font-weight: 600;
+}
+
+/* ---- shared small row, used outside the legal pages too --------------- */
+
+.legal-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 14px;
+  font-size: 13.5px;
+}
+
+.legal-inline a,
+.billing-consent a,
+.auth-legal a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.legal-inline a:hover,
+.billing-consent a:hover,
+.auth-legal a:hover {
+  color: var(--ink);
+}
+
+.auth-legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 16px;
+  margin-top: 22px;
+  color: var(--ink-3);
+  font-size: 13px;
+  text-align: center;
+}
+
+[data-theme="dark"] .auth-legal {
+  color: #b9ac9c;
+}
+
+.billing-consent {
+  margin-top: 12px;
+}
+
+.share-legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 16px;
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+.share-legal a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---- small screens ----------------------------------------------------- */
+
+@media (max-width: 640px) {
+  .legal-toc ol {
+    columns: 1;
+  }
+
+  .legal-nav__inner {
+    min-height: 64px;
+  }
+}

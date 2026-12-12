@@ -11,6 +11,8 @@
   <meta property="og:description" content="One calm plan for today, from everything you have.">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
   <link rel="preload" href="assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 
   <script>document.documentElement.classList.add('js')</script>
@@ -26,6 +28,17 @@
   <link rel="stylesheet" href="css/privacy.css">
   <link rel="stylesheet" href="css/closing.css">
   <link rel="stylesheet" href="css/mascot.css">
+  <link rel="stylesheet" href="css/glass.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/pwa.css">
+  <link rel="stylesheet" href="css/legal.css">
+  <link rel="stylesheet" href="css/a11y.css">
+  <script>
+    try {
+      var t = localStorage.getItem('blumi-theme');
+      if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+    } catch (error) {}
+  </script>
 </head>
 
 <body id="top">
@@ -46,6 +59,14 @@
       </nav>
 
       <div class="nav__actions">
+        <div class="theme-switch" role="group" aria-label="Theme">
+          <button class="theme-switch__btn" type="button" data-set-theme="light" aria-pressed="true" aria-label="Light theme">
+            <svg aria-hidden="true"><use href="assets/icons.svg#i-sun"></use></svg>
+          </button>
+          <button class="theme-switch__btn" type="button" data-set-theme="dark" aria-pressed="false" aria-label="Dark theme">
+            <svg aria-hidden="true"><use href="assets/icons.svg#i-moon"></use></svg>
+          </button>
+        </div>
         <a class="btn btn--primary btn--small" href="app.html">Open Blumi</a>
         <button class="nav__burger" id="navBurger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navSheet">
           <span></span><span></span><span></span>
@@ -282,6 +303,7 @@
           </button>
         </div>
 
+        <liquid-glass-surface class="glass-shell glass-shell--window" radius="24" blur="0.02" displacement="64" saturation="190" aberration="2.4" over-light="false">
         <div class="plan__window" id="planWindow" data-reveal style="--delay: 80ms">
           <header class="plan__top">
             <div>
@@ -393,6 +415,7 @@
             <p>A preview of a real day. No calendar is connected on this page.</p>
           </footer>
         </div>
+        </liquid-glass-surface>
       </div>
     </section>
 
@@ -608,12 +631,21 @@
         <a href="#plan">The plan</a>
         <a href="#reading">What it reads</a>
         <a href="#privacy">Privacy</a>
+        <a href="numbers.html">Numbers</a>
+        <a href="terms.html">Terms</a>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="accessibility.html">Accessibility</a>
       </nav>
 
       <p class="footer__copyright">© 2026 Blumi</p>
     </div>
   </footer>
 
+  <script src="js/theme.js"></script>
+  <script src="js/glass-fx.js"></script>
+  <script src="js/pwa.js" defer></script>
+  <script src="js/a11y.js" defer></script>
+  <script type="module" src="js/liquid-glass.js"></script>
   <script type="module" src="js/main.js"></script>
 </body>
 </html>

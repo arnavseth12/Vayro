@@ -1,0 +1,763 @@
+/* ==========================================================================
+   Blumi — share
+   The read-only page a shared link opens, and the small sheet the app uses to
+   make that link. Same warm desk, same glass, no new material.
+   ========================================================================== */
+
+.share-page {
+  --share-ink: #1a1714;
+  --share-muted: #6f6255;
+  --share-soft: #8a7d6f;
+  --share-kicker: #8c4a24;
+  --share-line: rgba(87, 68, 52, 0.13);
+  --share-rail: #c9c0ae;
+  --share-green: #2f6b4f;
+
+  min-height: 100vh;
+  padding: 18px 20px 26px;
+  background:
+    radial-gradient(760px 560px at 8% 2%, rgba(255, 130, 70, 0.34) 0%, rgba(255, 130, 70, 0) 70%),
+    radial-gradient(680px 560px at 96% 4%, rgba(255, 178, 110, 0.32) 0%, rgba(255, 178, 110, 0) 70%),
+    radial-gradient(620px 520px at 90% 88%, rgba(255, 96, 132, 0.16) 0%, rgba(255, 96, 132, 0) 72%),
+    linear-gradient(180deg, #f9efe6 0%, #fdf8f2 54%, #ffffff 100%);
+  background-attachment: fixed;
+  color: var(--share-ink);
+}
+
+.share-page .skip-link {
+  background: var(--share-ink);
+  color: #fffdf9;
+}
+
+/* ---- top bar ------------------------------------------------------------ */
+
+.share-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding-bottom: 16px;
+}
+
+.share-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 16px 6px 7px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 999px;
+  background: rgba(255, 253, 249, 0.78);
+  box-shadow: 0 8px 24px -16px rgba(66, 41, 22, 0.5);
+  color: var(--share-ink);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+.share-brand__mark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: #141210;
+  flex: none;
+}
+
+.share-brand__mark .blumi {
+  --eye: #fffdf9;
+  border-color: #fffdf9;
+}
+
+/* ---- the sheet ---------------------------------------------------------- */
+
+.share-main {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.share-sheet {
+  padding: 30px 34px 22px;
+  border-radius: 26px;
+}
+
+.share-kicker {
+  color: var(--share-kicker);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.share-date {
+  margin-top: 5px;
+  color: var(--share-muted);
+  font-size: 13px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+.share-title {
+  max-width: 30ch;
+  margin-top: 6px;
+  color: var(--share-ink);
+  font-size: clamp(25px, 3.4vw, 31px);
+  font-weight: 600;
+  line-height: 1.13;
+  letter-spacing: -0.035em;
+  text-wrap: pretty;
+}
+
+.share-meta {
+  margin-top: 10px;
+  color: var(--share-muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- the blocks --------------------------------------------------------- */
+
+.share-list {
+  margin-top: 20px;
+}
+
+.share-row {
+  display: grid;
+  grid-template-columns: 58px 3px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding: 14px 0;
+  border-top: 1px solid var(--share-line);
+  break-inside: avoid;
+}
+
+.share-row:first-child {
+  border-top: 0;
+}
+
+.share-time {
+  padding-top: 1px;
+  color: var(--share-muted);
+  font-size: 13px;
+  line-height: 1.55;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.share-time small {
+  display: block;
+  color: var(--share-soft);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.share-rail {
+  align-self: stretch;
+  width: 3px;
+  min-height: 32px;
+  border-radius: 99px;
+  background: var(--share-rail);
+}
+
+.share-rowbody {
+  min-width: 0;
+  padding-top: 1px;
+}
+
+.share-rowtitle {
+  color: var(--share-ink);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+}
+
+.share-rowwhy {
+  margin-top: 2px;
+  color: var(--share-muted);
+  font-size: 13px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+/* ---- why this order ----------------------------------------------------- */
+
+.share-aside {
+  margin-top: 18px;
+  padding: 15px 18px 16px;
+  border: 1px solid var(--share-line);
+  border-radius: 16px;
+  background: rgba(255, 253, 249, 0.62);
+}
+
+.share-aside__label {
+  color: var(--share-muted);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.share-aside__rows {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 18px;
+  margin-top: 10px;
+}
+
+.share-aside__rows dt {
+  color: var(--share-muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.share-aside__rows dd {
+  margin: 0;
+  color: var(--share-ink);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.45;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- empty state -------------------------------------------------------- */
+
+.share-empty {
+  margin-top: 18px;
+  padding: 16px 18px;
+  border: 1px solid var(--share-line);
+  border-radius: 16px;
+  background: rgba(255, 253, 249, 0.6);
+  color: var(--share-muted);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+/* ---- foot and controls -------------------------------------------------- */
+
+.share-foot {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--share-line);
+}
+
+.share-note {
+  max-width: 54ch;
+  color: var(--share-muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  margin-top: 14px;
+}
+
+.share-sheet .pill,
+.share-dialog .pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 17px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.share-sheet .pill {
+  color: var(--share-ink);
+}
+
+.share-dialog .pill {
+  color: var(--app-ink, #1a1714);
+}
+
+.share-dialog .pill--dark,
+.share-dialog .pill--dark:hover {
+  border-color: transparent;
+  background: #17130f;
+  color: #fffdf9;
+}
+
+.share-sheet .pill:active,
+.share-dialog .pill:active {
+  transform: scale(0.985);
+}
+
+.share-sheet .pill svg,
+.share-dialog .pill svg {
+  width: 15px;
+  height: 15px;
+}
+
+.share-sheet .pill--dark,
+.share-sheet .pill--dark:hover {
+  border-color: transparent;
+  background: #17130f;
+  color: #fffdf9;
+}
+
+.share-cta {
+  min-height: 44px;
+  padding: 0 22px;
+  font-size: 14px;
+}
+
+.share-copied {
+  min-height: 1.3em;
+  margin-top: 10px;
+  color: var(--share-green);
+  font-size: 12.5px;
+  line-height: 1.4;
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+.share-copied.is-on {
+  opacity: 1;
+}
+
+.share-site-foot {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 22px 0 6px;
+  color: var(--share-soft);
+  font-size: 12.5px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* ==========================================================================
+   The app side
+   ========================================================================== */
+
+/* One more control in the day head. On a wide screen it sits beside Refresh,
+   on a phone it takes its own full row. */
+@media (min-width: 761px) {
+  .app-page .sheet__head {
+    grid-template-columns: 64px minmax(0, 1fr) auto auto;
+    column-gap: 8px;
+  }
+
+  .app-page .sheet__head > .refresh {
+    margin-top: 0;
+    margin-left: 2px;
+  }
+}
+
+@media (max-width: 760px) {
+  .app-page .sheet__head > .share-app-btn {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin-top: 12px;
+    min-height: 46px;
+  }
+
+  .app-page .sheet__head > .share-app-btn + .refresh {
+    margin-top: 8px;
+  }
+}
+
+/* ---- the sheet that holds the link -------------------------------------- */
+
+.share-dialog {
+  width: min(100% - 28px, 460px);
+  max-height: calc(100vh - 36px);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--app-ink, var(--share-ink, #1a1714));
+  overflow: visible;
+}
+
+.share-dialog::backdrop {
+  background: rgba(28, 19, 12, 0.32);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+.share-dialog__inner {
+  position: relative;
+  padding: 26px 24px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 24px;
+  background:
+    linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.9) 0%,
+      rgba(255, 250, 244, 0.82) 52%,
+      rgba(255, 255, 255, 0.88) 100%
+    );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.4),
+    0 40px 80px -46px rgba(58, 34, 18, 0.6);
+  -webkit-backdrop-filter: blur(26px) saturate(1.3);
+  backdrop-filter: blur(26px) saturate(1.3);
+}
+
+.share-dialog__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  color: var(--app-muted, var(--share-muted, #6f6255));
+  font-size: 20px;
+  line-height: 1;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.share-dialog__close:hover {
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--app-ink, #1a1714);
+}
+
+.share-dialog__title {
+  padding-right: 34px;
+  color: inherit;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.share-dialog__note {
+  max-width: 42ch;
+  margin-top: 8px;
+  color: var(--app-muted, var(--share-muted, #6f6255));
+  font-size: 12.5px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.share-field {
+  margin-top: 16px;
+}
+
+.share-field__input {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--app-line, var(--share-line, rgba(87, 68, 52, 0.14)));
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.86);
+  color: inherit;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  outline: none;
+  text-overflow: ellipsis;
+}
+
+.share-field__input:focus {
+  border-color: rgba(140, 74, 36, 0.45);
+  box-shadow: 0 0 0 3px rgba(140, 74, 36, 0.12);
+}
+
+.share-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.share-dialog__status {
+  min-height: 1.3em;
+  margin-top: 11px;
+  color: var(--app-green, var(--share-green, #2f6b4f));
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   Dark
+   ========================================================================== */
+
+[data-theme="dark"] .share-page {
+  --share-ink: #f5f0e8;
+  --share-muted: #bcaf9f;
+  --share-soft: #a3968a;
+  --share-kicker: #e2a279;
+  --share-line: rgba(255, 236, 214, 0.13);
+  --share-rail: rgba(255, 240, 222, 0.26);
+  --share-green: #7cc29b;
+
+  background:
+    radial-gradient(560px 520px at 8% 10%, rgba(255, 112, 48, 0.34) 0%, rgba(255, 112, 48, 0) 70%),
+    radial-gradient(520px 520px at 94% 6%, rgba(214, 96, 40, 0.32) 0%, rgba(214, 96, 40, 0) 70%),
+    radial-gradient(560px 520px at 88% 82%, rgba(196, 58, 96, 0.2) 0%, rgba(196, 58, 96, 0) 72%),
+    linear-gradient(180deg, #1a1511 0%, #100d0b 58%, #0b0907 100%);
+  background-attachment: fixed;
+  color: var(--share-ink);
+}
+
+[data-theme="dark"] .share-page .skip-link {
+  background: #f5f0e8;
+  color: #17130f;
+}
+
+[data-theme="dark"] .share-brand {
+  border-color: var(--g-rim);
+  background:
+    linear-gradient(
+      155deg,
+      rgba(255, 242, 226, 0.18) 0%,
+      rgba(255, 242, 226, 0.06) 44%,
+      rgba(255, 242, 226, 0.13) 100%
+    );
+  box-shadow: var(--g-inner);
+  color: var(--share-ink);
+}
+
+[data-theme="dark"] .share-brand__mark {
+  background: #f5f0e8;
+}
+
+[data-theme="dark"] .share-brand__mark .blumi {
+  --eye: #17130f;
+  border-color: #17130f;
+}
+
+[data-theme="dark"] .share-title,
+[data-theme="dark"] .share-rowtitle,
+[data-theme="dark"] .share-aside__rows dd {
+  color: var(--share-ink);
+}
+
+[data-theme="dark"] .share-aside,
+[data-theme="dark"] .share-empty {
+  background: rgba(44, 36, 29, 0.5);
+}
+
+[data-theme="dark"] .share-sheet .pill {
+  color: var(--share-ink);
+}
+
+[data-theme="dark"] .share-sheet .pill--dark,
+[data-theme="dark"] .share-dialog .pill--dark {
+  background: #f5f0e8;
+  color: #17130f;
+}
+
+[data-theme="dark"] .share-dialog__inner {
+  border-color: var(--g-rim);
+  background:
+    linear-gradient(
+      160deg,
+      rgba(58, 47, 37, 0.94) 0%,
+      rgba(40, 33, 26, 0.92) 52%,
+      rgba(50, 41, 32, 0.94) 100%
+    );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 222, 0.16),
+    0 40px 84px -46px rgba(0, 0, 0, 0.95);
+}
+
+[data-theme="dark"] .share-dialog__close:hover {
+  background: rgba(255, 244, 232, 0.12);
+}
+
+[data-theme="dark"] .share-field__input {
+  border-color: rgba(255, 240, 222, 0.18);
+  background: rgba(34, 28, 22, 0.7);
+  color: #f5f0e8;
+}
+
+/* ==========================================================================
+   No blur, no transparency
+   ========================================================================== */
+
+@media (prefers-reduced-transparency: reduce) {
+  .share-brand,
+  .share-dialog__inner,
+  .share-field__input {
+    background: #fffdfa;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .glass-shell > .share-sheet {
+    background: #fffdfa;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .share-dialog::backdrop {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  [data-theme="dark"] .share-brand,
+  [data-theme="dark"] .share-dialog__inner,
+  [data-theme="dark"] .share-field__input {
+    background: #1b1712;
+  }
+
+  [data-theme="dark"] .glass-shell > .share-sheet {
+    background: #231d17;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .share-page *,
+  .share-page *::before,
+  .share-page *::after,
+  .share-dialog * {
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   Small screens
+   ========================================================================== */
+
+@media (max-width: 760px) {
+  .share-page {
+    padding: 12px 12px 20px;
+    background-attachment: scroll;
+  }
+
+  .share-nav {
+    padding-bottom: 12px;
+  }
+
+  .share-sheet {
+    padding: 22px 20px 18px;
+    border-radius: 24px;
+  }
+
+  .share-title {
+    max-width: none;
+    font-size: 23px;
+    line-height: 1.16;
+  }
+
+  .share-row {
+    grid-template-columns: 48px 3px minmax(0, 1fr);
+    gap: 10px;
+    padding: 13px 0;
+  }
+
+  .share-time {
+    font-size: 12.5px;
+  }
+
+  .share-rowtitle {
+    font-size: 15px;
+  }
+
+  .share-rowwhy {
+    font-size: 12.5px;
+  }
+
+  .share-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .share-sheet .pill,
+  .share-cta {
+    width: 100%;
+    min-height: 46px;
+  }
+
+  .share-dialog__inner {
+    padding: 22px 18px 18px;
+    border-radius: 22px;
+  }
+
+  .share-dialog__actions .pill {
+    flex: 1 1 140px;
+  }
+}
+
+@media (max-width: 380px) {
+  .share-sheet {
+    padding-inline: 16px;
+  }
+
+  .share-title {
+    font-size: 21px;
+  }
+
+  .share-aside {
+    padding-inline: 14px;
+  }
+}
+
+/* ==========================================================================
+   Print: a shared day is often kept on paper or as a PDF
+   ========================================================================== */
+
+@media print {
+  .share-page {
+    padding: 0;
+    background: #ffffff;
+    color: #000000;
+  }
+
+  .share-nav,
+  .share-actions,
+  .share-copied,
+  .share-note,
+  .share-site-foot,
+  .share-dialog {
+    display: none !important;
+  }
+
+  .share-main {
+    max-width: none;
+  }
+
+  .share-sheet {
+    padding: 0;
+    border: 0;
+    background: #ffffff;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .share-sheet::before,
+  .share-sheet::after {
+    display: none;
+  }
+
+  .share-title,
+  .share-rowtitle,
+  .share-aside__rows dd {
+    color: #000000;
+  }
+
+  .share-kicker,
+  .share-date,
+  .share-meta,
+  .share-time,
+  .share-rowwhy,
+  .share-aside__rows dt {
+    color: #333333;
+  }
+
+  .share-row {
+    border-top: 1px solid #dddddd;
+  }
+}

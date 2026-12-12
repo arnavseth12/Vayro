@@ -4,6 +4,29 @@
    ========================================================================== */
 
 :root[data-theme="dark"] {
+  --g-fill-top: rgba(255, 242, 226, 0.18);
+  --g-fill-mid: rgba(255, 242, 226, 0.06);
+  --g-fill-low: rgba(255, 242, 226, 0.13);
+  --g-rim: rgba(255, 242, 226, 0.18);
+  --g-bevel: conic-gradient(
+    from 205deg at 50% 50%,
+    rgba(255, 246, 232, 0.85) 0deg,
+    rgba(255, 246, 232, 0.18) 46deg,
+    rgba(176, 208, 255, 0.35) 96deg,
+    rgba(255, 246, 232, 0.04) 148deg,
+    rgba(255, 246, 232, 0.4) 206deg,
+    rgba(255, 198, 150, 0.6) 262deg,
+    rgba(255, 246, 232, 0.18) 312deg,
+    rgba(255, 246, 232, 0.85) 360deg
+  );
+  --g-shadow:
+    0 34px 76px -46px rgba(0, 0, 0, 0.9),
+    0 3px 12px -8px rgba(0, 0, 0, 0.7);
+  --g-inner:
+    inset 0 1px 0 rgba(255, 246, 232, 0.26),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.4),
+    var(--g-shadow);
+
   --white: #0e0c0a;
   --paper: #151110;
   --ink: #f4efe8;
@@ -43,8 +66,7 @@
     radial-gradient(480px 480px at 92% 10%, rgba(214, 96, 40, 0.4) 0%, rgba(214, 96, 40, 0) 70%),
     radial-gradient(560px 520px at 82% 74%, rgba(196, 58, 96, 0.26) 0%, rgba(196, 58, 96, 0) 72%),
     radial-gradient(440px 440px at 16% 86%, rgba(168, 92, 40, 0.34) 0%, rgba(168, 92, 40, 0) 72%),
-    radial-gradient(circle at center, rgba(255, 240, 222, 0.24) 1.1px, rgba(255, 240, 222, 0) 1.7px) 0 0 / 16px 16px,
-    linear-gradient(180deg, #16120f 0%, #100d0b 56%, #0b0907 100%);
+    linear-gradient(180deg, #1a1511 0%, #100d0b 56%, #0b0907 100%);
   background-attachment: fixed;
   color: var(--app-ink);
 }
@@ -60,16 +82,37 @@
 [data-theme="dark"] .pill,
 [data-theme="dark"] .app-dock,
 [data-theme="dark"] .auth-social__btn {
-  border-color: rgba(255, 240, 222, 0.16);
-  background: rgba(44, 36, 29, 0.55);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 240, 222, 0.14),
-    0 10px 26px -20px rgba(0, 0, 0, 0.9);
+  border-color: var(--g-rim);
+  background:
+    linear-gradient(
+      155deg,
+      rgba(255, 242, 226, 0.18) 0%,
+      rgba(255, 242, 226, 0.06) 44%,
+      rgba(255, 242, 226, 0.13) 100%
+    );
+  box-shadow: var(--g-inner);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4) brightness(1.08);
+  backdrop-filter: blur(16px) saturate(1.4) brightness(1.08);
   color: var(--app-ink);
 }
 
 [data-theme="dark"] .app-brand__mark {
   background: #f5f0e8;
+}
+
+/* The tab lens on the dark screen: warm glass, not a white chip. */
+[data-theme="dark"] .tab-lens {
+  background:
+    linear-gradient(180deg, rgba(255, 244, 230, 0.26) 0%, rgba(255, 244, 230, 0.12) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 246, 235, 0.34),
+    inset 0 -1px 0 rgba(255, 226, 200, 0.12),
+    0 6px 16px -10px rgba(0, 0, 0, 0.7);
+}
+
+[data-theme="dark"] .app-tab.is-active,
+[data-theme="dark"] .dock__tab.is-active {
+  color: #fff7ee;
 }
 
 [data-theme="dark"] .app-brand__mark .blumi {
@@ -100,18 +143,16 @@
 [data-theme="dark"] .glass-shell > .sheet,
 [data-theme="dark"] .auth-shell > .auth-card {
   background:
-    radial-gradient(130% 110% at 50% 0%, rgba(255, 240, 222, 0.2) 0%, rgba(255, 240, 222, 0) 46%),
-    radial-gradient(125% 125% at 50% 50%, rgba(255, 240, 222, 0) 56%, rgba(255, 240, 222, 0.08) 86%, rgba(255, 240, 222, 0.16) 100%),
     linear-gradient(
-      155deg,
-      rgba(255, 240, 222, 0.1) 0%,
-      rgba(255, 240, 222, 0.02) 42%,
-      rgba(255, 240, 222, 0.07) 100%
+      160deg,
+      rgba(58, 47, 37, 0.88) 0%,
+      rgba(40, 33, 26, 0.8) 50%,
+      rgba(50, 41, 32, 0.86) 100%
     );
   box-shadow:
-    inset 0 1px 0 rgba(255, 240, 222, 0.22),
-    inset 0 -1px 1px rgba(255, 240, 222, 0.08),
-    0 30px 70px -50px rgba(0, 0, 0, 0.95);
+    inset 0 1px 0 rgba(255, 240, 222, 0.16),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.5),
+    0 34px 74px -48px rgba(0, 0, 0, 0.95);
 }
 
 [data-theme="dark"] .sheet__title,
@@ -236,56 +277,102 @@
 
 [data-theme="dark"] .glass-shell > .sheet,
 [data-theme="dark"] .auth-shell > .auth-card {
-  border-color: rgba(255, 240, 222, 0.14);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 240, 222, 0.14),
-    0 30px 70px -50px rgba(0, 0, 0, 0.95);
+  border-color: var(--g-rim);
+}
+
+[data-theme="dark"] .auth-shell > .auth-card {
+  background:
+    linear-gradient(
+      160deg,
+      rgba(255, 242, 226, 0.14) 0%,
+      rgba(255, 242, 226, 0.05) 46%,
+      rgba(255, 242, 226, 0.1) 100%
+    );
+  -webkit-backdrop-filter: blur(26px) saturate(1.5) brightness(1.1);
+  backdrop-filter: blur(26px) saturate(1.5) brightness(1.1);
 }
 
 [data-theme="dark"] .glass-shell--window > .plan__window {
-  border-color: rgba(255, 240, 222, 0.14);
+  border-color: var(--g-rim);
 }
 
 [data-theme="dark"] .nav,
 [data-theme="dark"] .nav__sheet {
-  border-color: var(--line);
-  background: rgba(14, 12, 10, 0.86);
-  -webkit-backdrop-filter: blur(18px) saturate(1.4);
-  backdrop-filter: blur(18px) saturate(1.4);
+  border-color: rgba(255, 242, 226, 0.16);
+  background:
+    linear-gradient(
+      180deg,
+      rgba(58, 47, 37, 0.72) 0%,
+      rgba(28, 23, 18, 0.7) 100%
+    );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 246, 232, 0.2),
+    0 20px 40px -34px rgba(0, 0, 0, 0.9);
+  -webkit-backdrop-filter: blur(22px) saturate(1.4);
+  backdrop-filter: blur(22px) saturate(1.4);
 }
 
 [data-theme="dark"] .brand__tile {
   background: #f4efe8;
 }
 
-[data-theme="dark"] .demo,
 [data-theme="dark"] .permission {
   border: 1px solid var(--dark-line);
   background: #191510;
   box-shadow: var(--shadow-demo);
 }
 
-[data-theme="dark"] .glass-shell--window > .plan__window {
+[data-theme="dark"] .demo {
+  border-color: var(--g-rim);
   background:
-    radial-gradient(130% 110% at 50% 0%, rgba(255, 240, 222, 0.18) 0%, rgba(255, 240, 222, 0) 46%),
-    radial-gradient(125% 125% at 50% 50%, rgba(255, 240, 222, 0) 56%, rgba(255, 240, 222, 0.07) 86%, rgba(255, 240, 222, 0.14) 100%),
     linear-gradient(
       155deg,
-      rgba(255, 240, 222, 0.09) 0%,
-      rgba(255, 240, 222, 0.02) 42%,
-      rgba(255, 240, 222, 0.06) 100%
+      rgba(255, 242, 226, 0.2) 0%,
+      rgba(255, 242, 226, 0.07) 44%,
+      rgba(255, 242, 226, 0.14) 100%
     );
-  box-shadow:
-    inset 0 1px 0 rgba(255, 240, 222, 0.2),
-    0 40px 90px -60px rgba(0, 0, 0, 0.95);
+  box-shadow: var(--g-inner);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4) brightness(1.08);
+  backdrop-filter: blur(16px) saturate(1.4) brightness(1.08);
 }
 
-[data-theme="dark"] .plan {
+[data-theme="dark"] .demo__brand {
+  color: #f7f2ea;
+}
+
+[data-theme="dark"] .demo__bar,
+[data-theme="dark"] .demo__meta {
+  color: #b9ac9c;
+}
+
+[data-theme="dark"] .demo__screen {
+  background: #15110e;
+  box-shadow: inset 0 0 0 1px rgba(255, 240, 222, 0.1);
+}
+
+[data-theme="dark"] .glass-shell--window > .plan__window {
+  background:
+    linear-gradient(
+      160deg,
+      rgba(52, 42, 33, 0.92) 0%,
+      rgba(34, 28, 22, 0.86) 48%,
+      rgba(46, 37, 29, 0.9) 100%
+    );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 222, 0.18),
+    0 48px 94px -58px rgba(0, 0, 0, 0.95);
+}
+
+[data-theme="dark"] .glass-shell--window .plan__top {
+  background:
+    linear-gradient(180deg, rgba(255, 242, 226, 0.07) 0%, rgba(255, 242, 226, 0) 100%);
+}
+
+[data-theme="dark"] .section.plan {
   background:
     radial-gradient(560px 460px at 78% 34%, rgba(255, 112, 48, 0.24) 0%, rgba(255, 112, 48, 0) 70%),
     radial-gradient(420px 380px at 96% 78%, rgba(196, 88, 40, 0.22) 0%, rgba(196, 88, 40, 0) 72%),
-    radial-gradient(circle at center, rgba(255, 240, 222, 0.2) 1.1px, rgba(255, 240, 222, 0) 1.7px) 0 0 / 16px 16px,
-    var(--paper);
+    linear-gradient(180deg, #191410 0%, #14100c 60%, #17120e 100%);
 }
 
 [data-theme="dark"] .step,
@@ -317,8 +404,7 @@
     radial-gradient(520px 520px at 8% 12%, rgba(255, 112, 48, 0.4) 0%, rgba(255, 112, 48, 0) 70%),
     radial-gradient(480px 480px at 94% 8%, rgba(214, 96, 40, 0.38) 0%, rgba(214, 96, 40, 0) 70%),
     radial-gradient(520px 480px at 88% 84%, rgba(196, 58, 96, 0.22) 0%, rgba(196, 58, 96, 0) 72%),
-    radial-gradient(circle at center, rgba(255, 240, 222, 0.22) 1.1px, rgba(255, 240, 222, 0) 1.7px) 0 0 / 16px 16px,
-    linear-gradient(180deg, #16120f 0%, #100d0b 58%, #0b0907 100%);
+    linear-gradient(180deg, #1a1511 0%, #100d0b 58%, #0b0907 100%);
   background-attachment: fixed;
   color: #f5f0e8;
 }
@@ -379,4 +465,183 @@
 
 [data-theme="dark"] .billing-list li::before {
   background: #7cc29b;
+}
+
+/* ---- dark: the light behind the glass ---------------------------------- */
+
+[data-theme="dark"] .hero::before {
+  background:
+    radial-gradient(58% 34% at 50% -8%, rgba(255, 124, 54, 0.34) 0%, rgba(255, 124, 54, 0) 70%),
+    radial-gradient(44% 48% at 20% 24%, rgba(214, 84, 34, 0.3) 0%, rgba(214, 84, 34, 0) 70%),
+    radial-gradient(42% 46% at 84% 8%, rgba(176, 76, 40, 0.34) 0%, rgba(176, 76, 40, 0) 72%),
+    radial-gradient(52% 40% at 50% 88%, rgba(168, 62, 40, 0.4) 0%, rgba(168, 62, 40, 0) 72%),
+    radial-gradient(44% 42% at 62% 58%, rgba(160, 48, 88, 0.18) 0%, rgba(160, 48, 88, 0) 72%);
+}
+
+[data-theme="dark"] .nav::before,
+[data-theme="dark"] .nav__sheet::before,
+[data-theme="dark"] .nav__burger::before,
+[data-theme="dark"] .demo::before,
+[data-theme="dark"] .theme-switch::before,
+[data-theme="dark"] .pill::before,
+[data-theme="dark"] .auth-social__btn::before,
+[data-theme="dark"] .auth-shell > .auth-card::before,
+[data-theme="dark"] .glass-shell > .sheet::before,
+[data-theme="dark"] .glass-shell--window > .plan__window::before,
+[data-theme="dark"] .app-brand::before,
+[data-theme="dark"] .app-tabs::before,
+[data-theme="dark"] .app-dock::before {
+  background:
+    radial-gradient(120% 90% at 14% -20%, rgba(255, 246, 232, 0.24) 0%, rgba(255, 246, 232, 0) 56%),
+    radial-gradient(80% 70% at 92% 0%, rgba(255, 246, 232, 0.12) 0%, rgba(255, 246, 232, 0) 60%),
+    radial-gradient(120% 110% at 50% 118%, rgba(255, 188, 146, 0.16) 0%, rgba(255, 188, 146, 0) 62%),
+    var(--g-pointer);
+}
+
+/* ---- dark: pointer light and the scrolled nav pill ---------------------- */
+
+[data-theme="dark"] .glass-lit {
+  --g-pointer-lit: radial-gradient(
+    circle 300px at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 240, 216, 0.26) 0%,
+    rgba(255, 196, 150, 0.14) 44%,
+    rgba(255, 255, 255, 0) 76%
+  );
+}
+
+[data-theme="dark"] .nav.is-condensed {
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+[data-theme="dark"] .nav.is-condensed .nav__inner {
+  border-color: var(--g-rim);
+  background:
+    linear-gradient(
+      155deg,
+      rgba(255, 242, 226, 0.2) 0%,
+      rgba(255, 242, 226, 0.07) 46%,
+      rgba(255, 242, 226, 0.14) 100%
+    );
+  box-shadow: var(--g-inner);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4) brightness(1.06);
+  backdrop-filter: blur(18px) saturate(1.4) brightness(1.06);
+}
+
+/* ---- light and dark cross-fade -----------------------------------------
+   A switch adds .theme-fading to <html> for 320ms. Only colour-ish
+   properties fade; nothing else is transitioned. */
+
+.theme-fading,
+.theme-fading body,
+.theme-fading .nav,
+.theme-fading .nav__inner,
+.theme-fading .nav__sheet,
+.theme-fading .demo,
+.theme-fading .demo__screen,
+.theme-fading .glass-shell > .sheet,
+.theme-fading .auth-shell > .auth-card,
+.theme-fading .glass-shell--window > .plan__window,
+.theme-fading .plan__top,
+.theme-fading .app-brand,
+.theme-fading .app-tabs,
+.theme-fading .app-dock,
+.theme-fading .theme-switch,
+.theme-fading .theme-switch__btn,
+.theme-fading .pill,
+.theme-fading .auth-social__btn,
+.theme-fading .auth-submit,
+.theme-fading .todo__input,
+.theme-fading .auth-field input,
+.theme-fading .sheet__title,
+.theme-fading .sheet__meta,
+.theme-fading .sheet__date,
+.theme-fading .plan__title,
+.theme-fading .plan__time,
+.theme-fading .plan__why,
+.theme-fading .todo__title,
+.theme-fading .todo__source,
+.theme-fading .connect-row__name,
+.theme-fading .panel__lead,
+.theme-fading .brand,
+.theme-fading .step,
+.theme-fading .reading__table,
+.theme-fading .permission,
+.theme-fading .footer,
+.theme-fading .btn,
+.theme-fading .auth-title,
+.theme-fading .auth-sub,
+.theme-fading .billing-list li {
+  transition:
+    background-color 300ms var(--ease),
+    color 300ms var(--ease),
+    border-color 300ms var(--ease),
+    box-shadow 300ms var(--ease),
+    fill 300ms var(--ease),
+    stroke 300ms var(--ease);
+}
+
+/* ---- dark: solid surfaces when the system asks for less transparency ---- */
+
+@media (prefers-reduced-transparency: reduce) {
+  [data-theme="dark"] .nav,
+  [data-theme="dark"] .nav__sheet,
+  [data-theme="dark"] .nav__burger,
+  [data-theme="dark"] .demo,
+  [data-theme="dark"] .theme-switch,
+  [data-theme="dark"] .pill,
+  [data-theme="dark"] .auth-social__btn,
+  [data-theme="dark"] .auth-shell > .auth-card,
+  [data-theme="dark"] .glass-shell > .sheet,
+  [data-theme="dark"] .glass-shell--window > .plan__window,
+  [data-theme="dark"] .app-brand,
+  [data-theme="dark"] .app-tabs,
+  [data-theme="dark"] .app-dock,
+  [data-theme="dark"] .nav.is-condensed .nav__inner {
+    background: #17130f;
+    border-color: rgba(255, 240, 222, 0.26);
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  [data-theme="dark"] .nav.is-condensed {
+    background: none;
+  }
+
+  [data-theme="dark"] .demo__screen {
+    background: #15110e;
+  }
+
+  [data-theme="dark"] .glass-shell--window .plan__top {
+    background: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  [data-theme="dark"] .nav,
+  [data-theme="dark"] .nav__sheet,
+  [data-theme="dark"] .demo,
+  [data-theme="dark"] .theme-switch,
+  [data-theme="dark"] .pill,
+  [data-theme="dark"] .auth-social__btn,
+  [data-theme="dark"] .auth-shell > .auth-card,
+  [data-theme="dark"] .glass-shell > .sheet,
+  [data-theme="dark"] .glass-shell--window > .plan__window,
+  [data-theme="dark"] .app-brand,
+  [data-theme="dark"] .app-tabs,
+  [data-theme="dark"] .app-dock,
+  [data-theme="dark"] .nav.is-condensed .nav__inner {
+    background: #141110;
+    border-color: rgba(255, 240, 222, 0.8);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  [data-theme="dark"] .nav.is-condensed {
+    background: none;
+  }
 }

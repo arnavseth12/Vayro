@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>A plan for today — Blumi</title>
+  <meta name="description" content="A shared day from Blumi: the blocks, the times and the reason for each one.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f7eee6">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preload" href="assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/mascot.css">
+  <link rel="stylesheet" href="css/glass.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/share.css">
+  <link rel="stylesheet" href="css/legal.css">
+  <link rel="stylesheet" href="css/a11y.css">
+  <script>
+    try {
+      var t = localStorage.getItem('blumi-theme');
+      if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+    } catch (error) {}
+  </script>
+</head>
+
+<body class="share-page">
+  <a class="skip-link" href="#shareMain">Skip to content</a>
+
+  <header class="share-nav">
+    <a class="share-brand" href="index.html" aria-label="Blumi home">
+      <span class="share-brand__mark" aria-hidden="true"><span data-mascot data-size="22"></span></span>
+      <span>Blumi</span>
+    </a>
+
+    <div class="theme-switch" role="group" aria-label="Theme">
+      <button class="theme-switch__btn" type="button" data-set-theme="light" aria-pressed="true" aria-label="Light theme">
+        <svg aria-hidden="true"><use href="assets/icons.svg#i-sun"></use></svg>
+      </button>
+      <button class="theme-switch__btn" type="button" data-set-theme="dark" aria-pressed="false" aria-label="Dark theme">
+        <svg aria-hidden="true"><use href="assets/icons.svg#i-moon"></use></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="share-main" id="shareMain">
+    <div class="glass-shell">
+    <article class="sheet share-sheet">
+      <header class="share-head">
+        <p class="share-kicker" id="shareKicker">A shared plan</p>
+        <p class="share-date" id="shareDate"></p>
+        <h1 class="share-title" id="shareTitle">A plan for today.</h1>
+        <p class="share-meta" id="shareMeta"></p>
+      </header>
+
+      <p class="share-empty" id="shareEmpty" hidden></p>
+
+      <ol class="share-list" id="shareList" aria-label="The plan"></ol>
+
+      <aside class="share-aside" id="shareWhy" hidden aria-label="Why this order">
+        <p class="share-aside__label">Why this order</p>
+        <dl class="share-aside__rows" id="shareWhyRows"></dl>
+      </aside>
+
+      <footer class="share-foot">
+        <p class="share-note" id="shareNote">
+          This link holds the plan inside the address. Blumi stores nothing on a server.
+        </p>
+
+        <div class="share-actions">
+          <button class="pill" id="copyLink" type="button">Copy link</button>
+          <button class="pill" id="copyText" type="button">Copy as text</button>
+          <a class="btn btn--primary share-cta" href="index.html">Make your own plan</a>
+        </div>
+
+        <p class="share-copied" id="shareCopied" role="status" aria-live="polite"></p>
+      </footer>
+    </article>
+    </div>
+  </main>
+
+  <footer class="share-site-foot">
+    <p>Made with Blumi · a plan for today</p>
+    <nav class="share-legal" aria-label="Legal and help">
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="accessibility.html">Accessibility</a>
+    </nav>
+  </footer>
+
+  <script src="js/theme.js"></script>
+  <script src="js/a11y.js" defer></script>
+  <script type="module" src="js/share.js"></script>
+</body>
+</html>

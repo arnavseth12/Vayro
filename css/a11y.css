@@ -1,0 +1,255 @@
+/* ==========================================================================
+   Blumi — accessibility
+   Loaded last on every page. It changes no layout and no colour. It only
+   makes the site work with a keyboard, a screen reader, a low-vision setup
+   and the system settings for motion, contrast and transparency.
+
+   Target: WCAG 2.2 level AA.
+   ========================================================================== */
+
+/* ---- 1. Focus is always visible ----------------------------------------
+   2.4.7 Focus Visible, 1.4.11 Non-text Contrast.
+   Three pixels, not two, and a ring colour that contrasts on both themes. */
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+[data-theme="dark"] :focus-visible {
+  outline-color: #f4efe8;
+}
+
+:root[data-theme="dark"] .skip-link:focus-visible {
+  outline-color: #17130f;
+  outline-offset: 0;
+}
+
+/* Inside a rounded pill the ring would be clipped. Draw it inside instead. */
+.app-tab:focus-visible,
+.dock__tab:focus-visible,
+.theme-switch__btn:focus-visible,
+.pal-item:focus-visible,
+.todo__check:focus-visible,
+.plan__movebtn:focus-visible,
+.focus-length:focus-visible {
+  outline-offset: -3px;
+}
+
+/* ---- 2. A focused element is never hidden under the sticky bar ---------
+   2.4.11 Focus Not Obscured (Minimum). */
+
+html {
+  scroll-padding-top: calc(var(--nav-h) + 20px);
+}
+
+/* On a short screen the sticky bar eats too much of the page.
+   The same treatment also stops it covering the field you are typing in. */
+@media (max-height: 40rem) {
+  .nav {
+    position: static;
+  }
+}
+
+/* The skip link moves focus to <main>. A container that takes focus on
+   purpose does not need a ring around the whole page. */
+main[tabindex="-1"]:focus,
+main[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
+/* ---- 3. Small targets get a bigger hit area, same look ----------------
+   2.5.8 Target Size (Minimum). The reply is expanded, not the drawing, so
+   nothing on the page moves. */
+
+.todo__check,
+.toast__close,
+.plan__movebtn,
+.focus-length,
+.theme-switch__btn {
+  position: relative;
+  min-width: 24px;
+  min-height: 24px;
+}
+
+.todo__check::after,
+.toast__close::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: inherit;
+}
+
+/* ---- 4. Less motion, everywhere ---------------------------------------
+   The site already stops its own entrance and its own replay. This catches
+   everything else: the tab lens, the toast bar, the palette, the timer ring,
+   the mascot and any future animation. */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+
+/* ---- 5. Less transparency, in light and in dark ----------------------
+   css/theme.css covers the dark theme. This covers the white one. */
+
+@media (prefers-reduced-transparency: reduce) {
+  .nav,
+  .nav__sheet,
+  .nav__burger,
+  .demo,
+  .theme-switch,
+  .pill,
+  .auth-social__btn,
+  .auth-shell > .auth-card,
+  .glass-shell > .sheet,
+  .glass-shell--window > .plan__window,
+  .app-brand,
+  .app-tabs,
+  .app-dock,
+  .pal-sheet,
+  .focus-card,
+  .toast,
+  .nav.is-condensed .nav__inner {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .nav__inner,
+  .nav__sheet,
+  .nav__burger,
+  .demo,
+  .theme-switch,
+  .pill,
+  .auth-social__btn,
+  .auth-shell > .auth-card,
+  .glass-shell > .sheet,
+  .glass-shell--window > .plan__window,
+  .app-brand,
+  .app-tabs,
+  .app-dock,
+  .pal-sheet,
+  .focus-card,
+  .nav.is-condensed .nav__inner {
+    background: #fffdf9;
+  }
+
+  .pal-backdrop,
+  .focus-veil {
+    background: rgba(255, 253, 249, 0.92);
+  }
+}
+
+/* ---- 6. More contrast, in the light theme ----------------------------
+   1.4.3 Contrast (Minimum), 1.4.11. Same page, stronger ink and lines. */
+
+@media (prefers-contrast: more) {
+  :root {
+    --ink-2: #2c2c29;
+    --ink-3: #3a3a36;
+    --line: #8d8d86;
+    --line-strong: #62625c;
+  }
+
+  a.text-link,
+  .hero__link,
+  .footer__links a,
+  .numbers-foot__links a,
+  .auth-link {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .step,
+  .reading__table,
+  .permission,
+  .pill,
+  .theme-switch,
+  .app-tabs,
+  .app-dock,
+  .week-card {
+    border-width: 2px;
+    border-style: solid;
+    border-color: var(--line-strong);
+  }
+}
+
+/* ---- 7. Windows high-contrast mode -----------------------------------
+   Glass and shadows do not survive forced colours. Borders and text do. */
+
+@media (forced-colors: active) {
+  *,
+  *::before,
+  *::after {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  .nav,
+  .nav__sheet,
+  .demo,
+  .theme-switch,
+  .pill,
+  .auth-shell > .auth-card,
+  .glass-shell > .sheet,
+  .glass-shell--window > .plan__window,
+  .app-brand,
+  .app-tabs,
+  .app-dock,
+  .pal-sheet,
+  .focus-card,
+  .toast,
+  .sheet,
+  .step,
+  .reading__table,
+  .permission {
+    border: 1px solid CanvasText;
+  }
+
+  .is-active,
+  [aria-current="page"],
+  [aria-pressed="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  .btn--primary,
+  .auth-submit,
+  .pill--dark,
+  .focus-start {
+    border: 1px solid ButtonText;
+    color: ButtonText;
+  }
+
+  .skip-link {
+    background: Canvas;
+    color: CanvasText;
+  }
+}
+
+/* ---- 8. Long-form legal pages ----------------------------------------
+   A comfortable measure, and real bullets. base.css removes the list
+   markers for the site's own lists; documents need them back. */
+
+.legal-page p,
+.legal-page li {
+  max-width: 68ch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-reveal] {
+    transition: none !important;
+  }
+}

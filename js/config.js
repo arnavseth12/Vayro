@@ -6,5 +6,9 @@ window.VAYRO_CONFIG = {
   supabaseUrl: 'https://hnjnslzdwavqptcmpjyw.supabase.co',
   supabaseKey: 'sb_publishable_82kY06zNOqxGROB7IKEZvg_xlVRD62O',
   providers: ['google'],
-  stripePaymentLink: ''
+  stripePaymentLink: '',
+  /* Yearly Stripe Payment Link. Leave empty until the yearly price exists. */
+  stripeAnnualLink: '',
+  /* Free trial days on the Stripe price. Set 0 to hide the trial copy. */
+  trialDays: 7
 };

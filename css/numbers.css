@@ -1,0 +1,408 @@
+/* ==========================================================================
+   Blumi — the numbers page
+   One quiet record: big figures on a glass card, two short lists, no charts.
+   ========================================================================== */
+
+.numbers-page {
+  --num-card-top: rgba(255, 255, 255, 0.8);
+  --num-card-low: rgba(255, 252, 247, 0.68);
+  --num-cell: #fffdfa;
+  --num-head: rgba(255, 253, 250, 0.5);
+
+  min-height: 100vh;
+  background:
+    radial-gradient(700px 560px at 4% 0%, rgba(255, 128, 68, 0.36) 0%, rgba(255, 128, 68, 0) 70%),
+    radial-gradient(640px 540px at 98% 4%, rgba(255, 178, 108, 0.34) 0%, rgba(255, 178, 108, 0) 70%),
+    radial-gradient(600px 520px at 90% 88%, rgba(255, 96, 132, 0.14) 0%, rgba(255, 96, 132, 0) 72%),
+    linear-gradient(180deg, #f9efe7 0%, #fdf8f2 54%, #ffffff 100%);
+  background-attachment: fixed;
+  color: var(--ink-2);
+}
+
+[data-theme="dark"] .numbers-page {
+  --num-card-top: rgba(58, 47, 37, 0.88);
+  --num-card-low: rgba(40, 33, 26, 0.8);
+  --num-cell: #221c16;
+  --num-head: rgba(255, 242, 226, 0.08);
+
+  background:
+    radial-gradient(560px 520px at 8% 8%, rgba(255, 112, 48, 0.3) 0%, rgba(255, 112, 48, 0) 70%),
+    radial-gradient(520px 500px at 94% 4%, rgba(214, 96, 40, 0.28) 0%, rgba(214, 96, 40, 0) 70%),
+    radial-gradient(560px 520px at 86% 82%, rgba(196, 58, 96, 0.16) 0%, rgba(196, 58, 96, 0) 72%),
+    linear-gradient(180deg, #1a1511 0%, #100d0b 56%, #0b0907 100%);
+  background-attachment: fixed;
+  color: #c2b8ab;
+}
+
+[data-theme="dark"] .numbers-head {
+  box-shadow: inset 0 1px 0 rgba(255, 246, 232, 0.14);
+}
+
+[data-theme="dark"] .numbers-brand,
+[data-theme="dark"] .numbers-title,
+[data-theme="dark"] .numbers-block h2,
+[data-theme="dark"] .numbers-value {
+  color: #f6f1e9;
+}
+
+[data-theme="dark"] .numbers-card {
+  border-color: rgba(255, 240, 220, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 222, 0.16),
+    0 34px 74px -48px rgba(0, 0, 0, 0.95);
+}
+
+[data-theme="dark"] .numbers-lead,
+[data-theme="dark"] .numbers-label,
+[data-theme="dark"] .numbers-block p,
+[data-theme="dark"] .numbers-list li,
+[data-theme="dark"] .numbers-foot__links a {
+  color: #c2b8ab;
+}
+
+[data-theme="dark"] .numbers-value.is-empty,
+[data-theme="dark"] .numbers-basis,
+[data-theme="dark"] .numbers-basis-tag,
+[data-theme="dark"] .numbers-block .numbers-fine,
+[data-theme="dark"] .numbers-foot__note {
+  color: #9b9084;
+}
+
+[data-theme="dark"] .numbers-basis-tag.is-none,
+[data-theme="dark"] .numbers-kicker {
+  color: #e2a279;
+}
+
+[data-theme="dark"] .numbers-foot__note code {
+  background: rgba(255, 240, 220, 0.1);
+}
+
+/* ---- bar ---------------------------------------------------------------- */
+
+.numbers-head {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-nav);
+  border-bottom: 1px solid var(--line);
+  background: var(--num-head);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  backdrop-filter: blur(20px) saturate(1.5);
+}
+
+.numbers-head__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 68px;
+}
+
+.numbers-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.numbers-brand img {
+  width: 26px;
+  height: 26px;
+}
+
+.numbers-head__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ---- hero --------------------------------------------------------------- */
+
+.numbers-hero {
+  padding-block: clamp(52px, 8vw, 96px) clamp(28px, 4vw, 44px);
+}
+
+.numbers-kicker {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.numbers-title {
+  max-width: 22ch;
+  margin-top: 12px;
+  color: var(--ink);
+  font-size: clamp(38px, 6vw, 68px);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.036em;
+  text-wrap: balance;
+}
+
+.numbers-lead {
+  max-width: 38rem;
+  margin-top: 18px;
+  color: var(--ink-2);
+  font-size: 17.5px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+/* ---- the figures -------------------------------------------------------- */
+
+.numbers-body {
+  padding-bottom: clamp(64px, 8vw, 96px);
+}
+
+.numbers-shell {
+  display: block;
+  border-radius: 26px;
+}
+
+.numbers-card {
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 26px;
+  background:
+    linear-gradient(160deg, var(--num-card-top) 0%, var(--num-card-low) 52%, var(--num-card-top) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 30px 66px -50px rgba(76, 44, 20, 0.5);
+  -webkit-backdrop-filter: blur(26px) saturate(1.2);
+  backdrop-filter: blur(26px) saturate(1.2);
+}
+
+.numbers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--line);
+}
+
+.numbers-figure {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 22px 20px 20px;
+  background: var(--num-cell);
+}
+
+.numbers-value {
+  color: var(--ink);
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.numbers-value.is-empty {
+  padding-block: 8px;
+  color: var(--ink-3);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.numbers-label {
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.numbers-basis-tag {
+  margin-top: auto;
+  padding-top: 4px;
+  color: var(--ink-3);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.numbers-basis-tag.is-none {
+  color: var(--accent);
+}
+
+.numbers-basis {
+  padding: 14px 12px 8px;
+  color: var(--ink-3);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+/* ---- the two lists ------------------------------------------------------ */
+
+.numbers-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 28px 48px;
+  margin-top: clamp(36px, 5vw, 56px);
+}
+
+.numbers-block h2 {
+  color: var(--ink);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.numbers-block p {
+  margin-top: 12px;
+  color: var(--ink-2);
+  font-size: 14.5px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.numbers-block .numbers-fine {
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+
+.numbers-list {
+  margin-top: 14px;
+}
+
+.numbers-list li {
+  position: relative;
+  padding: 9px 0 9px 22px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.numbers-list li::before {
+  content: "";
+  position: absolute;
+  top: 19px;
+  left: 2px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.75;
+}
+
+/* ---- footer ------------------------------------------------------------- */
+
+.numbers-foot {
+  border-top: 1px solid var(--line);
+  padding-block: 26px;
+}
+
+.numbers-foot__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 28px;
+  flex-wrap: wrap;
+}
+
+.numbers-foot__note {
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+
+.numbers-foot__note code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: rgba(94, 72, 54, 0.08);
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.numbers-foot__links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.numbers-foot__links a {
+  color: var(--ink-2);
+  font-size: 13px;
+  transition: color var(--dur-1) var(--ease);
+}
+
+.numbers-foot__links a:hover {
+  color: var(--ink);
+}
+
+/* ---- preferences -------------------------------------------------------- */
+
+@media (prefers-reduced-transparency: reduce) {
+  .numbers-head,
+  .numbers-card {
+    background: var(--white);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .numbers-card {
+    border-color: var(--line-strong);
+  }
+}
+
+/* ---- small screens ------------------------------------------------------ */
+
+@media (max-width: 760px) {
+  .numbers-head__inner {
+    min-height: 62px;
+  }
+
+  .numbers-head .btn--small {
+    min-height: 38px;
+    padding: 0 14px;
+    font-size: 13px;
+  }
+
+  .numbers-card {
+    padding: 8px;
+    border-radius: 22px;
+  }
+
+  .numbers-grid {
+    border-radius: 16px;
+  }
+
+  .numbers-figure {
+    padding: 18px 16px;
+  }
+
+  .numbers-value {
+    font-size: 27px;
+  }
+
+  .numbers-foot__inner {
+    align-items: flex-start;
+  }
+
+  .numbers-foot__links {
+    order: 2;
+    width: 100%;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 420px) {
+  .numbers-lead {
+    font-size: 16px;
+  }
+
+  .numbers-head .theme-switch {
+    padding: 3px;
+  }
+
+  .numbers-head .theme-switch__btn {
+    width: 32px;
+    height: 32px;
+  }
+}

@@ -8,6 +8,8 @@
   <meta name="theme-color" content="#f7eee6">
   <meta name="color-scheme" content="light">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
   <link rel="preload" href="assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 
   <link rel="stylesheet" href="css/tokens.css">
@@ -16,6 +18,11 @@
   <link rel="stylesheet" href="css/today.css">
   <link rel="stylesheet" href="css/glass.css">
   <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/app-extras.css">
+  <link rel="stylesheet" href="css/share.css">
+  <link rel="stylesheet" href="css/pwa.css">
+  <link rel="stylesheet" href="css/legal.css">
+  <link rel="stylesheet" href="css/a11y.css">
   <script>
     try {
       var t = localStorage.getItem('blumi-theme');
@@ -178,12 +185,25 @@
           </div>
           <div class="account__row">
             <div>
+              <strong>Numbers</strong>
+              <span>The figures behind Blumi, updated by hand.</span>
+            </div>
+            <a class="pill" href="numbers.html">Open</a>
+          </div>
+          <div class="account__row">
+            <div>
               <strong>Sign out</strong>
               <span>Your plan stays on this device until tomorrow.</span>
             </div>
             <button class="pill pill--dark" id="signOutBtn" type="button">Sign out</button>
           </div>
         </div>
+
+        <nav class="legal-inline" aria-label="Legal and help">
+          <a href="terms.html">Terms</a>
+          <a href="privacy.html">Privacy policy</a>
+          <a href="accessibility.html">Accessibility and help</a>
+        </nav>
 
         <p class="panel__note">Blumi · one plan for today.</p>
       </article>
@@ -209,7 +229,13 @@
   <script src="js/config.js"></script>
   <script src="js/account.js"></script>
   <script src="js/theme.js"></script>
+  <script src="js/glass-fx.js"></script>
+  <script src="js/pwa.js" defer></script>
+  <script src="js/a11y.js" defer></script>
   <script type="module" src="js/liquid-glass.js"></script>
   <script type="module" src="js/today.js"></script>
+  <script type="module" src="js/share.js"></script>
+  <script type="module" src="js/focus.js"></script>
+  <script type="module" src="js/palette.js"></script>
 </body>
 </html>
