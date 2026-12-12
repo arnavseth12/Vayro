@@ -172,6 +172,17 @@ function renderPlan() {
 }
 
 function render() {
+  /* Open beta: with no payment link, this page opens the app instead of
+     stopping at a button that cannot take money. */
+  if (!planLink('monthly')) {
+    refs.openApp.hidden = false;
+    refs.checkout.hidden = true;
+    refs.trialLine.hidden = true;
+    refs.trialFine.hidden = true;
+    setStatus('Blumi is free while it is in beta. The app is open.', 'ok');
+    return;
+  }
+
   refs.openApp.hidden = !state.active;
   refs.checkout.hidden = state.active;
   labelCheckout();

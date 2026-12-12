@@ -203,7 +203,9 @@ async function submit(event) {
     if (mode === 'signup') {
       await window.Account.signUp(email, password);
       if (window.Account.signedIn) {
-        goBilling();
+        /* Open beta: no payment link means the new account opens the app. */
+        if ((window.VAYRO_CONFIG?.stripePaymentLink || '').trim()) goBilling();
+        else goApp();
         return;
       }
       setMode('signin');

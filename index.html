@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=76e8d3f9-c277-4a15-be12-9383f20223a9
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Blumi — a plan for today</title>
   <meta name="description" content="Blumi reads your calendar, tasks, mail and messages, then writes one calm plan for today. It protects your best hour, moves what can wait, and tells you why.">
@@ -67,7 +70,7 @@
             <svg aria-hidden="true"><use href="assets/icons.svg#i-moon"></use></svg>
           </button>
         </div>
-        <a class="btn btn--primary btn--small" href="app.html">Open Blumi</a>
+        <a class='btn btn--primary btn--small' href='#access'>Join waitlist</a>
         <button class="nav__burger" id="navBurger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navSheet">
           <span></span><span></span><span></span>
         </button>
@@ -80,7 +83,7 @@
         <a class="nav__sheet-link" href="#plan">The plan</a>
         <a class="nav__sheet-link" href="#reading">What it reads</a>
         <a class="nav__sheet-link" href="#privacy">Privacy</a>
-        <a class="btn btn--primary btn--block" href="app.html">Open Blumi</a>
+        <a class='btn btn--primary btn--block' href='#access'>Join waitlist</a>
       </div>
     </div>
   </header>
@@ -104,8 +107,8 @@
         </p>
 
         <div class="hero__actions" data-reveal style="--delay: 120ms">
-          <a class="btn btn--primary" href="app.html">
-            Start Blumi
+          <a class='btn btn--primary' href='#access'>
+            Join the waitlist
             <svg aria-hidden="true"><use href="assets/icons.svg#i-arrow"></use></svg>
           </a>
           <a class="hero__link" href="#plan">
@@ -114,7 +117,7 @@
           </a>
         </div>
 
-        <p class="hero__meta" data-reveal style="--delay: 180ms">$9 a month · cancel any time</p>
+        <p class="hero__meta" data-reveal style="--delay: 180ms">Early access · the app is not open yet</p>
       </div>
 
       <div class="wrap demo-wrap">
@@ -585,10 +588,10 @@
          ================================================================== -->
     <section class="access" id="access" aria-labelledby="accessTitle">
       <div class="wrap access__inner">
-        <h2 class="access__title" id="accessTitle" data-reveal>Get the first plan.</h2>
+        <h2 class="access__title" id="accessTitle" data-reveal>Get one note when something lands.</h2>
         <p class="access__lead" data-reveal style="--delay: 60ms">
-          Blumi is in a private build. Leave your email and we will send one note when
-          it is ready to try.
+          Blumi is not open yet. Leave your email and we will send one note when it is
+          ready to try.
         </p>
 
         <div class="access__formwrap" id="accessFormWrap" data-reveal style="--delay: 120ms">
@@ -600,7 +603,7 @@
             <button class="btn btn--primary" type="submit">Join the list</button>
           </form>
           <p class="access__error" id="accessError" role="alert"></p>
-          <p class="access__fine" id="accessFine">One email when it is ready. This form is a preview, so nothing is sent yet.</p>
+          <p class="access__fine" id="accessFine">One email when it is ready. No other mail.</p>
 
           <div class="access__done" aria-live="polite">
             <span class="access__check">
@@ -608,7 +611,7 @@
             </span>
             <span>
               <strong>You are on the list</strong>
-              <small>This is a preview form. Nothing was sent or stored.</small>
+              <small>We will send one note to <span id="accessDoneEmail">your address</span> when it is ready.</small>
             </span>
           </div>
         </div>
@@ -631,16 +634,17 @@
         <a href="#plan">The plan</a>
         <a href="#reading">What it reads</a>
         <a href="#privacy">Privacy</a>
-        <a href="numbers.html">Numbers</a>
-        <a href="terms.html">Terms</a>
-        <a href="privacy.html">Privacy policy</a>
-        <a href="accessibility.html">Accessibility</a>
+        <a href='/numbers'>Numbers</a>
+        <a href='/terms'>Terms</a>
+        <a href='/privacy'>Privacy policy</a>
+        <a href='/accessibility'>Accessibility</a>
       </nav>
 
       <p class="footer__copyright">© 2026 Blumi</p>
     </div>
   </footer>
 
+  <script src="js/config.js"></script>
   <script src="js/theme.js"></script>
   <script src="js/glass-fx.js"></script>
   <script src="js/pwa.js" defer></script>
@@ -649,3 +653,5 @@
   <script type="module" src="js/main.js"></script>
 </body>
 </html>
+<script async id="netlify-rum-container" src="/.netlify/scripts/rum" data-netlify-rum-site-id="76e8d3f9-c277-4a15-be12-9383f20223a9" data-netlify-deploy-branch="main" data-netlify-deploy-context="production" data-netlify-cwv-token="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaXRlX2lkIjoiNzZlOGQzZjktYzI3Ny00YTE1LWJlMTItOTM4M2YyMDIyM2E5IiwiYWNjb3VudF9pZCI6IjZhZjY3MDZmOWZiYTMyZjk4ZTM4NTJjMiIsImRlcGxveV9pZCI6IjZiMWM5ZmY0ZDNhNjVhYTcwMjg5ZDdjYSIsImlzcyI6Im5ldGxpZnkifQ.DsG7ewKhx3Z7SpdJtp4pxUI6k5vgQhQEH9tArWJmpSY"></script>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="76e8d3f9-c277-4a15-be12-9383f20223a9" data-app-host="app.netlify.com" data-account-tier="free"></script>

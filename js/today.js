@@ -1678,7 +1678,11 @@ async function boot() {
     return;
   }
 
-  if (state.signedIn && !state.preview) {
+  /* Open beta: there is no Stripe link yet, so a signed-in person uses the app
+     free. Set stripePaymentLink in js/config.js to bring this check back. */
+  const takesPayment = Boolean((window.VAYRO_CONFIG?.stripePaymentLink || '').trim());
+
+  if (takesPayment && state.signedIn && !state.preview) {
     const active = await hasSubscription();
     if (!active) {
       window.location.replace('billing.html');
