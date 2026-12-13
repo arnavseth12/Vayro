@@ -13,7 +13,8 @@ const HISTORY_KEY = 'blumi-plan-history-v1';
 const HISTORY_DAYS = 21;
 const TOAST_MS = 6000;
 const DAY_END = '23:59';
-const PLANNER_VERSION = 3;
+const PLANNER_VERSION = 4;
+const SYNC_OWNER_KEY = 'blumi-sync-owner-v1';
 const MOODS = ['idle', 'blink', 'wink', 'left', 'happy', 'think', 'sleep', 'wow'];
 
 const DEMO = {
@@ -350,6 +351,20 @@ function buildTasks() {
   return tasks.slice(0, 40);
 }
 
+/* What a plan was made from. A new message or a moved meeting changes it. */
+function signature(tasks, events) {
+  return [
+    ...tasks.map((task) => task.id),
+    ...events.map((event) => `${event.id}@${event.start}`)
+  ];
+}
+
+function hasNewItems() {
+  const seen = new Set(state.plan?.seen || []);
+  const events = (state.sources?.events || []).slice(0, 100);
+  return signature(buildTasks(), events).some((key) => !seen.has(key));
+}
+
 async function makePlan({ silent = false } = {}) {
   if (!state.signedIn || state.busy) return;
 
@@ -399,7 +414,7 @@ async function makePlan({ silent = false } = {}) {
         .sort((a, b) => String(a.start || '').localeCompare(String(b.start || ''))),
       note: typeof result.note === 'string' ? result.note.trim() : '',
       actions: Array.isArray(result.actions) ? result.actions : [],
-      seen: tasks.map((task) => task.id),
+      seen: signature(tasks, events),
       plannedAt: nowClock(),
       taskCount: tasks.length,
       eventCount: events.length
@@ -1199,11 +1214,15 @@ function renderPlan(rows) {
     return;
   }
 
+  const current = nowClock();
+  const nextRow = isPreview() ? null : rows.find((row) => row.start && row.start >= current);
+
   rows.forEach((row) => {
     const item = document.createElement('li');
     item.className = 'plan__row';
     item.dataset.tone = row.tone || 'sage';
     item.dataset.time = row.start || '';
+    if (row === nextRow) item.classList.add('is-after-now');
 
     const movable = !isPreview() && row.blockIndex != null && Boolean(row.start);
 
@@ -1452,6 +1471,7 @@ function dismissTodo(id) {
 
   state.dismissed.add(key);
   writeStore(DISMISS_KEY, [...state.dismissed]);
+  pushState();
   renderTodos();
 
   showToast('Dismissed. You can bring it back for a moment.', {
@@ -1459,6 +1479,7 @@ function dismissTodo(id) {
     onAction: () => {
       state.dismissed.delete(key);
       writeStore(DISMISS_KEY, [...state.dismissed]);
+      pushState();
       renderTodos();
     }
   });
@@ -1521,8 +1542,7 @@ function renderConnections() {
       disabled = true;
     } else if (info.connected) {
       label = 'Connected';
-      action = 'Connected';
-      disabled = true;
+      action = 'Disconnect';
       ok = true;
     }
 
@@ -1536,7 +1556,9 @@ function renderConnections() {
     button.textContent = action;
     button.disabled = disabled;
     if (!disabled) {
-      button.addEventListener('click', () => connectProvider(app.id, button));
+      button.addEventListener('click', () => (ok
+        ? disconnectProvider(app, button)
+        : connectProvider(app.id, button)));
     }
 
     row.append(icon, copy, status, button);
@@ -1579,6 +1601,160 @@ function renderAccount() {
   refs.accountEmail.textContent = state.signedIn
     ? `${email} · free while we test`
     : 'Preview mode. Sign in to see your own day.';
+}
+
+/* ---- to-dos and dismissed items across devices -------------------------- */
+
+let synced = false;
+
+async function stateRequest(path, options = {}) {
+  const account = window.Account;
+  const config = account.config();
+  const token = await account.token();
+  if (!token) throw new Error('Signed out');
+
+  const response = await fetch(`${config.url}/rest/v1/user_state${path}`, {
+    ...options,
+    headers: {
+      apikey: config.key,
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json',
+      ...(options.headers || {})
+    }
+  });
+  if (!response.ok) throw new Error(`Sync failed (${response.status})`);
+  return response;
+}
+
+function keepLocal() {
+  writeStore(LOCAL_TODO_KEY, state.localTodos);
+  writeStore(DISMISS_KEY, [...state.dismissed]);
+}
+
+async function pushState() {
+  if (!synced) return;
+  try {
+    await stateRequest('?on_conflict=user_id', {
+      method: 'POST',
+      headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+      body: JSON.stringify({
+        user_id: window.Account.user.id,
+        data: {
+          todos: state.localTodos.slice(-100),
+          dismissed: [...state.dismissed].slice(-500)
+        },
+        updated_at: new Date().toISOString()
+      })
+    });
+  } catch (error) {
+    console.warn(error.message);
+  }
+}
+
+/* The first time on a device, what is here is merged with the account. After
+   that the account copy wins, so an Undo on one device stays undone. */
+async function pullState() {
+  const userId = window.Account?.user?.id;
+  if (!state.signedIn || !userId) return;
+
+  const owner = readStore(SYNC_OWNER_KEY, null);
+  if (owner && owner !== userId) {
+    state.localTodos = [];
+    state.dismissed = new Set();
+    keepLocal();
+  }
+
+  try {
+    const response = await stateRequest(`?select=data&user_id=eq.${encodeURIComponent(userId)}`);
+    const saved = (await response.json())[0]?.data;
+    synced = true;
+
+    if (saved && owner === userId) {
+      state.localTodos = saved.todos || [];
+      state.dismissed = new Set(saved.dismissed || []);
+    } else {
+      const todos = new Map([...(saved?.todos || []), ...state.localTodos].map((todo) => [todo.id, todo]));
+      state.localTodos = [...todos.values()];
+      state.dismissed = new Set([...(saved?.dismissed || []), ...state.dismissed]);
+      await pushState();
+    }
+
+    keepLocal();
+    writeStore(SYNC_OWNER_KEY, userId);
+    if (refs.todoFine) refs.todoFine.textContent = 'To-dos are saved to your account.';
+  } catch (error) {
+    /* The table is not set up, or the network is down: stay in this browser. */
+    console.warn(error.message);
+  }
+}
+
+/* ---- your data ---------------------------------------------------------- */
+
+async function downloadData() {
+  const button = el('exportBtn');
+  button.disabled = true;
+  try {
+    const server = await callPlanDay({ action: 'export_data' });
+    if (!server.account) throw new Error('Deploy the newest plan-day function first.');
+
+    const file = new Blob([JSON.stringify({
+      ...server,
+      thisBrowser: {
+        todos: state.localTodos,
+        dismissed: [...state.dismissed],
+        planHistory: readHistory()
+      }
+    }, null, 2)], { type: 'application/json' });
+
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(file);
+    link.download = 'blumi-my-data.json';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  } catch (error) {
+    showToast(error.message || 'Could not download your data.');
+  } finally {
+    button.disabled = false;
+  }
+}
+
+async function deleteAccount() {
+  const typed = window.prompt(
+    'This deletes your Blumi account and app connections. It cannot be undone. Type DELETE to confirm.'
+  );
+  if (typed !== 'DELETE') return;
+
+  const button = el('deleteBtn');
+  button.disabled = true;
+  try {
+    const result = await callPlanDay({ action: 'delete_account', confirm: 'DELETE' });
+    if (!result.deleted) throw new Error('Deploy the newest plan-day function first.');
+
+    Object.keys(localStorage)
+      .filter((key) => /^(blumi|vayro)-/.test(key))
+      .forEach((key) => localStorage.removeItem(key));
+    window.location.replace('index.html');
+  } catch (error) {
+    showToast(error.message || 'Could not delete the account.');
+    button.disabled = false;
+  }
+}
+
+async function disconnectProvider(app, button) {
+  if (!window.confirm(`Disconnect ${app.name}? Blumi will stop reading it.`)) return;
+
+  button.disabled = true;
+  try {
+    const result = await callPlanDay({ action: 'disconnect_integration', provider: app.id });
+    if (!result.disconnected) throw new Error('Deploy the newest plan-day function first.');
+    state.sources = null;
+    await loadConnections();
+    await loadSources();
+    render();
+  } catch (error) {
+    showToast(error.message || 'Could not disconnect.');
+    button.disabled = false;
+  }
 }
 
 /* ---- auth --------------------------------------------------------------- */
@@ -1641,8 +1817,7 @@ function bind() {
     state.busy = false;
 
     /* Plan again when something new has arrived since the last plan. */
-    const seen = new Set(state.plan?.seen || []);
-    if (buildTasks().some((task) => !seen.has(task.id))) {
+    if (hasNewItems()) {
       await makePlan({ silent: true });
     } else {
       render();
@@ -1658,6 +1833,8 @@ function bind() {
   });
 
   refs.signOutBtn.addEventListener('click', signOut);
+  el('exportBtn')?.addEventListener('click', downloadData);
+  el('deleteBtn')?.addEventListener('click', deleteAccount);
   refs.connectionsRefresh.addEventListener('click', loadConnections);
   bindPlanDrag();
 
@@ -1679,13 +1856,14 @@ function bind() {
       date: todayKey()
     });
     writeStore(LOCAL_TODO_KEY, state.localTodos);
+    pushState();
     refs.todoInput.value = '';
     renderTodos();
-    refs.todoFine.textContent = 'Saved in this browser. Blumi did not add it to Google Tasks.';
+    refs.todoFine.textContent = `${synced ? 'Saved to your account' : 'Saved in this browser'}. Blumi did not add it to Google Tasks.`;
   });
 
   refs.todoInput.addEventListener('input', () => {
-    refs.todoFine.textContent = 'New to-dos stay in this browser.';
+    refs.todoFine.textContent = synced ? 'New to-dos are saved to your account.' : 'New to-dos stay in this browser.';
   });
 }
 
@@ -1772,6 +1950,8 @@ async function boot() {
   if (location.hash === '#week') setView('week');
 
   if (state.signedIn) {
+    await pullState();
+    renderTodos();
     state.busy = true;
     renderControls();
     await loadSources();
@@ -1798,6 +1978,9 @@ async function boot() {
           { actionLabel: 'Connect apps', onAction: () => setView('connections') }
         );
       }
+    } else if (hasNewItems() && !state.plan.editedAt) {
+      await makePlan({ silent: true });
+      setState(state.error, { error: Boolean(state.error) });
     } else {
       setMood('happy');
       setState('');

@@ -29,6 +29,7 @@
       if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
     } catch (error) {}
   </script>
+  <link rel="stylesheet" href="css/planner.css">
 </head>
 
 <body class="app-page">
@@ -189,6 +190,20 @@
               <span>The figures behind Blumi, updated by hand.</span>
             </div>
             <a class="pill" href="numbers.html">Open</a>
+          </div>
+          <div class="account__row">
+            <div>
+              <strong>Download my data</strong>
+              <span>A copy of what Blumi holds about you.</span>
+            </div>
+            <button class="pill" id="exportBtn" type="button">Download</button>
+          </div>
+          <div class="account__row">
+            <div>
+              <strong>Delete account</strong>
+              <span>Removes your account and app connections. No undo.</span>
+            </div>
+            <button class="pill" id="deleteBtn" type="button">Delete</button>
           </div>
           <div class="account__row">
             <div>

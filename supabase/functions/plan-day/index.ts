@@ -17,7 +17,7 @@ const planned = (body: Record<string, unknown>) => json({ ...body, version: VERS
 
 // Plans per user per day. 20 while testing; set PLAN_DAILY_LIMIT to change it.
 // The app shows a warning if the deployed function does not report this version.
-const VERSION = 3;
+const VERSION = 4;
 const LIMIT = Number(Deno.env.get("PLAN_DAILY_LIMIT")) || 20;
 
 const DEFAULT_MODEL = "openai/gpt-oss-120b";
@@ -695,6 +695,43 @@ function basicBlocks(items: any[], busy: any[], now: string, dayEnd: string) {
   return blocks;
 }
 
+const COMPOSIO_ACCOUNTS = "https://backend.composio.dev/api/v3.1/connected_accounts";
+
+// Deletes this user's app connections. With no authConfigId it deletes all of
+// them and asks the provider to revoke the access. Throws if any delete fails.
+async function removeConnections(userId: string, authConfigId?: string) {
+  const key = Deno.env.get("COMPOSIO_API_KEY");
+  if (!key) return;
+
+  for (let round = 0; round < 10; round++) {
+    const url = new URL(COMPOSIO_ACCOUNTS);
+    url.searchParams.set("user_ids", userId);
+    url.searchParams.set("limit", "50");
+    if (authConfigId) url.searchParams.set("auth_config_ids", authConfigId);
+
+    const list = await fetch(url, { headers: { "x-api-key": key } });
+    if (!list.ok) throw new Error("Could not list your app connections.");
+
+    const items = ((await list.json()).items ?? []).filter((item: any) =>
+      !authConfigId || item.auth_config?.id === authConfigId
+    );
+    if (!items.length) return;
+
+    for (const item of items) {
+      const revoke = authConfigId ? "" : "?revoke_on_delete=true";
+      const done = await fetch(`${COMPOSIO_ACCOUNTS}/${item.id}${revoke}`, {
+        method: "DELETE",
+        headers: { "x-api-key": key },
+      });
+      if (!done.ok && done.status !== 404) {
+        throw new Error("Could not remove an app connection.");
+      }
+    }
+  }
+
+  throw new Error("Could not remove every app connection.");
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: cors });
@@ -736,6 +773,73 @@ Deno.serve(async (req) => {
       body = await req.json();
     } catch {
       return json({ error: "Request body must be valid JSON." }, 400);
+    }
+
+    // ACTION: Disconnect one app.
+    if (body.action === "disconnect_integration") {
+      const provider = String(body.provider || "");
+      if (!Object.prototype.hasOwnProperty.call(INTEGRATION_CONFIGS, provider)) {
+        return json({ error: "Unknown integration." }, 400);
+      }
+      const authConfigId = Deno.env.get(
+        INTEGRATION_CONFIGS[provider as IntegrationKey].env,
+      );
+      if (!authConfigId) return json({ error: "This app is not set up." }, 409);
+      await removeConnections(user.id, authConfigId);
+      return planned({ disconnected: true });
+    }
+
+    // ACTIONS: A copy of the user's server data, or delete the account.
+    if (body.action === "export_data" || body.action === "delete_account") {
+      const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+      if (!key) return json({ error: "Missing Supabase service key." }, 500);
+      const admin = createClient(url, key);
+
+      if (body.action === "export_data") {
+        const [runs, saved, membership] = await Promise.all([
+          admin.from("plan_runs").select("day,n").eq("user_id", user.id),
+          admin.from("user_state").select("data,updated_at").eq("user_id", user.id),
+          admin.from("subscriptions").select("status,current_period_end").eq("user_id", user.id),
+        ]);
+        return planned({
+          account: { email: user.email, created_at: user.created_at },
+          plan_counts: runs.data ?? [],
+          saved_items: saved.data ?? [],
+          membership: membership.data ?? [],
+        });
+      }
+
+      if (body.confirm !== "DELETE") {
+        return json({ error: "Type DELETE to confirm." }, 400);
+      }
+
+      const { data: paid } = await admin
+        .from("subscriptions")
+        .select("status")
+        .eq("user_id", user.id)
+        .in("status", ["active", "trialing", "past_due"]);
+      if (paid?.length) {
+        return json({ error: "Cancel your membership first, then delete." }, 409);
+      }
+
+      // Connections first: if this fails, the account stays so it can be retried.
+      await removeConnections(user.id);
+
+      // A table that was never created is not an error here.
+      for (const table of ["plan_runs", "user_state", "subscriptions", "vayro_workspaces"]) {
+        const { error } = await admin.from(table).delete().eq("user_id", user.id);
+        if (error) console.error("Delete failed for", table, error.message);
+      }
+      if (user.email) {
+        await admin.from("waitlist").delete().eq("email", user.email.toLowerCase());
+      }
+
+      const { error } = await admin.auth.admin.deleteUser(user.id);
+      if (error) {
+        console.error("Account delete failed:", error.message);
+        return json({ error: "Could not delete the account. Try again." }, 500);
+      }
+      return planned({ deleted: true });
     }
 
     // -----------------------------------------------------------------------------
@@ -1603,7 +1707,7 @@ if (plan.blocks.length === 0) {
   } catch (error) {
     console.error("Plan function error:", error);
     return json({
-      error: "Something went wrong creating your plan.",
+      error: "Something went wrong. Try again.",
     }, 500);
   }
 });

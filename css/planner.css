@@ -1,0 +1,137 @@
+/* Blumi: the paper planner look. Loaded last, so it wins over the older
+   glass and colour-field styles. Warm white, black ink, one orange for now. */
+
+:root {
+  --paper: #fbf8f2;
+  --now: #d9560b;
+}
+
+:root[data-theme="dark"] {
+  --paper: #14110e;
+  --now: #ff8a47;
+}
+
+/* Plain paper behind everything. Colour stays in the plan blocks. */
+body,
+.app-page,
+.auth-page,
+:root[data-theme] body,
+:root[data-theme] .app-page,
+:root[data-theme] .auth-page,
+:root[data-theme] .section.plan,
+.section.plan {
+  background: var(--paper);
+}
+
+.hero::before,
+body.auth-page::before,
+:root[data-theme] .hero::before {
+  display: none;
+}
+
+/* The closed phone menu must not take up space above the headline. */
+@media (max-width: 940px) {
+  .nav > .nav__sheet {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+  }
+}
+
+/* The day headline: full width, smaller. */
+.sheet__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.sheet__headcopy {
+  order: 3;
+  flex: 1 0 100%;
+}
+
+.sheet__title {
+  font-size: 24px;
+  line-height: 1.3;
+}
+
+.sheet__face {
+  margin-right: auto;
+}
+
+/* Face, Share and Refresh sit in one row. */
+.sheet__head > .pill,
+.sheet__head > :not(.sheet__headcopy, .sheet__face) .pill,
+.sheet__head > :not(.sheet__headcopy, .sheet__face) {
+  width: auto !important;
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+/* Space between the closing text and its button. */
+.access__inner .access__lead + p {
+  margin-top: 24px;
+}
+
+/* Small grey text: darker and never under 13px. */
+:root:not([data-theme="dark"]) {
+  --ink-3: #4f4f49;
+}
+
+:root:not([data-theme="dark"]) .app-page,
+:root:not([data-theme="dark"]) .auth-page {
+  --app-muted: #54493e;
+  --app-soft: #5f5347;
+}
+
+.hero__meta,
+.footer__tag,
+.footer__copy,
+.plan__time,
+.plan__time small,
+.auth-fine,
+.todo__fine,
+.panel__note,
+.demo__meta,
+.demo__why,
+.permission__foot {
+  font-size: 13px;
+}
+
+/* The signature: a thin orange line where "now" falls in today's plan. */
+.plan__row.is-after-now {
+  position: relative;
+}
+
+.plan__row.is-after-now::before {
+  content: "Now";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  border-top: 2px solid var(--now);
+  color: var(--now);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 14px;
+  pointer-events: none;
+}
+
+/* On a phone the face is already in the top bar. */
+@media (max-width: 520px) {
+  .sheet__face {
+    display: none;
+  }
+}
+
+/* No empty message box when there is nothing to say. */
+.sheet__state[hidden] {
+  display: none;
+}
+
+/* The face on Account is dark ink, so flip it on a dark page. */
+:root[data-theme="dark"] .account__face {
+  filter: invert(0.92);
+}

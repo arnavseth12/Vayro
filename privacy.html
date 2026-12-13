@@ -108,7 +108,8 @@
           <li>We read only the apps you connect, and only to write your plan.</li>
           <li>We do not sell your data. We do not run ad pixels or third-party
             analytics.</li>
-          <li>Your theme, your to-dos and your saved plans stay in your own browser.</li>
+          <li>Your theme and saved plans stay in your browser. To-dos you add and items
+            you dismiss are also saved to your account.</li>
           <li>We keep the smallest record we can, and we delete it when you close your
             account.</li>
           <li>You can ask for a copy, a correction or a deletion at any time.</li>
@@ -155,7 +156,7 @@
               <tr>
                 <th scope="row">How many plans you asked for</th>
                 <td>Our own database</td>
-                <td>To apply the two-plans-a-day limit</td>
+                <td>To apply the daily plan limit</td>
               </tr>
               <tr>
                 <th scope="row">Subscription status</th>
@@ -182,18 +183,17 @@
         <ul>
           <li>calendar events, their times and their locations, to find your day;</li>
           <li>task titles and due dates, to know what is waiting;</li>
-          <li>mail headers and the words that change a day, such as a deadline or a
-            request;</li>
+          <li>mail subjects, senders and up to the first 500 characters of the message
+            text, to find deadlines and requests;</li>
           <li>message subjects and asks in connected chat apps.</li>
         </ul>
         <p>
           We read, we do not write. Blumi does not send, move, delete or reply on your
-          behalf unless you turn that on for one app, and only for the action you
-          asked for.
+          behalf.
         </p>
         <p>
           You can disconnect an app at any time in Connections. We then stop reading
-          it, and we delete the tokens we held for it.
+          it, and the stored connection is deleted.
         </p>
       </section>
 
@@ -218,13 +218,13 @@
       <section class="legal-section" id="ai" aria-labelledby="aiTitle">
         <h2 id="aiTitle">6. AI processing</h2>
         <p>
-          Blumi sends the parts of your day that the plan needs to an AI model provider,
-          <span class="fill">[provider name]</span>, which processes them for us. The
-          provider is bound by a data processing agreement.
+          Blumi sends the parts of your day that the plan needs, including message
+          text, to Groq, an AI model provider in the United States, which processes
+          them to write the plan.
         </p>
         <p>
-          The provider does not use your content to train its models for other
-          customers: <span class="fill">[confirm this is true for your contract]</span>.
+          Groq says it does not keep this content by default. It may keep it for up to
+          30 days to fix reliability problems or investigate abuse.
         </p>
         <p>
           The plan is written by a machine. It can be wrong. Check it before you rely
@@ -308,8 +308,7 @@
         <h2 id="sharingTitle">8. Who we share it with</h2>
         <p>
           We do not sell your personal data, and we do not share it for advertising. We
-          use these companies to run Blumi. Each one is bound by a contract that limits
-          it to our instructions.
+          use these companies to run Blumi. Each one handles data under its own terms.
         </p>
         <div class="legal-scroll">
           <table class="legal-table">
@@ -322,17 +321,17 @@
             </thead>
             <tbody>
               <tr>
-                <th scope="row"><span class="fill">[AI provider]</span></th>
+                <th scope="row">Groq</th>
                 <td>Writes the plan</td>
                 <td>The parts of your day the plan needs</td>
               </tr>
               <tr>
-                <th scope="row"><span class="fill">[Database and auth host]</span></th>
+                <th scope="row">Supabase</th>
                 <td>Accounts, sessions, subscription status</td>
                 <td>Email, hashed password, subscription record</td>
               </tr>
               <tr>
-                <th scope="row"><span class="fill">[Integration platform]</span></th>
+                <th scope="row">Composio</th>
                 <td>Connects the apps you choose</td>
                 <td>Access tokens, and the data you allow</td>
               </tr>
@@ -342,12 +341,12 @@
                 <td>Email, card details, billing address</td>
               </tr>
               <tr>
-                <th scope="row"><span class="fill">[Hosting provider]</span></th>
+                <th scope="row">Netlify</th>
                 <td>Serves the site</td>
                 <td>Technical logs and IP address</td>
               </tr>
               <tr>
-                <th scope="row"><span class="fill">[Email provider]</span></th>
+                <th scope="row">Supabase</th>
                 <td>Sign-in and receipt email</td>
                 <td>Email address</td>
               </tr>
@@ -364,10 +363,8 @@
       <section class="legal-section" id="where" aria-labelledby="whereTitle">
         <h2 id="whereTitle">9. Where your data goes</h2>
         <p>
-          Some of these companies are in the United States. When data leaves the EU or
-          the UK, we rely on an approved transfer mechanism, such as the EU Standard
-          Contractual Clauses or the EU–US Data Privacy Framework. Ask us for a copy of
-          the safeguards at <span class="fill">[privacy email]</span>.
+          Most of these companies are in the United States, so your data may be
+          processed there. Ask about this at <span class="fill">[privacy email]</span>.
         </p>
       </section>
 
@@ -378,12 +375,11 @@
             your account is open.</li>
           <li><span class="legal-strong">Plans:</span> while your account is open, or
             until you delete them.</li>
-          <li><span class="legal-strong">After you close your account:</span> deleted
-            within <span class="fill">[30]</span> days.</li>
-          <li><span class="legal-strong">Billing records:</span> kept for
-            <span class="fill">[6]</span> years, because tax law requires it.</li>
-          <li><span class="legal-strong">Security logs:</span> kept for
-            <span class="fill">[90]</span> days, then deleted.</li>
+          <li><span class="legal-strong">After you close your account:</span> you can delete it yourself in Account. It is removed from our database
+            straight away. Provider backups and logs can last longer.</li>
+          <li><span class="legal-strong">Billing records:</span> Blumi is free now, so there
+            are none.</li>
+          <li><span class="legal-strong">Security logs:</span> kept for as long as our hosting providers keep them.</li>
         </ul>
       </section>
 
@@ -399,7 +395,8 @@
           <li>take back a consent you gave, such as marketing email.</li>
         </ul>
         <p>
-          Write to <span class="fill">[privacy email]</span>. We reply within 30 days,
+          You can download or delete your data in Account. For anything else, write
+          to <span class="fill">[privacy email]</span>. We reply within 30 days,
           or 45 days for California requests. We do not charge you for this.
         </p>
         <p>
