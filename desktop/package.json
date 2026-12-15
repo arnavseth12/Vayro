@@ -1,0 +1,63 @@
+{
+  "name": "blumi-desktop",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Blumi — one calm plan for today. Windows app.",
+  "author": "Arnav Seth",
+  "license": "UNLICENSED",
+  "main": "main.cjs",
+  "scripts": {
+    "copy-site": "node build-site.cjs",
+    "start": "node build-site.cjs && electron .",
+    "build": "node build-win.cjs"
+  },
+  "devDependencies": {
+    "electron": "^38.0.0",
+    "electron-builder": "^26.0.12",
+    "png-to-ico": "^2.1.8",
+    "sharp": "^0.35.6"
+  },
+  "build": {
+    "appId": "com.blumi.desktop",
+    "productName": "Blumi",
+    "copyright": "© 2026 Arnav Seth",
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "schedule.cjs",
+      "site/**/*",
+      "assets/icon.png",
+      "assets/icon.ico",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico",
+      "artifactName": "Blumi-Setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Blumi",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": true,
+      "include": "installer.nsh",
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico"
+    }
+  }
+}

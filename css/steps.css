@@ -1,100 +1,112 @@
 /* ==========================================================================
    Blumi — how it works
-   A centered statement and four plain columns. No cards.
+   Four glass cards on warm light. Equal height, facts on the baseline.
    ========================================================================== */
 
+.section.steps {
+  position: relative;
+  isolation: isolate;
+}
+
+/* The light the cards sit in. Glass needs something behind it to bend. */
+.section.steps::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(42% 50% at 6% 16%, var(--light-b), transparent 70%),
+    radial-gradient(38% 46% at 94% 6%, var(--light-c), transparent 72%),
+    radial-gradient(50% 44% at 52% 108%, var(--light-cool), transparent 74%);
+}
+
 .steps__head {
-  max-width: 760px;
-  margin: 0 auto clamp(48px, 6vw, 76px);
+  max-width: 720px;
+  margin: 0 auto clamp(40px, 4.6vw, 60px);
   text-align: center;
 }
 
+.steps__eyebrow {
+  margin-bottom: 16px;
+}
+
 .steps__lead {
-  max-width: 600px;
+  max-width: 560px;
   margin: 18px auto 0;
   color: var(--ink-2);
-  font-size: 18px;
-  line-height: 1.55;
+  font-size: 17.5px;
+  line-height: 1.6;
   text-wrap: pretty;
 }
 
 .steps__grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-top: 1px solid var(--line);
+  gap: 14px;
 }
 
 .step {
-  padding: 28px 28px 4px 0;
-  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  padding: 24px 22px 20px;
+  border-radius: var(--radius-lg);
+  transition:
+    transform var(--dur-3) var(--ease),
+    box-shadow var(--dur-3) var(--ease);
 }
 
-.step + .step {
-  padding-left: 28px;
-}
-
-.step:last-child {
-  padding-right: 0;
-  border-right: 0;
+.step:hover {
+  transform: translateY(-3px);
 }
 
 .step__num {
   display: block;
-  color: var(--ink-3);
-  font-size: 12px;
-  line-height: 1.5;
+  color: var(--accent);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.12em;
   font-variant-numeric: tabular-nums;
 }
 
 .step h3 {
-  margin-top: 22px;
-  font-size: 20px;
+  margin-top: 16px;
+  font-size: 19px;
   line-height: 1.25;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.022em;
 }
 
 .step p {
   margin-top: 8px;
   color: var(--ink-2);
-  font-size: 15px;
+  font-size: 14.5px;
   line-height: 1.55;
   text-wrap: pretty;
 }
 
 .step__facts {
-  margin-top: 18px;
+  margin-top: auto;
+  padding-top: 18px;
   color: var(--ink-3);
-  font-size: 12.5px;
+  font-size: 12px;
   line-height: 1.5;
+  letter-spacing: 0.01em;
+}
+
+.step p.step__facts {
+  margin-top: auto;
 }
 
 @media (max-width: 1000px) {
   .steps__grid {
     grid-template-columns: 1fr 1fr;
   }
-
-  .step {
-    padding: 28px 28px 24px;
-    border-right: 1px solid var(--line);
-  }
-
-  .step:nth-child(2n) {
-    padding-right: 0;
-    border-right: 0;
-  }
-
-  .step:nth-child(2n + 1) {
-    padding-left: 0;
-  }
-
-  .step:nth-child(n + 3) {
-    border-top: 1px solid var(--line);
-  }
 }
 
 @media (max-width: 640px) {
   .steps__head {
-    margin-bottom: 40px;
+    margin-bottom: 32px;
     text-align: left;
   }
 
@@ -105,27 +117,19 @@
 
   .steps__grid {
     grid-template-columns: 1fr;
-    border-top: 0;
+    gap: 10px;
   }
 
-  .step,
-  .step:nth-child(2n),
-  .step:nth-child(2n + 1) {
-    padding: 24px 0;
-    border-right: 0;
-    border-top: 1px solid var(--line);
-  }
-
-  .step:last-child {
-    border-bottom: 1px solid var(--line);
+  .step {
+    padding: 20px 18px 18px;
   }
 
   .step h3 {
-    margin-top: 16px;
-    font-size: 19px;
+    margin-top: 12px;
+    font-size: 18px;
   }
 
   .step__facts {
-    margin-top: 14px;
+    padding-top: 14px;
   }
 }

@@ -8,14 +8,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Blumi — a plan for today</title>
   <meta name="description" content="Blumi reads your calendar, tasks, mail and messages, then writes one calm plan for today. It protects your best hour, moves what can wait, and tells you why.">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#ebebef">
   <meta name="color-scheme" content="light">
   <meta property="og:title" content="Blumi — a plan for today">
   <meta property="og:description" content="One calm plan for today, from everything you have.">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/favicon.svg">
   <link rel="preload" href="assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 
   <script>document.documentElement.classList.add('js')</script>
@@ -43,6 +43,7 @@
     } catch (error) {}
   </script>
   <link rel="stylesheet" href="css/planner.css">
+  <link rel="stylesheet" href="css/site.css">
 </head>
 
 <body id="top">
@@ -96,7 +97,12 @@
          ================================================================== -->
     <section class="hero" aria-labelledby="heroTitle">
       <div class="wrap hero__copy">
-        <h1 class="hero__title" id="heroTitle" data-reveal>
+        <p class="eyebrow hero__eyebrow" data-reveal>
+          <span class="eyebrow__dot" aria-hidden="true"></span>
+          Read-only by default
+        </p>
+
+        <h1 class="hero__title" id="heroTitle" data-reveal style="--delay: 40ms">
           <span>A plan for the one day</span>
           <span>in front of you.</span>
         </h1>
@@ -112,13 +118,20 @@
             Sign up free
             <svg aria-hidden="true"><use href="assets/icons.svg#i-arrow"></use></svg>
           </a>
-          <a class="hero__link" href="#plan">
+          <a class="btn btn--glass" href="#plan">
             See the full day
             <svg aria-hidden="true"><use href="assets/icons.svg#i-arrow-down"></use></svg>
           </a>
         </div>
 
-        <p class="hero__meta" data-reveal style="--delay: 180ms">Free while we test</p>
+        <p class="hero__meta" data-reveal style="--delay: 180ms">Free while we test · <a href="download/Blumi-Setup.exe" download>Download for Windows</a></p>
+
+        <ul class="hero__apps" data-reveal style="--delay: 240ms" aria-label="Apps Blumi reads">
+          <li><svg aria-hidden="true"><use href="assets/icons.svg#i-calendar"></use></svg>Google Calendar</li>
+          <li><svg aria-hidden="true"><use href="assets/icons.svg#i-mail"></use></svg>Gmail</li>
+          <li><svg aria-hidden="true"><use href="assets/icons.svg#i-task"></use></svg>Google Tasks</li>
+          <li><svg aria-hidden="true"><use href="assets/icons.svg#i-message"></use></svg>Slack</li>
+        </ul>
       </div>
 
       <div class="wrap demo-wrap">
@@ -128,7 +141,7 @@
               <span data-mascot data-size="19"></span>
               Blumi
             </span>
-            <span class="demo__meta">Today · Preview</span>
+            <span class="demo__meta">Today · Sample day</span>
           </div>
 
           <div class="demo__screen">
@@ -215,7 +228,7 @@
               </div>
 
               <footer class="today__foot">
-                <span>A preview of a real day. No calendar is connected.</span>
+                <span>This is a sample day. No calendar is connected.</span>
                 <a href="#plan">
                   See the full day
                   <svg aria-hidden="true"><use href="assets/icons.svg#i-arrow"></use></svg>
@@ -233,6 +246,10 @@
     <section class="section steps" id="how" aria-labelledby="howTitle">
       <div class="wrap">
         <div class="steps__head">
+          <p class="eyebrow steps__eyebrow" data-reveal>
+            <span class="eyebrow__dot" aria-hidden="true"></span>
+            How it works
+          </p>
           <h2 class="h2" id="howTitle" data-reveal>It reads, decides, and keeps the day current.</h2>
           <p class="steps__lead" data-reveal style="--delay: 60ms">
             No new inbox. No setup ritual. Connect the apps you already use, and Blumi
@@ -290,6 +307,10 @@
     <section class="section plan" id="plan" aria-labelledby="planTitle">
       <div class="wrap plan__grid">
         <div class="plan__intro">
+          <p class="eyebrow plan__eyebrow" data-reveal>
+            <span class="eyebrow__dot" aria-hidden="true"></span>
+            The plan
+          </p>
           <h2 class="h2" id="planTitle" data-reveal>Every block has a reason.</h2>
           <p class="lead" data-reveal style="--delay: 60ms">
             Not a list with times. A real order, with a note on why
@@ -416,7 +437,7 @@
           </ol>
 
           <footer class="plan__foot">
-            <p>A preview of a real day. No calendar is connected on this page.</p>
+            <p>This is a sample day. No calendar is connected on this page.</p>
           </footer>
         </div>
         </liquid-glass-surface>
@@ -429,6 +450,10 @@
     <section class="section reading" id="reading" aria-labelledby="readingTitle">
       <div class="wrap reading__grid">
         <div class="reading__intro">
+          <p class="eyebrow reading__eyebrow" data-reveal>
+            <span class="eyebrow__dot" aria-hidden="true"></span>
+            What it reads
+          </p>
           <h2 class="h2" id="readingTitle" data-reveal>Only what you connect.</h2>
           <p class="lead" data-reveal style="--delay: 60ms">
             Blumi starts with read access. It never writes, sends or deletes anything.
@@ -518,6 +543,10 @@
     <section class="section privacy" id="privacy" aria-labelledby="privacyTitle">
       <div class="wrap privacy__grid">
         <div class="privacy__intro">
+          <p class="eyebrow privacy__eyebrow" data-reveal>
+            <span class="eyebrow__dot" aria-hidden="true"></span>
+            Privacy
+          </p>
           <h2 class="h2" id="privacyTitle" data-reveal>Read access first.</h2>
           <p class="lead" data-reveal style="--delay: 60ms">
             Blumi does not write to your apps. It is built to plan
@@ -588,13 +617,29 @@
          ================================================================== -->
     <section class="access" id="access" aria-labelledby="accessTitle">
       <div class="wrap access__inner">
+        <p class="eyebrow access__eyebrow" data-reveal>
+          <span class="eyebrow__dot" aria-hidden="true"></span>
+          Early access
+        </p>
+
         <h2 class="access__title" id="accessTitle" data-reveal>Start using Blumi today.</h2>
         <p class="access__lead" data-reveal style="--delay: 60ms">
           Blumi is free while we test it. Create an account and get your first plan.
         </p>
 
-        <p data-reveal style="--delay: 120ms">
-          <a class="btn btn--primary" href="signin.html?mode=signup">Sign up free</a>
+        <div class="access__actions" data-reveal style="--delay: 120ms">
+          <a class="btn btn--primary btn--lg" href="download/Blumi-Setup.exe" download>
+            Download for Windows
+            <svg aria-hidden="true"><use href="assets/icons.svg#i-arrow-down"></use></svg>
+          </a>
+          <a class="btn btn--glass btn--lg" href="signin.html?mode=signup">Sign up free</a>
+        </div>
+        <p class="access__note" data-reveal style="--delay: 140ms">
+          Windows 10 or 11 · Installer (.exe), about 98 MB · Starts with Windows · Plans each morning at 07:00
+        </p>
+        <p class="form-consent" data-reveal style="--delay: 150ms">
+          By signing up, you agree to the <a href="terms.html">Terms of service</a>
+          and the <a href="privacy.html">Privacy policy</a>.
         </p>
       </div>
     </section>
@@ -614,14 +659,23 @@
         <a href="#how">How it works</a>
         <a href="#plan">The plan</a>
         <a href="#reading">What it reads</a>
-        <a href="#privacy">Privacy</a>
-        <a href='/numbers'>Numbers</a>
-        <a href='/terms'>Terms</a>
-        <a href='/privacy'>Privacy policy</a>
-        <a href='/accessibility'>Accessibility</a>
+        <a href="numbers.html">Numbers</a>
+        <a href="signin.html">Sign in</a>
+        <a href="download/Blumi-Setup.exe" download>Windows app</a>
+        <a href="terms.html">Terms</a>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="cookies.html">Cookie policy</a>
+        <a href="refund.html">Refund policy</a>
+        <a href="accessibility.html">Accessibility</a>
       </nav>
 
-      <p class="footer__copyright">© 2026 Blumi</p>
+      <p class="footer__contact">
+        <span>Blumi is built by Arnav Seth.</span>
+        <a href="mailto:arnavseth26@gmail.com">arnavseth26@gmail.com</a>
+        <a href="tel:+15716042910">+1 (571) 604-2910</a>
+      </p>
+
+      <p class="footer__copyright">© <span data-year>2026</span> Blumi</p>
     </div>
   </footer>
 
@@ -630,9 +684,8 @@
   <script src="js/glass-fx.js"></script>
   <script src="js/pwa.js" defer></script>
   <script src="js/a11y.js" defer></script>
+  <script src="js/site.js" defer></script>
   <script type="module" src="js/liquid-glass.js"></script>
   <script type="module" src="js/main.js"></script>
 </body>
 </html>
-<script async id="netlify-rum-container" src="/.netlify/scripts/rum" data-netlify-rum-site-id="76e8d3f9-c277-4a15-be12-9383f20223a9" data-netlify-deploy-branch="main" data-netlify-deploy-context="production" data-netlify-cwv-token="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaXRlX2lkIjoiNzZlOGQzZjktYzI3Ny00YTE1LWJlMTItOTM4M2YyMDIyM2E5IiwiYWNjb3VudF9pZCI6IjZhZjY3MDZmOWZiYTMyZjk4ZTM4NTJjMiIsImRlcGxveV9pZCI6IjZiMWM5ZmY0ZDNhNjVhYTcwMjg5ZDdjYSIsImlzcyI6Im5ldGxpZnkifQ.DsG7ewKhx3Z7SpdJtp4pxUI6k5vgQhQEH9tArWJmpSY"></script>
-<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="76e8d3f9-c277-4a15-be12-9383f20223a9" data-app-host="app.netlify.com" data-account-tier="free"></script>

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Sign in — Blumi</title>
   <meta name="description" content="Sign in to Blumi. Your day and your replies, ready for you.">
-  <meta name="theme-color" content="#f7eee6">
+  <meta name="theme-color" content="#ebebef">
   <meta name="color-scheme" content="light">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preload" href="assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
@@ -25,6 +25,7 @@
     } catch (error) {}
   </script>
   <link rel="stylesheet" href="css/planner.css">
+  <link rel="stylesheet" href="css/site.css">
 </head>
 
 <body class="auth-page">
@@ -67,6 +68,11 @@
         <button class="auth-submit" id="authSubmit" type="submit">Sign in</button>
       </form>
 
+      <p class="auth-consent">
+        By continuing, you agree to the <a href="terms.html">Terms of service</a>
+        and the <a href="privacy.html">Privacy policy</a>.
+      </p>
+
       <div class="auth-social" id="authSocial">
         <button class="auth-social__btn" type="button" data-provider="google">Google</button>
         <button class="auth-social__btn" type="button" data-provider="apple">Apple</button>
@@ -86,6 +92,8 @@
     <nav class="auth-legal" aria-label="Legal and help">
       <a href="terms.html">Terms</a>
       <a href="privacy.html">Privacy</a>
+      <a href="cookies.html">Cookies</a>
+      <a href="refund.html">Refunds</a>
       <a href="accessibility.html">Accessibility</a>
     </nav>
   </main>
@@ -94,6 +102,7 @@
   <script src="js/account.js"></script>
   <script src="js/theme.js"></script>
   <script src="js/a11y.js" defer></script>
+  <script src="js/site.js" defer></script>
   <script type="module" src="js/liquid-glass.js"></script>
   <script type="module" src="js/signin.js"></script>
 </body>

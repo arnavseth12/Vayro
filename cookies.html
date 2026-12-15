@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cookie policy — Blumi</title>
+  <meta name="description" content="How Blumi uses cookies and local storage, what is saved in your browser, and which third-party services are involved.">
+  <meta name="theme-color" content="#ebebef">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preload" href="assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/glass.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/legal.css">
+  <link rel="stylesheet" href="css/a11y.css">
+  <link rel="stylesheet" href="css/site.css">
+  <script>
+    try {
+      var t = localStorage.getItem('blumi-theme');
+      if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+    } catch (error) {}
+  </script>
+</head>
+
+<body class="legal-page">
+  <a class="skip-link" href="#legalMain">Skip to content</a>
+
+  <header class="legal-nav">
+    <div class="wrap legal-nav__inner">
+      <a class="legal-brand" href="index.html">
+        <img src="assets/favicon.svg" width="26" height="26" alt="">
+        <span>Blumi</span>
+      </a>
+
+      <div class="legal-nav__actions">
+        <div class="theme-switch" role="group" aria-label="Theme">
+          <button class="theme-switch__btn" type="button" data-set-theme="light" aria-pressed="true" aria-label="Light theme">
+            <svg aria-hidden="true"><use href="assets/icons.svg#i-sun"></use></svg>
+          </button>
+          <button class="theme-switch__btn" type="button" data-set-theme="dark" aria-pressed="false" aria-label="Dark theme">
+            <svg aria-hidden="true"><use href="assets/icons.svg#i-moon"></use></svg>
+          </button>
+        </div>
+        <a class="legal-back" href="index.html">Back to Blumi</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="legal-main" id="legalMain">
+    <div class="wrap legal-wrap">
+      <p class="legal-kicker">Legal</p>
+      <h1 class="legal-title">Cookie policy</h1>
+      <p class="legal-meta">Version 1.0 · Last updated 14 December 2026</p>
+
+      <p class="legal-lead">
+        This page explains the small pieces of data Blumi stores in your browser,
+        and the services that load when you use the site.
+      </p>
+
+      <nav class="legal-toc" aria-labelledby="tocLabel">
+        <p class="legal-toc__label" id="tocLabel">On this page</p>
+        <ol>
+          <li><a href="#short">The short version</a></li>
+          <li><a href="#storage">What we store in your browser</a></li>
+          <li><a href="#cookies">Cookies set by other services</a></li>
+          <li><a href="#consent">Your choice</a></li>
+          <li><a href="#changes">Changes</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ol>
+      </nav>
+
+      <section class="legal-section" id="short" aria-labelledby="shortTitle">
+        <h2 id="shortTitle">1. The short version</h2>
+        <ul>
+          <li>Blumi sets no advertising cookies and no analytics cookies.</li>
+          <li>We do not load third-party tracking scripts or ad pixels.</li>
+          <li>We use your browser's local storage for necessary things: your theme,
+            your saved plan and your sign-in session.</li>
+          <li>You can clear this data in your browser settings at any time.</li>
+        </ul>
+      </section>
+
+      <section class="legal-section" id="storage" aria-labelledby="storageTitle">
+        <h2 id="storageTitle">2. What we store in your browser</h2>
+        <p>
+          These values stay on your device. They are local storage, not tracking
+          cookies. Most of them only exist while you use the app.
+        </p>
+        <div class="legal-scroll">
+          <table class="legal-table">
+            <thead>
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col">What it holds</th>
+                <th scope="col">Why it is needed</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>blumi-cookie-consent-v1</code></th>
+                <td>The date you dismissed the cookie notice</td>
+                <td>So we do not show the notice again</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>blumi-theme</code></th>
+                <td>Light or dark</td>
+                <td>To show the site as you set it</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>vayro-session-v1</code>, <code>vayro-pkce-v1</code></th>
+                <td>Your sign-in session</td>
+                <td>To keep you signed in. Set by Supabase Auth.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>blumi-plan-v3</code>, <code>blumi-plan-history-v1</code></th>
+                <td>Today's plan and recent plans</td>
+                <td>So the plan is there when you come back</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>blumi-local-todos-v1</code>, <code>blumi-dismissed-v1</code></th>
+                <td>To-dos you added and items you dismissed</td>
+                <td>Saved on your device only</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>blumi-focus-length</code></th>
+                <td>25, 45 or 90 minutes</td>
+                <td>Your last focus timer length</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>blumi-notice-asked</code>, <code>blumi-morning-notice</code>, <code>blumi-morning-last</code></th>
+                <td>Your answer about the 09:00 note</td>
+                <td>So we do not ask again and show one note a day</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>blumi-install-choice</code></th>
+                <td>Whether you dismissed the install button</td>
+                <td>So we do not show it again</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>blumi-sync-owner-v1</code></th>
+                <td>Which account matches this browser</td>
+                <td>To keep your to-dos with the right account</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Account data such as your email and to-dos is stored on our database, not in
+          your browser. See the <a href="privacy.html">Privacy policy</a> for that.
+        </p>
+      </section>
+
+      <section class="legal-section" id="cookies" aria-labelledby="cookiesTitle">
+        <h2 id="cookiesTitle">3. Cookies set by other services</h2>
+        <p>
+          When you sign in, Supabase Auth sets cookies that keep your session working.
+          When paid plans are turned on, Stripe may set cookies on its own payment page.
+          These are necessary to provide the service and are not used to follow you
+          around the web.
+        </p>
+        <p>
+          Blumi does not embed social media buttons, videos, ad pixels or third-party
+          analytics on the public pages.
+        </p>
+      </section>
+
+      <section class="legal-section" id="consent" aria-labelledby="consentTitle">
+        <h2 id="consentTitle">4. Your choice</h2>
+        <p>
+          The first time you visit Blumi, a short notice explains what is stored. Clicking
+          “OK, got it” records your acknowledgement so the notice does not appear again.
+          You can still block or clear cookies and local storage in your browser settings.
+          Blocking sign-in storage will stop you from staying signed in.
+        </p>
+      </section>
+
+      <section class="legal-section" id="changes" aria-labelledby="changesTitle">
+        <h2 id="changesTitle">5. Changes</h2>
+        <p>
+          If we add a cookie or a tracking service that needs your consent, we will ask
+          you first and update this page with a new date.
+        </p>
+      </section>
+
+      <section class="legal-section" id="contact" aria-labelledby="contactTitle">
+        <h2 id="contactTitle">6. Contact</h2>
+        <p>
+          Blumi is operated by Arnav Seth. Email
+          <a href="mailto:arnavseth26@gmail.com">arnavseth26@gmail.com</a> or call
+          <a href="tel:+15716042910">+1 (571) 604-2910</a>.
+        </p>
+      </section>
+
+      <nav class="legal-links" aria-label="Legal pages">
+        <a href="terms.html">Terms of service</a>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="cookies.html" aria-current="page">Cookie policy</a>
+        <a href="refund.html">Refund policy</a>
+        <a href="accessibility.html">Accessibility</a>
+        <a href="index.html">Blumi home</a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="legal-nav">
+    <div class="wrap legal-nav__inner">
+      <p class="legal-meta">© <span data-year>2026</span> Blumi</p>
+      <p class="legal-meta">One plan for today.</p>
+    </div>
+  </footer>
+
+  <script src="js/theme.js"></script>
+  <script src="js/a11y.js" defer></script>
+  <script src="js/site.js" defer></script>
+</body>
+</html>

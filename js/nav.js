@@ -51,11 +51,21 @@ export function initNav() {
       burger.setAttribute('aria-expanded', String(open));
       burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     }
+    if (open && sheet) {
+      const first = sheet.querySelector('a, button');
+      if (first) window.setTimeout(() => first.focus(), 40);
+    }
   }
 
   if (burger) {
     burger.addEventListener('click', () => setSheet(!nav.classList.contains('is-open')));
   }
+
+  document.addEventListener('click', (event) => {
+    if (!nav.classList.contains('is-open')) return;
+    if (nav.contains(event.target)) return;
+    setSheet(false);
+  });
 
   if (sheet) {
     sheet.querySelectorAll('a').forEach((link) => {

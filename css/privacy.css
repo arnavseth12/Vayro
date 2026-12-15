@@ -1,34 +1,55 @@
 /* ==========================================================================
    Blumi — privacy
-   Read access first. One dark permission window on white.
+   Read access first. One dark glass permissions window on warm light.
    ========================================================================== */
+
+.section.privacy {
+  position: relative;
+  isolation: isolate;
+}
+
+.section.privacy::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(38% 44% at 14% 10%, var(--light-a), transparent 70%),
+    radial-gradient(34% 40% at 92% 74%, var(--light-d), transparent 72%),
+    radial-gradient(46% 40% at 62% 106%, var(--light-c), transparent 74%);
+}
 
 .privacy__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
-  gap: clamp(48px, 7vw, 96px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 500px);
+  gap: clamp(36px, 6vw, 80px);
   align-items: start;
   justify-content: space-between;
 }
 
 .privacy__intro {
-  max-width: 400px;
+  max-width: 392px;
+}
+
+.privacy__eyebrow {
+  margin-bottom: 16px;
 }
 
 .privacy__intro .lead {
-  margin-top: 20px;
-  font-size: 17.5px;
+  margin-top: 18px;
+  font-size: 16.5px;
 }
 
 .privacy__list {
-  margin-top: 34px;
+  margin-top: 30px;
 }
 
 .privacy__item {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  padding: 16px 0;
+  gap: 14px;
+  padding: 15px 0;
   border-top: 1px solid var(--line);
 }
 
@@ -37,10 +58,10 @@
 }
 
 .privacy__item svg {
-  width: 18px;
-  height: 18px;
+  width: 17px;
+  height: 17px;
   margin-top: 2px;
-  color: var(--ink);
+  color: var(--accent-2);
   flex: none;
 }
 
@@ -49,26 +70,27 @@
   font-size: 15px;
   font-weight: 500;
   line-height: 1.4;
+  letter-spacing: -0.012em;
 }
 
 .privacy__item p {
   margin-top: 3px;
   color: var(--ink-2);
-  font-size: 14px;
+  font-size: 13.5px;
   line-height: 1.5;
   text-wrap: pretty;
 }
 
-/* ---- the dark permission window --------------------------------------- */
+/* ---- the dark permission window ---------------------------------------
+   The one dark surface on the landing page, and the only place where the
+   accent turns light. It is the counterweight to the glass above it. */
 
 .permission {
   width: 100%;
   align-self: start;
   overflow: hidden;
-  border-radius: var(--radius-lg);
-  background: var(--dark);
+  border-radius: var(--radius-xl);
   color: var(--dark-ink);
-  box-shadow: var(--shadow-card);
 }
 
 .permission__head {
@@ -76,7 +98,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding: 22px 24px;
+  padding: 20px 22px;
   border-bottom: 1px solid var(--dark-line);
 }
 
@@ -84,25 +106,29 @@
   color: var(--dark-ink);
   font-size: 15px;
   font-weight: 500;
+  letter-spacing: -0.01em;
 }
 
 .permission__head span {
   color: var(--dark-3);
-  font-size: 12px;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   font-variant-numeric: tabular-nums;
 }
 
 .permission__rows {
-  padding: 2px 24px;
+  padding: 2px 22px;
 }
 
 .permission__row {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 15px 0;
+  padding: 14px 0;
   border-top: 1px solid var(--dark-line);
-  color: #d8d7d2;
+  color: #ded8cf;
   font-size: 14px;
 }
 
@@ -120,8 +146,10 @@
 .permission__value {
   margin-left: auto;
   color: var(--dark-2);
-  font-size: 12px;
+  font-size: 10.5px;
   font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .permission__row--write .permission__value {
@@ -129,7 +157,7 @@
 }
 
 .permission__foot {
-  padding: 14px 24px;
+  padding: 13px 22px;
   border-top: 1px solid var(--dark-line);
   color: var(--dark-3);
   font-size: 12px;
@@ -138,11 +166,11 @@
 @media (max-width: 980px) {
   .privacy__grid {
     grid-template-columns: 1fr;
-    gap: 44px;
+    gap: 36px;
   }
 
   .privacy__intro {
-    max-width: 620px;
+    max-width: 600px;
   }
 
   .permission {

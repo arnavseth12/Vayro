@@ -24,6 +24,7 @@ const TYPES = {
   '.ico': 'image/x-icon',
   '.woff2': 'font/woff2',
   '.zip': 'application/zip',
+  '.exe': 'application/vnd.microsoft.portable-executable',
   '.txt': 'text/plain; charset=utf-8',
 };
 
@@ -46,6 +47,12 @@ const server = http.createServer((req, res) => {
 
   fs.stat(file, (err, stat) => {
     if (err || !stat.isFile()) {
+      const notFound = path.join(ROOT, '404.html');
+      if (fs.existsSync(notFound)) {
+        res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
+        fs.createReadStream(notFound).pipe(res);
+        return;
+      }
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Not found');
       return;
     }

@@ -1,47 +1,61 @@
 /* ==========================================================================
    Blumi — the plan
-   One paper band, one detailed day sheet, one replay.
+   One warm band, one glass day sheet, one replay. Rows read like a page.
    ========================================================================== */
 
-.plan {
-  background: var(--paper);
+.section.plan {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(38% 42% at 82% 6%, var(--light-c), transparent 70%),
+    radial-gradient(34% 40% at 4% 22%, var(--light-b), transparent 72%),
+    radial-gradient(30% 34% at 88% 88%, var(--light-d), transparent 74%),
+    radial-gradient(52% 46% at 46% 108%, var(--light-a), transparent 76%);
 }
 
 .plan__grid {
   display: grid;
-  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
-  gap: clamp(48px, 6vw, 80px);
+  grid-template-columns: minmax(0, 330px) minmax(0, 1fr);
+  gap: clamp(40px, 5.4vw, 72px);
   align-items: start;
 }
 
 .plan__intro {
   position: sticky;
-  top: calc(var(--nav-h) + 48px);
+  top: calc(var(--nav-h) + 40px);
+}
+
+.plan__eyebrow {
+  margin-bottom: 16px;
 }
 
 .plan__intro .lead {
-  margin-top: 20px;
-  font-size: 17.5px;
+  margin-top: 18px;
+  font-size: 16.5px;
 }
 
 .plan__note {
-  margin-top: 36px;
-  padding-top: 18px;
+  margin-top: 32px;
+  padding: 14px 0 0 16px;
   border-top: 1px solid var(--line-strong);
+  border-left: 2px solid var(--accent-2);
 }
 
 .plan__note-label {
-  color: var(--ink-3);
-  font-size: 12px;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 .plan__note p:last-child {
-  max-width: 270px;
-  margin-top: 7px;
+  max-width: 268px;
+  margin-top: 8px;
   color: var(--ink);
-  font-size: 15px;
+  font-size: 14.5px;
   line-height: 1.5;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.012em;
   text-wrap: pretty;
 }
 
@@ -49,7 +63,7 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  margin-top: 28px;
+  margin-top: 26px;
   padding-bottom: 3px;
   border-bottom: 1px solid var(--line-strong);
   color: var(--ink);
@@ -83,7 +97,7 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 24px;
-  padding: 24px 28px 18px;
+  padding: 22px 28px 18px;
   border-bottom: 1px solid var(--line);
 }
 
@@ -95,10 +109,10 @@
 }
 
 .plan__top h3 {
-  margin-top: 3px;
+  margin-top: 4px;
   font-size: 27px;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
+  line-height: 1.08;
+  letter-spacing: -0.032em;
 }
 
 .plan__status {
@@ -106,7 +120,7 @@
   align-items: flex-start;
   gap: 8px;
   max-width: 240px;
-  padding-top: 2px;
+  padding-top: 3px;
   color: var(--ink-3);
   font-size: 12px;
   line-height: 1.5;
@@ -147,7 +161,7 @@
 /* ---- timeline ---------------------------------------------------------- */
 
 .timeline {
-  padding: 6px 28px 10px;
+  padding: 8px 28px 12px;
 }
 
 .tl {
@@ -155,11 +169,23 @@
   grid-template-columns: 50px 14px minmax(0, 1fr);
   gap: 12px;
   align-items: stretch;
-  padding: 10px 0;
+  padding: 10px 10px;
+  margin-inline: -10px;
+  border-radius: var(--radius-md);
+  transition: background-color var(--dur-1) var(--ease);
+}
+
+.tl:hover {
+  background: rgba(251, 248, 242, 0.75);
 }
 
 .tl + .tl {
   border-top: 1px solid var(--line);
+}
+
+.tl:hover + .tl,
+.tl:hover {
+  border-top-color: transparent;
 }
 
 .tl__time {
@@ -201,7 +227,7 @@
   height: 7px;
   margin-top: 6px;
   border-radius: 50%;
-  background: #d2cfc8;
+  background: #d3cdc2;
   box-shadow: 0 0 0 4px var(--white);
 }
 
@@ -210,7 +236,10 @@
 }
 
 .tl--moved .tl__dot {
-  background: var(--accent);
+  background: var(--accent-2);
+  box-shadow:
+    0 0 0 4px var(--white),
+    0 0 0 7px var(--accent-soft);
 }
 
 .tl__body {
@@ -223,18 +252,19 @@
   font-size: 15px;
   font-weight: 500;
   line-height: 1.45;
+  letter-spacing: -0.008em;
 }
 
 .tl__why {
   margin-top: 2px;
   color: var(--ink-3);
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.5;
   text-wrap: pretty;
 }
 
 .tl__why span {
-  font-size: 12px;
+  font-size: 11.5px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -244,9 +274,17 @@
 
 .tl__flag {
   display: inline-block;
-  margin-left: 7px;
+  margin-left: 8px;
+  padding: 1px 8px;
+  border: 1px solid var(--accent-ring);
+  border-radius: var(--pill);
+  background: var(--accent-soft);
   color: var(--accent);
-  font-size: 12px;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  vertical-align: 1px;
 }
 
 .tl--break .tl__title {
@@ -269,12 +307,12 @@
 @media (max-width: 1080px) {
   .plan__grid {
     grid-template-columns: 1fr;
-    gap: 48px;
+    gap: 40px;
   }
 
   .plan__intro {
     position: static;
-    max-width: 620px;
+    max-width: 600px;
   }
 
   .plan__note p:last-child {
@@ -321,7 +359,8 @@
   .tl {
     grid-template-columns: 42px 12px minmax(0, 1fr);
     gap: 10px;
-    padding: 10px 0;
+    padding: 10px 8px;
+    margin-inline: -8px;
   }
 
   .tl--optional {
@@ -335,10 +374,10 @@
 
 @media (max-width: 520px) {
   .plan__intro .lead {
-    font-size: 16.5px;
+    font-size: 16px;
   }
 
   .plan__note {
-    margin-top: 28px;
+    margin-top: 26px;
   }
 }

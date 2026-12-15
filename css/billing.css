@@ -1,25 +1,77 @@
 /* ==========================================================================
    Blumi — membership
-   One cream card, two prices, one way in.
+   One glass card on warm light: the offer, two prices, one way in.
+   Loaded after glass.css, so the card can set its own weight.
    ========================================================================== */
 
+.billing-page {
+  --light-a: rgba(255, 158, 96, 0.26);
+}
+
+/* The same calm gray field as the rest of the site, with a touch of light. */
+.billing-page {
+  background:
+    radial-gradient(44% 40% at 50% -6%, var(--light-c), transparent 70%),
+    radial-gradient(46% 44% at 4% 8%, var(--light-b), transparent 72%),
+    radial-gradient(40% 42% at 96% 16%, var(--light-d), transparent 72%),
+    radial-gradient(48% 46% at 88% 92%, var(--light-cool), transparent 74%),
+    linear-gradient(180deg, #edeef1 0%, #e7e8eb 50%, #e2e4e8 100%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* ---- the card ----------------------------------------------------------- */
+
 .billing-card {
-  max-width: 430px;
+  max-width: 452px;
+  padding: 30px 30px 24px;
+  transition:
+    border-color 220ms var(--ease),
+    box-shadow 220ms var(--ease);
+}
+
+/* The pane catches the light as the pointer crosses it. */
+.billing-card:hover {
+  border-color: rgba(255, 255, 255, 0.94);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 -1px 0 rgba(255, 255, 255, 0.5),
+    0 46px 92px -52px rgba(76, 44, 20, 0.62),
+    0 8px 24px -18px rgba(255, 138, 70, 0.42);
+}
+
+[data-theme="dark"] .billing-card:hover {
+  border-color: rgba(255, 240, 222, 0.32);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 222, 0.22),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.5),
+    0 40px 84px -48px rgba(0, 0, 0, 0.95),
+    0 8px 24px -18px rgba(255, 138, 70, 0.28);
 }
 
 .billing-kicker {
-  margin-top: 18px;
-  color: #8c4a24;
-  font-size: 12px;
+  margin-top: 16px;
+  color: var(--accent);
+  font-size: 11px;
   font-weight: 500;
   line-height: 1.5;
   text-align: center;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
 .billing-card .auth-title {
-  margin-top: 6px;
+  margin-top: 8px;
+  font-size: clamp(25px, 4.6vw, 30px);
+  line-height: 1.12;
+  letter-spacing: -0.038em;
+}
+
+.billing-card .auth-sub {
+  max-width: 32ch;
+  margin: 10px auto 0;
+  font-size: 13.5px;
+  line-height: 1.55;
 }
 
 /* ---- the trial line ----------------------------------------------------- */
@@ -29,10 +81,10 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 9px;
   margin-top: 18px;
-  color: #4c4036;
-  font-size: 13px;
+  color: var(--ink-2);
+  font-size: 12.5px;
   line-height: 1.4;
   text-align: center;
 }
@@ -46,10 +98,11 @@
   border-radius: 999px;
   background: #2f6b4f;
   color: #fffdf9;
-  font-size: 11.5px;
+  font-size: 10.5px;
   font-weight: 600;
   line-height: 1.5;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 /* ---- monthly or yearly -------------------------------------------------- */
@@ -59,17 +112,17 @@
   grid-template-columns: 1fr 1fr;
   gap: 4px;
   width: 100%;
-  max-width: 302px;
+  max-width: 306px;
   margin: 18px auto 0;
   padding: 4px;
-  border: 1px solid rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.85);
   border-radius: 999px;
-  background: rgba(255, 253, 249, 0.62);
+  background: rgba(255, 253, 249, 0.56);
   box-shadow:
     inset 0 1px 0 #ffffff,
     0 8px 20px -18px rgba(76, 44, 20, 0.55);
-  -webkit-backdrop-filter: blur(10px) saturate(1.3);
-  backdrop-filter: blur(10px) saturate(1.3);
+  -webkit-backdrop-filter: blur(12px) saturate(1.35);
+  backdrop-filter: blur(12px) saturate(1.35);
 }
 
 .billing-switch__btn {
@@ -77,40 +130,49 @@
   align-items: baseline;
   justify-content: center;
   gap: 6px;
-  min-height: 44px;
+  min-height: 42px;
   padding: 0 12px;
   border-radius: 999px;
-  color: #6b5e51;
-  font-size: 13.5px;
+  color: var(--ink-2);
+  font-size: 13px;
   font-weight: 500;
   line-height: 1;
   white-space: nowrap;
   transition:
-    background-color 160ms ease,
-    color 160ms ease,
-    box-shadow 160ms ease;
+    background-color var(--dur-1) var(--ease),
+    color var(--dur-1) var(--ease),
+    box-shadow var(--dur-2) var(--ease);
 }
 
 .billing-switch__btn span {
-  color: #8a7b6c;
-  font-size: 12px;
+  color: var(--ink-3);
+  font-size: 11.5px;
   font-variant-numeric: tabular-nums;
 }
 
 .billing-switch__btn:hover {
-  color: #17130f;
+  color: var(--ink);
+}
+
+/* The half under the pointer lifts off its track, so the switch reads as two
+   buttons, not one label. */
+.billing-switch__btn:not([aria-pressed="true"]):hover {
+  background: rgba(255, 253, 249, 0.8);
+  box-shadow: inset 0 1px 0 #ffffff;
+  color: var(--ink);
 }
 
 .billing-switch__btn[aria-pressed="true"] {
   background: #fffdf9;
   box-shadow:
     inset 0 1px 0 #ffffff,
+    inset 0 -1px 0 rgba(255, 236, 218, 0.6),
     0 3px 10px -6px rgba(66, 41, 22, 0.5);
-  color: #17130f;
+  color: var(--ink);
 }
 
 .billing-switch__btn[aria-pressed="true"] span {
-  color: #4c4036;
+  color: var(--ink-2);
 }
 
 /* ---- the price ---------------------------------------------------------- */
@@ -119,41 +181,42 @@
   display: flex;
   align-items: baseline;
   justify-content: center;
-  gap: 7px;
-  margin-top: 18px;
-  color: #17130f;
+  gap: 8px;
+  margin-top: 20px;
+  color: var(--ink);
 }
 
 .billing-price strong {
-  font-size: 54px;
+  font-size: 56px;
   font-weight: 600;
   line-height: 1;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.052em;
   font-variant-numeric: tabular-nums;
 }
 
 .billing-price span {
-  color: #685b4f;
-  font-size: 14px;
+  color: var(--ink-2);
+  font-size: 13.5px;
   font-weight: 500;
 }
 
 .billing-cancel {
-  margin-top: 5px;
-  color: #685b4f;
-  font-size: 12.5px;
+  margin-top: 6px;
+  color: var(--ink-3);
+  font-size: 12px;
   line-height: 1.45;
   text-align: center;
   text-wrap: balance;
 }
 
 .billing-plan-note {
-  margin-top: 10px;
-  padding: 8px 12px;
-  border-radius: 12px;
-  background: rgba(255, 226, 196, 0.7);
-  color: #7c3a0d;
-  font-size: 12.5px;
+  margin-top: 12px;
+  padding: 9px 12px;
+  border: 1px solid rgba(217, 86, 11, 0.22);
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12px;
   line-height: 1.45;
   text-align: center;
 }
@@ -166,27 +229,28 @@
 
 .billing-list {
   margin-top: 20px;
-  border-top: 1px solid rgba(94, 72, 54, 0.14);
+  border-top: 1px solid var(--line);
 }
 
 .billing-list li {
   position: relative;
   padding: 10px 0 10px 24px;
-  border-bottom: 1px solid rgba(94, 72, 54, 0.14);
-  color: #3b332b;
-  font-size: 13.5px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: 13px;
   line-height: 1.45;
 }
 
 .billing-list li::before {
   content: "";
   position: absolute;
-  top: 16px;
+  top: 15px;
   left: 2px;
   width: 7px;
   height: 7px;
   border-radius: 50%;
   background: #2f6b4f;
+  box-shadow: 0 0 0 3px rgba(47, 107, 79, 0.14);
 }
 
 /* ---- status and actions ------------------------------------------------- */
@@ -194,10 +258,14 @@
 .billing-status {
   min-height: 18px;
   margin-top: 14px;
-  color: #685b4f;
-  font-size: 12.5px;
-  line-height: 1.45;
+  color: var(--ink-2);
+  font-size: 12px;
+  line-height: 1.5;
   text-align: center;
+}
+
+.billing-status:empty {
+  margin-top: 0;
 }
 
 .billing-status.is-error {
@@ -212,7 +280,7 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  margin-top: 8px;
+  margin-top: 12px;
 }
 
 .billing-actions .auth-submit {
@@ -234,15 +302,18 @@
   align-self: center;
   margin-top: 2px;
   border-bottom: 0;
-  color: #6f6255;
+  color: var(--ink-3);
 }
 
 .billing-signout:hover {
-  color: #17130f;
+  color: var(--ink);
 }
 
 .billing-card .auth-fine {
   margin-top: 14px;
+  color: var(--ink-3);
+  font-size: 11.5px;
+  line-height: 1.55;
 }
 
 .billing-card .billing-fine + .auth-fine {
@@ -250,17 +321,48 @@
 }
 
 .billing-fine {
-  color: #6f6255;
+  color: var(--ink-3);
 }
 
 .billing-fine[hidden] {
   display: none;
 }
 
+.billing-consent {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.billing-consent a {
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+}
+
+.billing-consent a:hover {
+  color: var(--ink);
+  text-decoration-color: var(--ink);
+}
+
+/* ---- the footer links under the card ------------------------------------ */
+
+.billing-page .auth-legal {
+  margin-top: 20px;
+}
+
 /* ---- dark --------------------------------------------------------------- */
 
+[data-theme="dark"] .billing-page {
+  background:
+    radial-gradient(46% 42% at 50% -8%, var(--light-c), transparent 70%),
+    radial-gradient(44% 44% at 2% 10%, var(--light-b), transparent 72%),
+    radial-gradient(38% 40% at 98% 18%, var(--light-d), transparent 72%),
+    linear-gradient(180deg, #26282e 0%, #1e2025 56%, #191b1f 100%);
+}
+
 [data-theme="dark"] .billing-trial {
-  color: #e6d9c9;
+  color: var(--ink-2);
 }
 
 [data-theme="dark"] .billing-trial__badge {
@@ -269,41 +371,47 @@
 }
 
 [data-theme="dark"] .billing-switch {
-  border-color: rgba(255, 240, 220, 0.22);
+  border-color: rgba(255, 240, 220, 0.2);
   background: rgba(255, 242, 226, 0.08);
   box-shadow: inset 0 1px 0 rgba(255, 246, 232, 0.18);
 }
 
 [data-theme="dark"] .billing-switch__btn {
-  color: #c2b4a4;
+  color: var(--ink-2);
 }
 
 [data-theme="dark"] .billing-switch__btn:hover {
-  color: #f7f2ea;
+  color: var(--ink);
+}
+
+[data-theme="dark"] .billing-switch__btn:not([aria-pressed="true"]):hover {
+  background: rgba(255, 244, 232, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 246, 232, 0.16);
+  color: var(--ink);
 }
 
 [data-theme="dark"] .billing-switch__btn[aria-pressed="true"] {
   background: rgba(255, 244, 232, 0.16);
   box-shadow: inset 0 1px 0 rgba(255, 246, 232, 0.26);
-  color: #f7f2ea;
+  color: var(--ink);
 }
 
 [data-theme="dark"] .billing-switch__btn span {
-  color: #a3958a;
+  color: var(--ink-3);
 }
 
 [data-theme="dark"] .billing-switch__btn[aria-pressed="true"] span {
-  color: #d8cabb;
+  color: var(--ink-2);
 }
 
 [data-theme="dark"] .billing-price {
-  color: #f6f1e9;
+  color: var(--ink);
 }
 
 [data-theme="dark"] .billing-price span,
 [data-theme="dark"] .billing-cancel,
 [data-theme="dark"] .billing-status {
-  color: #c8bbab;
+  color: var(--ink-2);
 }
 
 [data-theme="dark"] .billing-status.is-error {
@@ -315,34 +423,44 @@
 }
 
 [data-theme="dark"] .billing-plan-note {
-  background: rgba(255, 150, 80, 0.16);
+  border-color: rgba(255, 150, 80, 0.28);
+  background: rgba(255, 150, 80, 0.14);
   color: #f3c9a6;
 }
 
-[data-theme="dark"] .billing-list {
-  border-top-color: rgba(255, 240, 220, 0.14);
-}
-
 [data-theme="dark"] .billing-list li {
-  border-bottom-color: rgba(255, 240, 220, 0.14);
-  color: #e6d9c9;
+  border-bottom-color: var(--line);
+  color: var(--ink-2);
 }
 
 [data-theme="dark"] .billing-list li::before {
   background: #7cc29b;
+  box-shadow: 0 0 0 3px rgba(124, 194, 155, 0.16);
 }
 
 [data-theme="dark"] .billing-signout,
 [data-theme="dark"] .billing-fine,
 [data-theme="dark"] .billing-card .auth-fine {
-  color: #a3958a;
+  color: var(--ink-3);
 }
 
 [data-theme="dark"] .billing-signout:hover {
-  color: #f7f2ea;
+  color: var(--ink);
 }
 
+/* ---- small screens ------------------------------------------------------ */
+
 @media (max-width: 460px) {
+  /* The fixed theme switch sits at the top right. Leave it its own band so
+     it never rests on the card's rim. */
+  .billing-page {
+    padding-top: 62px;
+  }
+
+  .billing-card {
+    padding: 26px 20px 20px;
+  }
+
   .billing-price strong {
     font-size: 48px;
   }
@@ -352,11 +470,59 @@
   }
 
   .billing-switch__btn {
-    font-size: 13px;
+    font-size: 12.5px;
     padding: 0 8px;
   }
 
   .billing-trial {
-    gap: 6px;
+    gap: 7px;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .billing-switch {
+    background: #fffdfa;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-color: rgba(60, 38, 22, 0.24);
+  }
+
+  [data-theme="dark"] .billing-switch {
+    background: #211b16;
+    border-color: rgba(255, 240, 222, 0.28);
+  }
+}
+
+@media (prefers-contrast: more) {
+  .billing-switch,
+  .billing-list li,
+  .billing-plan-note {
+    border-color: rgba(60, 38, 22, 0.5);
+  }
+
+  /* Solid track, stronger rim: the switch still reads with the glass off. */
+  .billing-switch {
+    background: #fffdfa;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  [data-theme="dark"] .billing-switch {
+    background: #141110;
+    border-color: rgba(255, 240, 222, 0.8);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .billing-switch__btn[aria-pressed="true"] {
+    outline: 2px solid var(--ink);
+    outline-offset: -2px;
+  }
+}
+
+@media (forced-colors: active) {
+  .billing-switch,
+  .billing-plan-note {
+    border: 1px solid CanvasText;
   }
 }

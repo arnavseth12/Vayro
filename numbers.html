@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Blumi, in numbers</title>
   <meta name="description" content="The figures behind Blumi, updated by hand each week. No growth charts, no ad pixels, no third-party analytics.">
-  <meta name="theme-color" content="#f7eee6">
+  <meta name="theme-color" content="#ebebef">
   <meta name="color-scheme" content="light">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preload" href="assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="css/numbers.css">
   <link rel="stylesheet" href="css/legal.css">
   <link rel="stylesheet" href="css/a11y.css">
+  <link rel="stylesheet" href="css/site.css">
   <script>
     try {
       var t = localStorage.getItem('blumi-theme');
@@ -63,10 +64,10 @@
       <liquid-glass-surface class="numbers-shell" radius="26" blur="0.02" displacement="72" saturation="190" aberration="2.6" over-light="false">
       <div class="numbers-card">
         <h2 class="visually-hidden" id="figuresTitle">The figures</h2>
-        <ul class="numbers-grid" id="numbersGrid">
-          <li class="numbers-figure">
-            <span class="numbers-value is-empty">not measured yet</span>
-            <span class="numbers-label">Loading the record…</span>
+        <ul class="numbers-grid" id="numbersGrid" aria-busy="true">
+          <li class="numbers-figure numbers-skeleton" aria-hidden="true">
+            <span class="skeleton-block sk-number"></span>
+            <span class="skeleton-block sk-label"></span>
           </li>
         </ul>
 
@@ -103,20 +104,28 @@
 
   <footer class="numbers-foot">
     <div class="wrap numbers-foot__inner">
-      <p class="numbers-foot__note">Updated by hand. Edited in <code>js/numbers.js</code>.</p>
+      <p class="numbers-foot__note">Updated by hand each week.</p>
       <nav class="numbers-foot__links" aria-label="Footer">
         <a href="index.html">Home</a>
         <a href="billing.html">Membership</a>
-        <a href="index.html#privacy">Privacy</a>
         <a href="terms.html">Terms</a>
         <a href="privacy.html">Privacy policy</a>
+        <a href="cookies.html">Cookie policy</a>
+        <a href="refund.html">Refund policy</a>
         <a href="accessibility.html">Accessibility</a>
       </nav>
+      <p class="footer__contact">
+        <span>Blumi is built by Arnav Seth.</span>
+        <a href="mailto:arnavseth26@gmail.com">arnavseth26@gmail.com</a>
+        <a href="tel:+15716042910">+1 (571) 604-2910</a>
+      </p>
+      <p class="numbers-foot__note">© <span data-year>2026</span> Blumi</p>
     </div>
   </footer>
 
   <script src="js/theme.js"></script>
   <script src="js/a11y.js" defer></script>
+  <script src="js/site.js" defer></script>
   <script type="module" src="js/liquid-glass.js"></script>
   <script type="module" src="js/numbers.js"></script>
 </body>

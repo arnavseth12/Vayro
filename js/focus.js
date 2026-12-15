@@ -385,6 +385,7 @@ function mountPill() {
   const button = el('button', 'pill app-focus');
   button.type = 'button';
   button.id = 'focusOpen';
+  button.setAttribute('aria-label', 'Focus on one thing');
   button.setAttribute('aria-haspopup', 'dialog');
 
   const label = el('span', 'app-focus__label', 'Focus');

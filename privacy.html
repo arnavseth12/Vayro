@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Privacy policy — Blumi</title>
   <meta name="description" content="What Blumi collects, why, who it shares it with, how long it keeps it, and the rights you have over it. In plain English.">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#ebebef">
   <meta name="color-scheme" content="light">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preload" href="assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/legal.css">
   <link rel="stylesheet" href="css/a11y.css">
+  <link rel="stylesheet" href="css/site.css">
   <script>
     try {
       var t = localStorage.getItem('blumi-theme');
@@ -52,18 +53,12 @@
     <div class="wrap legal-wrap">
       <p class="legal-kicker">Legal</p>
       <h1 class="legal-title">Privacy policy</h1>
-      <p class="legal-meta">Version 1.0 · Last updated 11 December 2026</p>
+      <p class="legal-meta">Version 1.1 · Last updated 14 December 2026</p>
 
       <p class="legal-lead">
         This page says what Blumi collects, why, who it shares it with, how long it
         keeps it, and what you can ask us to do with it. It is written to be read,
         not to be survived.
-      </p>
-
-      <p class="legal-draft">
-        Draft for review. This page is not legal advice. Replace every highlighted
-        placeholder and confirm each company in the sharing table before you rely on
-        it. Remove this paragraph to publish.
       </p>
 
       <nav class="legal-toc" aria-labelledby="tocLabel">
@@ -90,15 +85,15 @@
       <section class="legal-section" id="who" aria-labelledby="whoTitle">
         <h2 id="whoTitle">1. Who is responsible</h2>
         <p>
-          <span class="fill">[Legal name]</span>, registered at
-          <span class="fill">[street address, city, postcode, country]</span>, is the
-          controller of your personal data. Write to us at
-          <span class="fill">[privacy email]</span>.
+          Blumi is an independent project operated by Arnav Seth, based in the
+          United States. Arnav Seth is the controller of your personal data. Write to
+          us at <a href="mailto:arnavseth26@gmail.com">arnavseth26@gmail.com</a> or
+          call <a href="tel:+15716042910">+1 (571) 604-2910</a>.
         </p>
         <p>
-          If you live in the EU or the UK and we are not established there, our
-          representative is <span class="fill">[name and address of EU or UK
-          representative]</span>.
+          We are not established in the EU or the UK. If you live there, you can still
+          contact us at the address above, and you keep all rights under the law where
+          you live.
         </p>
       </section>
 
@@ -130,7 +125,7 @@
             <tbody>
               <tr>
                 <th scope="row">Email address</th>
-                <td>You, at sign-up or in the early-access form</td>
+                <td>You, at sign-up</td>
                 <td>Sign-in, receipts, security and service notices</td>
               </tr>
               <tr>
@@ -236,8 +231,9 @@
         <h2 id="cookiesTitle">7. Cookies and local storage</h2>
         <p>
           This site sets no advertising cookies and no analytics cookies. It loads no
-          third-party tracking script. For that reason there is no cookie banner: there
-          is nothing to ask you about.
+          third-party tracking script. The first time you visit, a short notice
+          explains what is stored in your browser and records that you saw it. Read the
+          <a href="cookies.html">Cookie policy</a> for the full list.
         </p>
         <p>
           The site stores a few small values in your own browser. They never leave your
@@ -260,7 +256,17 @@
                 <td>Your choice. Strictly needed to show the site as you set it.</td>
               </tr>
               <tr>
-                <th scope="row"><code>blumi-plan-v2</code></th>
+                <th scope="row"><code>blumi-cookie-consent-v1</code></th>
+                <td>The date you dismissed the cookie notice</td>
+                <td>So the notice is not shown again.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>vayro-session-v1</code>, <code>vayro-pkce-v1</code></th>
+                <td>Your sign-in session</td>
+                <td>To keep you signed in. Set by Supabase Auth.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>blumi-plan-v3</code></th>
                 <td>Today's plan</td>
                 <td>So the plan is there when you come back.</td>
               </tr>
@@ -298,9 +304,9 @@
           </table>
         </div>
         <p>
-          Sign-in cookies are set by our authentication provider when you sign in.
-          They are needed to keep you signed in. They are not used to follow you
-          around the web.
+          Sign-in cookies and tokens are set by Supabase Auth when you sign in. They
+          are needed to keep you signed in. They are not used to follow you around the
+          web.
         </p>
       </section>
 
@@ -346,8 +352,8 @@
                 <td>Technical logs and IP address</td>
               </tr>
               <tr>
-                <th scope="row">Supabase</th>
-                <td>Sign-in and receipt email</td>
+                <th scope="row">Supabase Auth (email sending)</th>
+                <td>Sign-in and account notices</td>
                 <td>Email address</td>
               </tr>
             </tbody>
@@ -364,7 +370,8 @@
         <h2 id="whereTitle">9. Where your data goes</h2>
         <p>
           Most of these companies are in the United States, so your data may be
-          processed there. Ask about this at <span class="fill">[privacy email]</span>.
+          processed there. Ask about this at
+          <a href="mailto:arnavseth26@gmail.com">arnavseth26@gmail.com</a>.
         </p>
       </section>
 
@@ -396,8 +403,9 @@
         </ul>
         <p>
           You can download or delete your data in Account. For anything else, write
-          to <span class="fill">[privacy email]</span>. We reply within 30 days,
-          or 45 days for California requests. We do not charge you for this.
+          to <a href="mailto:arnavseth26@gmail.com">arnavseth26@gmail.com</a>. We reply
+          within 30 days, or 45 days for California requests. We do not charge you for
+          this.
         </p>
         <p>
           In the EU, the UK, and in some US states, you also have the right to complain
@@ -420,16 +428,17 @@
         <p>
           No service is perfectly safe. If a breach puts your rights at risk, we tell
           you and the regulator as the law requires. Tell us at
-          <span class="fill">[security email]</span> if you find a problem.
+          <a href="mailto:arnavseth26@gmail.com">arnavseth26@gmail.com</a> if you find
+          a problem.
         </p>
       </section>
 
       <section class="legal-section" id="children" aria-labelledby="childrenTitle">
         <h2 id="childrenTitle">13. Children</h2>
         <p>
-          Blumi is for people aged <span class="fill">[16 or 18]</span> and over. We do
-          not knowingly collect data from a child below that age. If you think a child
-          gave us data, write to <span class="fill">[privacy email]</span> and we delete
+          Blumi is for people aged 16 and over. We do not knowingly collect data from
+          a child below that age. If you think a child gave us data, write to
+          <a href="mailto:arnavseth26@gmail.com">arnavseth26@gmail.com</a> and we delete
           it.
         </p>
       </section>
@@ -445,9 +454,9 @@
       <section class="legal-section" id="contact" aria-labelledby="contactTitle">
         <h2 id="contactTitle">15. Contact and complaints</h2>
         <p>
-          <span class="fill">[Legal name]</span> ·
-          <span class="fill">[street address]</span> ·
-          <a href="mailto:privacy@example.com"><span class="fill">[privacy email]</span></a>
+          Blumi is operated by Arnav Seth. Email
+          <a href="mailto:arnavseth26@gmail.com">arnavseth26@gmail.com</a> or call
+          <a href="tel:+15716042910">+1 (571) 604-2910</a>.
         </p>
         <p>
           If you are not happy with our answer, you may complain to your data
@@ -458,6 +467,8 @@
       <nav class="legal-links" aria-label="Legal pages">
         <a href="terms.html">Terms of service</a>
         <a href="privacy.html" aria-current="page">Privacy policy</a>
+        <a href="cookies.html">Cookie policy</a>
+        <a href="refund.html">Refund policy</a>
         <a href="accessibility.html">Accessibility</a>
         <a href="index.html">Blumi home</a>
       </nav>
@@ -466,12 +477,13 @@
 
   <footer class="legal-nav">
     <div class="wrap legal-nav__inner">
-      <p class="legal-meta">© 2026 Blumi</p>
-      <p class="legal-meta">One plan for today.</p>
+      <p class="legal-meta">© <span data-year>2026</span> Blumi</p>
+      <p class="legal-meta">Blumi is built by Arnav Seth · <a href="mailto:arnavseth26@gmail.com">arnavseth26@gmail.com</a> · <a href="tel:+15716042910">+1 (571) 604-2910</a></p>
     </div>
   </footer>
 
   <script src="js/theme.js"></script>
   <script src="js/a11y.js" defer></script>
+  <script src="js/site.js" defer></script>
 </body>
 </html>

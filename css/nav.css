@@ -1,20 +1,21 @@
 /* ==========================================================================
    Blumi — navigation
-   A white title bar. One hairline, one black pill, one menu.
+   A quiet bar that becomes a glass pill once you scroll. One hairline, one
+   black pill, one menu.
    ========================================================================== */
 
 .nav {
   position: sticky;
   top: 0;
   z-index: var(--z-nav);
-  background: var(--white);
+  background: var(--paper);
   border-bottom: 1px solid var(--line);
 }
 
 .nav__inner {
   display: flex;
   align-items: center;
-  gap: 40px;
+  gap: 32px;
   width: 100%;
   max-width: var(--wrap);
   height: var(--nav-h);
@@ -46,26 +47,26 @@
   gap: 10px;
   flex: none;
   color: var(--ink);
-  font-size: 19px;
+  font-size: 18.5px;
   font-weight: 600;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.028em;
   line-height: 1;
 }
 
 .brand__tile {
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 9px;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
   background: var(--dark);
   flex: none;
 }
 
 .brand__tile--small {
-  width: 26px;
-  height: 26px;
-  border-radius: 8px;
+  width: 27px;
+  height: 27px;
+  border-radius: 9px;
 }
 
 /* ---- links ------------------------------------------------------------- */
@@ -73,25 +74,32 @@
 .nav__links {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
   margin-left: auto;
 }
 
 .nav__link {
-  padding: 11px 14px;
+  position: relative;
+  padding: 9px 13px;
   border-radius: var(--pill);
   color: var(--ink-2);
   font-size: 14.5px;
-  transition: color var(--dur-1) var(--ease), background-color var(--dur-1) var(--ease);
+  line-height: 1.2;
+  transition:
+    color var(--dur-1) var(--ease),
+    background-color var(--dur-1) var(--ease);
 }
 
 .nav__link:hover {
   color: var(--ink);
-  background: var(--paper);
+  background: rgba(255, 255, 255, 0.6);
 }
 
-.nav__link.is-active {
+.nav__link.is-active,
+.nav__link[aria-current="true"] {
   color: var(--ink);
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 .nav__actions {
@@ -106,11 +114,11 @@
 .nav__burger {
   display: none;
   position: relative;
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   border-radius: var(--pill);
   border: 1px solid var(--line);
-  background: var(--white);
+  background: rgba(255, 255, 255, 0.7);
 }
 
 .nav__burger span {
@@ -124,11 +132,11 @@
 }
 
 .nav__burger span:nth-child(1) { top: 14px; }
-.nav__burger span:nth-child(2) { top: 19px; }
-.nav__burger span:nth-child(3) { top: 24px; }
+.nav__burger span:nth-child(2) { top: 19.5px; }
+.nav__burger span:nth-child(3) { top: 25px; }
 
 .nav.is-open .nav__burger span:nth-child(1) {
-  top: 19px;
+  top: 19.5px;
   transform: rotate(45deg);
 }
 
@@ -137,7 +145,7 @@
 }
 
 .nav.is-open .nav__burger span:nth-child(3) {
-  top: 19px;
+  top: 19.5px;
   transform: rotate(-45deg);
 }
 
@@ -151,7 +159,7 @@
   width: 100%;
   max-width: var(--wrap);
   margin-inline: auto;
-  padding: 8px var(--gutter) 24px;
+  padding: 6px var(--gutter) 26px;
 }
 
 .nav__sheet-link {
@@ -163,7 +171,11 @@
   color: var(--ink);
   font-size: 18px;
   font-weight: 500;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.018em;
+}
+
+.nav__sheet-link:last-of-type {
+  border-bottom: 0;
 }
 
 .nav__sheet .btn {
@@ -194,13 +206,13 @@
     left: 0;
     right: 0;
     z-index: 1;
-    background: var(--white);
+    background: rgba(253, 251, 247, 0.92);
     border-bottom: 1px solid var(--line);
-    box-shadow: 0 24px 36px -32px rgba(17, 18, 19, 0.4);
+    box-shadow: 0 30px 44px -34px rgba(60, 38, 22, 0.45);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transform: translateY(-6px);
+    transform: translateY(-8px);
     transition:
       opacity var(--dur-2) var(--ease),
       transform var(--dur-2) var(--ease),

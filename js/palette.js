@@ -153,6 +153,16 @@ function commands() {
   add('Light theme', 'Theme', ICONS.sun, () => press('[data-set-theme="light"]'));
   add('Dark theme', 'Theme', ICONS.moon, () => press('[data-set-theme="dark"]'));
 
+  const page = (url) => () => { window.location.href = url; };
+  add('Home page', 'Site', ICONS.home, page('index.html'));
+  add('Numbers', 'Site', ICONS.dot, page('numbers.html'));
+  add('Privacy policy', 'Legal', ICONS.dot, page('privacy.html'));
+  add('Terms of service', 'Legal', ICONS.dot, page('terms.html'));
+  add('Cookie policy', 'Legal', ICONS.dot, page('cookies.html'));
+  add('Refund policy', 'Legal', ICONS.dot, page('refund.html'));
+  add('Accessibility statement', 'Legal', ICONS.dot, page('accessibility.html'));
+  add('Email Blumi', 'Contact', ICONS.dot, page('mailto:arnavseth26@gmail.com'));
+
   return list;
 }
 
@@ -420,6 +430,7 @@ function mountPill() {
   const pill = el('button', 'pill app-search');
   pill.type = 'button';
   pill.id = 'palOpen';
+  pill.setAttribute('aria-label', 'Search and commands');
   pill.setAttribute('aria-haspopup', 'dialog');
 
   const icon = ICONS.search();

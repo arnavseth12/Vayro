@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Membership — Blumi</title>
   <meta name="description" content="One calm plan for today. 7 days free, then $9 a month or $79 a year. Cancel any time.">
-  <meta name="theme-color" content="#f7eee6">
+  <meta name="theme-color" content="#ebebef">
   <meta name="color-scheme" content="light">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preload" href="assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
@@ -13,12 +13,13 @@
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/mascot.css">
+  <link rel="stylesheet" href="css/glass.css">
   <link rel="stylesheet" href="css/signin.css">
   <link rel="stylesheet" href="css/billing.css">
-  <link rel="stylesheet" href="css/glass.css">
   <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/legal.css">
   <link rel="stylesheet" href="css/a11y.css">
+  <link rel="stylesheet" href="css/site.css">
   <script>
     try {
       var t = localStorage.getItem('blumi-theme');
@@ -48,29 +49,31 @@
 
       <p class="billing-kicker">Blumi membership</p>
       <h1 class="auth-title" id="billingTitle">One calm plan, every day.</h1>
-      <p class="auth-sub">Your calendar, mail and tasks, turned into one clear day.</p>
+      <p class="auth-sub">Blumi is free while we test it. No card is needed.</p>
 
-      <p class="billing-trial" id="trialLine">
-        <span class="billing-trial__badge">7 days free</span>
-        <span id="trialThen">then $9 a month</span>
-      </p>
+      <div id="paidPricing" hidden>
+        <p class="billing-trial" id="trialLine">
+          <span class="billing-trial__badge">7 days free</span>
+          <span id="trialThen">then $9 a month</span>
+        </p>
 
-      <div class="billing-switch" role="group" aria-label="Billing period" id="planSwitch">
-        <button class="billing-switch__btn" type="button" data-plan="monthly" aria-pressed="true">
-          Monthly
-          <span>$9</span>
-        </button>
-        <button class="billing-switch__btn" type="button" data-plan="annual" aria-pressed="false">
-          Yearly
-          <span>$79</span>
-        </button>
+        <div class="billing-switch" role="group" aria-label="Billing period" id="planSwitch">
+          <button class="billing-switch__btn" type="button" data-plan="monthly" aria-pressed="true">
+            Monthly
+            <span>$9</span>
+          </button>
+          <button class="billing-switch__btn" type="button" data-plan="annual" aria-pressed="false">
+            Yearly
+            <span>$79</span>
+          </button>
+        </div>
+
+        <p class="billing-price">
+          <strong id="priceAmount">$9</strong>
+          <span id="pricePeriod">a month</span>
+        </p>
+        <p class="billing-cancel" id="priceNote">Cancel any time.</p>
       </div>
-
-      <p class="billing-price">
-        <strong id="priceAmount">$9</strong>
-        <span id="pricePeriod">a month</span>
-      </p>
-      <p class="billing-cancel" id="priceNote">Cancel any time.</p>
 
       <p class="billing-plan-note" id="planNote" role="status" hidden></p>
 
@@ -81,7 +84,7 @@
         <li>Read-only access</li>
       </ul>
 
-      <p class="billing-status" id="billingStatus" role="status">Checking your membership…</p>
+      <p class="billing-status" id="billingStatus" role="status">Blumi is free while we test it. Checking your account…</p>
 
       <div class="billing-actions">
         <button class="auth-submit" id="checkoutBtn" type="button">Start subscription</button>
@@ -89,16 +92,17 @@
         <button class="auth-link billing-signout" id="signOutBtn" type="button">Sign out</button>
       </div>
 
-      <p class="auth-fine billing-fine" id="trialFine">
+      <p class="auth-fine billing-fine" id="trialFine" hidden>
         7 days free runs on the card you enter in Stripe. Cancel any time before
         it ends and nothing is charged.
       </p>
-      <p class="auth-fine">Secure payment by Stripe. Blumi never sees your card.</p>
+      <p class="auth-fine">Blumi does not take card payments today. When paid plans start, Stripe handles the payment and Blumi never sees your card.</p>
 
       <p class="auth-fine billing-consent">
-        By starting, you agree to the <a href="terms.html">Terms of service</a> and
-        the <a href="privacy.html">Privacy policy</a>. Your plan renews automatically
-        at the price shown until you cancel. Cancel any time in Account.
+        By using Blumi, you agree to the <a href="terms.html">Terms of service</a> and
+        the <a href="privacy.html">Privacy policy</a>. When paid plans start, your plan
+        will renew automatically at the price shown until you cancel in Account.
+        See the <a href="refund.html">Refund policy</a>.
       </p>
     </section>
     </liquid-glass-surface>
@@ -106,7 +110,8 @@
     <nav class="auth-legal" aria-label="Legal and help">
       <a href="terms.html">Terms</a>
       <a href="privacy.html">Privacy</a>
-      <a href="terms.html#cancel">Cancellation and refunds</a>
+      <a href="cookies.html">Cookies</a>
+      <a href="refund.html">Cancellation and refunds</a>
       <a href="accessibility.html">Accessibility</a>
     </nav>
   </main>
@@ -115,6 +120,7 @@
   <script src="js/account.js"></script>
   <script src="js/theme.js"></script>
   <script src="js/a11y.js" defer></script>
+  <script src="js/site.js" defer></script>
   <script type="module" src="js/liquid-glass.js"></script>
   <script type="module" src="js/billing.js"></script>
 </body>

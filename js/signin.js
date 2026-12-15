@@ -101,6 +101,18 @@ function setBusy(value) {
   });
 }
 
+function syncProviders() {
+  if (!refs.social || !window.Account) return;
+  const enabled = new Set(window.Account.providers ? window.Account.providers() : []);
+  let shown = 0;
+  refs.social.querySelectorAll('[data-provider]').forEach((button) => {
+    const on = enabled.has(button.dataset.provider);
+    button.hidden = !on;
+    if (on) shown += 1;
+  });
+  return shown;
+}
+
 function setMode(next, focus = true) {
   mode = next;
   const config = MODES[mode];
@@ -112,7 +124,8 @@ function setMode(next, focus = true) {
 
   refs.emailField.hidden = !config.email;
   refs.passwordField.hidden = !config.password;
-  refs.social.hidden = !config.social;
+  const shown = syncProviders();
+  refs.social.hidden = !config.social || shown === 0;
 
   refs.modeBtn.hidden = !config.modeBtn;
   refs.modeBtn.textContent = config.modeBtn || '';
@@ -203,9 +216,9 @@ async function submit(event) {
     if (mode === 'signup') {
       await window.Account.signUp(email, password);
       if (window.Account.signedIn) {
-        /* Open beta: no payment link means the new account opens the app. */
+        /* Open beta: no payment link means the new account goes to setup. */
         if (window.VAYRO_CONFIG?.paymentsOn && (window.VAYRO_CONFIG.stripePaymentLink || '').trim()) goBilling();
-        else goApp();
+        else window.location.replace('welcome.html');
         return;
       }
       setMode('signin');

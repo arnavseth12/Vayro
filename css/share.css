@@ -347,31 +347,12 @@
    The app side
    ========================================================================== */
 
-/* One more control in the day head. On a wide screen it sits beside Refresh,
-   on a phone it takes its own full row. */
-@media (min-width: 761px) {
-  .app-page .sheet__head {
-    grid-template-columns: 64px minmax(0, 1fr) auto auto;
-    column-gap: 8px;
-  }
-
-  .app-page .sheet__head > .refresh {
-    margin-top: 0;
-    margin-left: 2px;
-  }
-}
-
-@media (max-width: 760px) {
-  .app-page .sheet__head > .share-app-btn {
-    grid-column: 1 / -1;
-    width: 100%;
-    margin-top: 12px;
-    min-height: 46px;
-  }
-
-  .app-page .sheet__head > .share-app-btn + .refresh {
-    margin-top: 8px;
-  }
+/* One more control in the day head. The head is a grid in css/today.css:
+   the face sits in column one and every pill lands in the same row, end
+aligned, so Share and Refresh stay beside each other at every width. */
+.app-page .sheet__head > .share-app-btn,
+.app-page .sheet__head > .refresh {
+  margin: 0;
 }
 
 /* ---- the sheet that holds the link -------------------------------------- */

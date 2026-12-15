@@ -24,7 +24,7 @@
       buttons[i].setAttribute('aria-pressed', on ? 'true' : 'false');
     }
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#17130f' : '#f7eee6');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#1b1c20' : '#ebebef');
   }
 
   /* Fade the colours on <html>. Only during a real switch, never on load,

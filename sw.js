@@ -6,7 +6,7 @@
    later. Cross-origin calls (Supabase, Stripe) are never cached.
    ========================================================================== */
 
-const VERSION = 'blumi-v6';
+const VERSION = 'blumi-v7';
 const SHELL_CACHE = `${VERSION}-shell`;
 
 const SHELL = [
@@ -32,6 +32,7 @@ const SHELL = [
   'css/glass.css',
   'css/theme.css',
   'css/planner.css',
+  'css/site.css',
   'js/config.js',
   'js/account.js',
   'js/theme.js',
@@ -40,11 +41,18 @@ const SHELL = [
   'js/today.js',
   'js/mascot.js',
   'js/liquid-glass.js',
+  'js/site.js',
   'assets/icons.svg',
   'assets/favicon.svg',
   'assets/icon.svg',
-  'assets/icon-192.png',
-  'assets/icon-512.png',
+  'privacy.html',
+  'terms.html',
+  'cookies.html',
+  'refund.html',
+  'accessibility.html',
+  'numbers.html',
+  'welcome.html',
+  '404.html',
   'assets/fonts/schibsted-grotesk.woff2'
 ];
 

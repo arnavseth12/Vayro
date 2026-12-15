@@ -26,6 +26,40 @@ membership screen is at **/billing.html**. `app.html` sends a signed-out visitor
 to the sign-in screen, and a signed-in visitor without an active membership to
 the billing screen.
 
+## Windows app
+
+`desktop/` holds the Windows app (Electron). It carries its own copy of the
+site, opens it in its own window, lives in the tray, starts with Windows, plans
+the day each morning at 07:00 and sends a Windows note before each block.
+The built installer is served at `download/Blumi-Setup.exe`.
+
+Build the installer:
+
+```shell
+cd desktop
+npm install
+npm run build
+```
+
+The build writes the installer to a temp folder and copies it to
+`download/Blumi-Setup.exe`, so the site's download link always points at the
+new build. The `desktop/dist` folder is not used.
+
+What it does:
+
+- Starts with Windows in the tray (`--background`). Closing the window keeps it
+  running in the tray; Quit is in the tray menu.
+- Plans at 07:00 each morning (time is in the tray menu and the Account view).
+  If the computer was off at 07:00, the first start after that plans and notes.
+- Sends a note with the first blocks after the morning plan, and a note 10
+  minutes before each block starts. Both can be turned off in Account or the
+  tray menu. "What's next?" in the tray shows a note at any time.
+- Account view gains four desktop rows: Start with Windows, Morning plan,
+  Next-step notes and Send a test note.
+- The app serves the site on `http://127.0.0.1:43110`. Add
+  `http://127.0.0.1:43110/signin.html` to the Supabase Auth redirect allowlist
+  so Google and password-reset links can return to the app.
+
 ## What works
 
 - The landing page scrolls through all its sections. `Start Blumi` and
@@ -46,8 +80,9 @@ the billing screen.
 - A new to-do is saved in this browser only. It is not sent to Google Tasks.
 - Signed out, the app shows a clearly marked sample day.
 
-The function already limits AI plans to two per user per local day in
-`plan_runs`. The page shows the `429` message when the limit is reached.
+The function limits AI plans to five per user per local day in `plan_runs`
+(set `PLAN_DAILY_LIMIT` to change it). The page shows the `429` message when the
+limit is reached.
 
 ## Sign-in
 

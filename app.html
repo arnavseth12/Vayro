@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Blumi — Today</title>
   <meta name="description" content="Your day and your replies, ready for you.">
-  <meta name="theme-color" content="#f7eee6">
+  <meta name="theme-color" content="#ebebef">
   <meta name="color-scheme" content="light">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/favicon.svg">
   <link rel="preload" href="assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/mascot.css">
-  <link rel="stylesheet" href="css/today.css">
   <link rel="stylesheet" href="css/glass.css">
+  <link rel="stylesheet" href="css/today.css">
   <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/app-extras.css">
   <link rel="stylesheet" href="css/share.css">
@@ -30,6 +30,7 @@
     } catch (error) {}
   </script>
   <link rel="stylesheet" href="css/planner.css">
+  <link rel="stylesheet" href="css/site.css">
 </head>
 
 <body class="app-page">
@@ -76,12 +77,12 @@
           </span>
 
           <div class="sheet__headcopy">
-            <p class="sheet__date" id="dayDate">Thursday, December 10</p>
-            <h1 class="sheet__title" id="dayTitle">Send Priya your answer before lunch, then protect the afternoon for the proposal.</h1>
-            <p class="sheet__meta" id="dayMeta">2 meetings · 3 to do · updated 10:20</p>
+            <p class="sheet__date" id="dayDate">Today</p>
+            <h1 class="sheet__title" id="dayTitle" aria-busy="true">Reading your day…</h1>
+            <p class="sheet__meta" id="dayMeta">Checking your connected apps</p>
           </div>
 
-          <button class="pill refresh" id="refreshBtn" type="button">
+          <button class="pill refresh" id="refreshBtn" type="button" aria-label="Refresh your plan">
             <svg aria-hidden="true"><use href="assets/icons.svg#i-refresh"></use></svg>
             <span>Refresh</span>
           </button>
@@ -97,13 +98,34 @@
           <span>18:00</span>
         </div>
 
-        <ol class="plan" id="planList" aria-label="Today's plan"></ol>
+        <ol class="plan" id="planList" aria-label="Today's plan" aria-busy="true">
+          <li class="plan__row plan-skeleton" aria-hidden="true">
+            <span class="skeleton-block sk-time"></span>
+            <span class="plan__rail"></span>
+            <div>
+              <span class="skeleton-block sk-title"></span>
+              <span class="skeleton-block sk-why"></span>
+            </div>
+          </li>
+          <li class="plan__row plan-skeleton" aria-hidden="true">
+            <span class="skeleton-block sk-time"></span>
+            <span class="plan__rail"></span>
+            <div>
+              <span class="skeleton-block sk-title"></span>
+              <span class="skeleton-block sk-why"></span>
+            </div>
+          </li>
+          <li class="plan__row plan-skeleton" aria-hidden="true">
+            <span class="skeleton-block sk-time"></span>
+            <span class="plan__rail"></span>
+            <div>
+              <span class="skeleton-block sk-title"></span>
+              <span class="skeleton-block sk-why"></span>
+            </div>
+          </li>
+        </ol>
 
-        <footer class="sheet__sources" id="sources" aria-live="polite">
-          <span><i class="dot"></i>Gmail 14 to check</span>
-          <span><i class="dot"></i>Google Calendar 2 events</span>
-          <span><i class="dot"></i>Google Tasks 1 tasks</span>
-        </footer>
+        <footer class="sheet__sources" id="sources" aria-live="polite"></footer>
       </article>
       </liquid-glass-surface>
 
@@ -157,7 +179,7 @@
           <div>
             <p class="panel__kicker">Your account</p>
             <h2 id="accountTitle">Account</h2>
-            <p class="panel__lead" id="accountEmail">Signed in.</p>
+            <p class="panel__lead" id="accountEmail">Loading your account…</p>
           </div>
           <span class="account__face" aria-hidden="true"><span data-mascot data-size="48" data-mood="happy"></span></span>
         </header>
@@ -180,9 +202,9 @@
           <div class="account__row">
             <div>
               <strong>Membership</strong>
-              <span>$9 a month · manage or cancel</span>
+              <span>Blumi is free while we test it.</span>
             </div>
-            <a class="pill" href="billing.html">Manage</a>
+            <a class="pill" href="billing.html">Details</a>
           </div>
           <div class="account__row">
             <div>
@@ -217,10 +239,16 @@
         <nav class="legal-inline" aria-label="Legal and help">
           <a href="terms.html">Terms</a>
           <a href="privacy.html">Privacy policy</a>
+          <a href="cookies.html">Cookie policy</a>
+          <a href="refund.html">Refund policy</a>
           <a href="accessibility.html">Accessibility and help</a>
         </nav>
 
-        <p class="panel__note">Blumi · one plan for today.</p>
+        <p class="panel__note">
+          Need help? <a href="mailto:arnavseth26@gmail.com">arnavseth26@gmail.com</a> ·
+          <a href="tel:+15716042910">+1 (571) 604-2910</a>
+        </p>
+        <p class="panel__note">© <span data-year>2026</span> Blumi · one plan for today.</p>
       </article>
       </liquid-glass-surface>
     </section>
@@ -247,6 +275,7 @@
   <script src="js/glass-fx.js"></script>
   <script src="js/pwa.js" defer></script>
   <script src="js/a11y.js" defer></script>
+  <script src="js/site.js" defer></script>
   <script type="module" src="js/liquid-glass.js"></script>
   <script type="module" src="js/today.js"></script>
   <script type="module" src="js/share.js"></script>

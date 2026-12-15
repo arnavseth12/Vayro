@@ -1,43 +1,68 @@
 /* ==========================================================================
    Blumi — what it reads
-   A plain table. No app tiles, no fake logos.
+   One glass table. Real app names, one short line each, a quiet Read badge.
    ========================================================================== */
+
+.section.reading {
+  position: relative;
+  isolation: isolate;
+}
+
+.section.reading::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 46% at 88% 12%, var(--light-cool), transparent 70%),
+    radial-gradient(34% 40% at 6% 70%, var(--light-c), transparent 72%);
+}
 
 .reading__grid {
   display: grid;
-  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
-  gap: clamp(48px, 6vw, 80px);
+  grid-template-columns: minmax(0, 318px) minmax(0, 1fr);
+  gap: clamp(36px, 5vw, 64px);
   align-items: start;
 }
 
 .reading__intro {
   position: sticky;
-  top: calc(var(--nav-h) + 48px);
-  max-width: 340px;
+  top: calc(var(--nav-h) + 40px);
+  max-width: 318px;
+}
+
+.reading__eyebrow {
+  margin-bottom: 16px;
 }
 
 .reading__intro .lead {
-  margin-top: 20px;
-  font-size: 17.5px;
+  margin-top: 18px;
+  font-size: 16.5px;
 }
 
 .reading__intro .text-link {
-  margin-top: 24px;
+  margin-top: 22px;
 }
 
 .reading__table {
   width: 100%;
-  max-width: 740px;
+  max-width: 720px;
+  padding: 10px 24px 18px;
+  border-radius: var(--radius-xl);
 }
 
 .reading__head {
   display: grid;
-  grid-template-columns: 24px 1.1fr 1.5fr 52px;
+  grid-template-columns: 22px 1.05fr 1.5fr 66px;
   gap: 12px;
-  padding-bottom: 12px;
+  padding: 6px 0 12px;
   border-bottom: 1px solid var(--line);
   color: var(--ink-3);
-  font-size: 12px;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .reading__head span:last-child {
@@ -50,49 +75,62 @@
 
 .reading__row {
   display: grid;
-  grid-template-columns: 24px 1.1fr 1.5fr 52px;
+  grid-template-columns: 22px 1.05fr 1.5fr 66px;
   gap: 12px;
   align-items: center;
-  padding: 16px 0;
+  padding: 14px 10px;
+  margin-inline: -10px;
   border-top: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  transition: background-color var(--dur-1) var(--ease);
 }
 
 .reading__row:first-child {
   border-top: 0;
 }
 
+.reading__row:hover {
+  background: rgba(255, 255, 255, 0.58);
+}
+
 .reading__icon {
-  width: 17px;
-  height: 17px;
+  width: 18px;
+  height: 18px;
   color: var(--ink-3);
 }
 
 .reading__name {
   color: var(--ink);
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 500;
+  letter-spacing: -0.008em;
 }
 
 .reading__what {
   color: var(--ink-2);
-  font-size: 14px;
+  font-size: 13.5px;
   line-height: 1.5;
   text-wrap: pretty;
 }
 
 .reading__access {
   justify-self: end;
+  padding: 3px 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--pill);
+  background: rgba(255, 255, 255, 0.6);
   color: var(--ink-2);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 500;
+  letter-spacing: 0.04em;
   white-space: nowrap;
 }
 
 .reading__note {
-  max-width: 34rem;
-  margin-top: 20px;
+  max-width: var(--measure);
+  margin-top: 18px;
   color: var(--ink-3);
-  font-size: 13px;
+  font-size: 12.5px;
   line-height: 1.6;
   text-wrap: pretty;
 }
@@ -100,12 +138,12 @@
 @media (max-width: 1080px) {
   .reading__grid {
     grid-template-columns: 1fr;
-    gap: 44px;
+    gap: 36px;
   }
 
   .reading__intro {
     position: static;
-    max-width: 620px;
+    max-width: 600px;
   }
 
   .reading__table {
@@ -118,17 +156,22 @@
     display: none;
   }
 
+  .reading__table {
+    padding: 6px 18px 14px;
+  }
+
   .reading__row {
     grid-template-columns: 22px minmax(0, 1fr) auto;
     gap: 10px;
     align-items: start;
-    padding: 15px 0;
+    padding: 13px 8px;
+    margin-inline: -8px;
   }
 
   .reading__what {
     grid-column: 2 / -1;
     margin-top: 1px;
-    font-size: 13.5px;
+    font-size: 13px;
   }
 
   .reading__access {

@@ -14,6 +14,7 @@
     '.glass-shell > .sheet',
     '.auth-shell > .auth-card',
     '.glass-shell--window > .plan__window',
+    '.step',
     '.pill',
     '.theme-switch'
   ].join(',');

@@ -1,32 +1,54 @@
-/* Blumi: the paper planner look. Loaded last, so it wins over the older
-   glass and colour-field styles. Warm white, black ink, one orange for now. */
+/* Blumi: the paper look and the light behind the glass.
+   Loaded late, so it settles the page background, the hero light field and
+   the small app-page fixes. Neutral gray desk, black ink, one ember. */
 
 :root {
-  --paper: #fbf8f2;
+  --paper: #ebebef;
   --now: #d9560b;
 }
 
 :root[data-theme="dark"] {
-  --paper: #14110e;
+  --paper: #1b1c20;
   --now: #ff8a47;
 }
 
-/* Plain paper behind everything. Colour stays in the plan blocks. */
-body,
-.app-page,
-.auth-page,
-:root[data-theme] body,
-:root[data-theme] .app-page,
-:root[data-theme] .auth-page,
-:root[data-theme] .section.plan,
-.section.plan {
+/* Plain paper behind everything. The bands above it carry the light. */
+body {
   background: var(--paper);
 }
 
-.hero::before,
-body.auth-page::before,
-:root[data-theme] .hero::before {
+/* The sign-in screens get one calm field, so the glass card has something
+   to bend. The app draws its own field in css/today.css. */
+.auth-page {
+  background:
+    radial-gradient(40% 44% at 6% 4%, var(--light-b), transparent 70%),
+    radial-gradient(38% 42% at 96% 0%, var(--light-c), transparent 70%),
+    radial-gradient(34% 40% at 88% 86%, var(--light-cool), transparent 72%),
+    radial-gradient(30% 36% at 4% 92%, var(--light-a), transparent 74%),
+    var(--paper);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* Keep the sign-in veil off: the field above is enough. */
+body.auth-page::before {
   display: none;
+}
+
+/* The hero sits in warm light. This is the light the nav pill and the
+   product window bend. Low alpha, wide and soft: no glow, no halo. */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -140px 0 -12%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(56% 44% at 50% -8%, var(--light-a), transparent 70%),
+    radial-gradient(40% 44% at 12% 24%, var(--light-b), transparent 72%),
+    radial-gradient(38% 42% at 90% 8%, var(--light-c), transparent 72%),
+    radial-gradient(34% 36% at 66% 66%, var(--light-d), transparent 74%),
+    radial-gradient(46% 40% at 24% 92%, var(--light-cool), transparent 74%);
 }
 
 /* The closed phone menu must not take up space above the headline. */
@@ -39,65 +61,29 @@ body.auth-page::before,
   }
 }
 
-/* The day headline: full width, smaller. */
-.sheet__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-}
-
-.sheet__headcopy {
-  order: 3;
-  flex: 1 0 100%;
-}
-
-.sheet__title {
-  font-size: 24px;
-  line-height: 1.3;
-}
-
-.sheet__face {
-  margin-right: auto;
-}
-
-/* Face, Share and Refresh sit in one row. */
-.sheet__head > .pill,
-.sheet__head > :not(.sheet__headcopy, .sheet__face) .pill,
-.sheet__head > :not(.sheet__headcopy, .sheet__face) {
-  width: auto !important;
-  flex: 0 0 auto;
-  margin: 0;
-}
-
 /* Space between the closing text and its button. */
 .access__inner .access__lead + p {
-  margin-top: 24px;
+  margin-top: 26px;
 }
 
 /* Small grey text: darker and never under 13px. */
 :root:not([data-theme="dark"]) {
-  --ink-3: #4f4f49;
+  --ink-3: #4d4e56;
 }
 
 :root:not([data-theme="dark"]) .app-page,
 :root:not([data-theme="dark"]) .auth-page {
-  --app-muted: #54493e;
-  --app-soft: #5f5347;
+  --app-muted: #545760;
+  --app-soft: #62656e;
 }
 
 .hero__meta,
 .footer__tag,
 .footer__copy,
-.plan__time,
-.plan__time small,
-.auth-fine,
-.todo__fine,
-.panel__note,
 .demo__meta,
-.demo__why,
-.permission__foot {
-  font-size: 13px;
+.permission__foot,
+.auth-fine {
+  font-size: 12.5px;
 }
 
 /* The signature: a thin orange line where "now" falls in today's plan. */
@@ -119,19 +105,17 @@ body.auth-page::before,
   pointer-events: none;
 }
 
-/* On a phone the face is already in the top bar. */
-@media (max-width: 520px) {
-  .sheet__face {
-    display: none;
-  }
-}
-
-/* No empty message box when there is nothing to say. */
-.sheet__state[hidden] {
-  display: none;
-}
-
 /* The face on Account is dark ink, so flip it on a dark page. */
 :root[data-theme="dark"] .account__face {
   filter: invert(0.92);
+}
+
+/* ---- dark: the same light, turned down ------------------------------- */
+
+:root[data-theme="dark"] {
+  --light-a: rgba(255, 134, 72, 0.2);
+  --light-b: rgba(255, 112, 60, 0.16);
+  --light-c: rgba(255, 178, 116, 0.16);
+  --light-d: rgba(176, 96, 136, 0.11);
+  --light-cool: rgba(112, 142, 196, 0.16);
 }

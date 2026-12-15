@@ -179,8 +179,8 @@
       try {
         new Notification('Your plan for today', {
           body: 'Open Blumi to see the order for today.',
-          icon: 'assets/icon-192.png',
-          badge: 'assets/icon-192.png',
+          icon: 'assets/icon.svg',
+          badge: 'assets/favicon.svg',
           tag: 'blumi-morning'
         });
         write(LAST_KEY, dayKey());
@@ -276,6 +276,9 @@
   /* ---- boot -------------------------------------------------------------- */
 
   function boot() {
+    /* The Windows app has its own tray, startup and morning notes. */
+    if (window.blumiDesktop) return;
+
     registerWorker();
 
     if (read(NOTICE_KEY)) {

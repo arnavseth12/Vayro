@@ -1,1 +1,6 @@
 server/data/
+desktop/node_modules/
+desktop/dist/
+desktop/site/
+desktop/npm-install.log
+*.log

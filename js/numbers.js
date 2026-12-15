@@ -12,7 +12,7 @@ const NUMBERS = {
     { id: 'plans', label: 'Plans made', value: null, unit: '', basis: 'hand' },
     { id: 'paid', label: 'First paid member', value: null, unit: '', basis: 'hand' },
     { id: 'uptime', label: 'Uptime, last 30 days', value: null, unit: '%', basis: 'none', why: 'no uptime monitor yet' },
-    { id: 'updated', label: 'Last updated', value: '11 December 2026', unit: '', basis: 'hand' }
+    { id: 'updated', label: 'Last updated', value: '14 December 2026', unit: '', basis: 'hand' }
   ]
 };
 

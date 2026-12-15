@@ -15,10 +15,10 @@ const json = (body: unknown, status = 200) =>
 
 const planned = (body: Record<string, unknown>) => json({ ...body, version: VERSION });
 
-// Plans per user per day. 20 while testing; set PLAN_DAILY_LIMIT to change it.
+// Plans per user per day. 5 per day; set PLAN_DAILY_LIMIT to change it.
 // The app shows a warning if the deployed function does not report this version.
 const VERSION = 4;
-const LIMIT = Number(Deno.env.get("PLAN_DAILY_LIMIT")) || 20;
+const LIMIT = Number(Deno.env.get("PLAN_DAILY_LIMIT")) || 5;
 
 const DEFAULT_MODEL = "openai/gpt-oss-120b";
 const FALLBACK_MODEL = "openai/gpt-oss-20b";

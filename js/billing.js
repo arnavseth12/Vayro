@@ -55,7 +55,8 @@ const refs = {
   planNote: document.getElementById('planNote'),
   trialLine: document.getElementById('trialLine'),
   trialThen: document.getElementById('trialThen'),
-  trialFine: document.getElementById('trialFine')
+  trialFine: document.getElementById('trialFine'),
+  paidBlock: document.getElementById('paidPricing')
 };
 
 const signedIn = () => Boolean(window.Account && window.Account.signedIn);
@@ -150,6 +151,8 @@ function renderPlan() {
   const plan = PLANS[state.plan];
   const days = trialDays();
 
+  if (refs.paidBlock) refs.paidBlock.hidden = false;
+
   refs.planButtons.forEach((button) => {
     const on = button.dataset.plan === state.plan;
     button.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -179,10 +182,12 @@ function render() {
     refs.checkout.hidden = true;
     refs.trialLine.hidden = true;
     refs.trialFine.hidden = true;
+    if (refs.paidBlock) refs.paidBlock.hidden = true;
     setStatus('Blumi is free while it is in beta. The app is open.', 'ok');
     return;
   }
 
+  if (refs.paidBlock) refs.paidBlock.hidden = false;
   refs.openApp.hidden = !state.active;
   refs.checkout.hidden = state.active;
   labelCheckout();
@@ -237,6 +242,12 @@ async function load() {
     const row = await getSubscription();
     state.active = isActive(row);
     render();
+
+    /* A buyer who came back from Checkout must still read why they are here.
+       The generic line from render() would otherwise hide it. */
+    if (!state.active && new URLSearchParams(location.search).get('canceled') === '1') {
+      setStatus('Payment canceled. You can try again when you are ready.');
+    }
 
     if (state.active) {
       window.setTimeout(() => window.location.replace('app.html'), 700);

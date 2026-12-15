@@ -1,10 +1,11 @@
 /* ==========================================================================
    Blumi — hero
-   Centered type, one black pill, one large product window.
+   Centered type, one black pill, one glass secondary, one product window.
    ========================================================================== */
 
 .hero {
-  padding-block: clamp(64px, 8vw, 112px) 0;
+  position: relative;
+  padding-block: clamp(64px, 7.6vw, 104px) 0;
 }
 
 .hero__copy {
@@ -14,11 +15,15 @@
   text-align: center;
 }
 
+.hero__eyebrow {
+  margin-bottom: 22px;
+}
+
 .hero__sub {
-  max-width: 610px;
-  margin-top: 26px;
-  font-size: 19px;
-  line-height: 1.55;
+  max-width: 34.5rem;
+  margin-top: 24px;
+  font-size: 18.5px;
+  line-height: 1.6;
   color: var(--ink-2);
   text-wrap: pretty;
 }
@@ -28,29 +33,87 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 12px 26px;
-  margin-top: 32px;
+  gap: 10px 12px;
+  margin-top: 30px;
 }
 
 .hero__meta {
-  margin-top: 16px;
-  font-size: 12.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 20px;
   color: var(--ink-3);
+  font-size: 12.5px;
   font-variant-numeric: tabular-nums;
+}
+
+.hero__meta::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--accent-2);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+/* ---- the apps it reads, as plain chips --------------------------------- */
+
+.hero__meta a {
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+  transition: color var(--dur-1) var(--ease), text-decoration-color var(--dur-1) var(--ease);
+}
+
+.hero__meta a:hover {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+
+.hero__apps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 34px;
+}
+
+.hero__apps li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border: 1px solid var(--line);
+  border-radius: var(--pill);
+  background: rgba(255, 255, 255, 0.62);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  line-height: 1;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.hero__apps svg {
+  width: 14px;
+  height: 14px;
+  color: var(--ink-3);
+  flex: none;
 }
 
 /* ---- the product window ------------------------------------------------ */
 
 .demo-wrap {
-  margin-top: clamp(48px, 6vw, 76px);
+  margin-top: clamp(44px, 5.2vw, 68px);
 }
 
 .demo {
   width: 100%;
-  max-width: 1120px;
+  max-width: 1100px;
   margin-inline: auto;
-  padding: 8px;
-  border-radius: var(--radius-xl);
+  padding: 10px;
+  border-radius: var(--radius-2xl);
   background: var(--dark);
   box-shadow: var(--shadow-demo);
 }
@@ -60,8 +123,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  height: 42px;
-  padding: 0 14px;
+  height: 44px;
+  padding: 0 16px;
   color: var(--dark-2);
   font-size: 12px;
 }
@@ -70,9 +133,10 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #e7e6e2;
+  color: #ecebe6;
+  font-size: 12.5px;
   font-weight: 500;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.012em;
 }
 
 .demo__brand .blumi {
@@ -81,12 +145,13 @@
 
 .demo__meta {
   color: var(--dark-3);
-  font-size: 12px;
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
 }
 
 .demo__screen {
   overflow: hidden;
-  border-radius: 19px;
+  border-radius: 24px;
   background: var(--white);
 }
 
@@ -97,7 +162,7 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 24px;
-  padding: 28px 36px 20px;
+  padding: 26px 34px 18px;
 }
 
 .today__date {
@@ -108,12 +173,12 @@
 }
 
 .today__title {
-  margin-top: 3px;
+  margin-top: 4px;
   color: var(--ink);
-  font-size: 32px;
+  font-size: 31px;
   font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
+  line-height: 1.08;
+  letter-spacing: -0.034em;
 }
 
 .today__status {
@@ -121,7 +186,7 @@
   align-items: flex-start;
   gap: 8px;
   max-width: 250px;
-  padding-top: 3px;
+  padding-top: 4px;
   color: var(--ink-3);
   font-size: 12px;
   line-height: 1.5;
@@ -146,7 +211,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 4px 16px;
-  padding: 0 36px 16px;
+  padding: 0 34px 15px;
   border-bottom: 1px solid var(--line);
   color: var(--ink-3);
   font-size: 12px;
@@ -161,11 +226,11 @@
 
 .today__body {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 280px;
+  grid-template-columns: minmax(0, 1fr) 272px;
 }
 
 .today__list {
-  padding: 8px 36px 12px;
+  padding: 6px 34px 10px;
 }
 
 .today__row {
@@ -173,12 +238,17 @@
   grid-template-columns: 50px 16px minmax(0, 1fr) 48px;
   gap: 12px;
   align-items: start;
-  padding: 13px 0;
+  padding: 12px 0;
   border-top: 1px solid var(--line);
+  transition: background-color var(--dur-1) var(--ease);
 }
 
 .today__row:first-child {
   border-top: 0;
+}
+
+.today__row:hover {
+  background: rgba(251, 248, 242, 0.7);
 }
 
 .today__row time {
@@ -199,8 +269,8 @@
 .today__rail::before {
   content: "";
   position: absolute;
-  top: -13px;
-  bottom: -13px;
+  top: -12px;
+  bottom: -12px;
   width: 1px;
   background: var(--line);
 }
@@ -220,7 +290,7 @@
   height: 7px;
   margin-top: 7px;
   border-radius: 50%;
-  background: #cfccc5;
+  background: #d3cdc2;
   box-shadow: 0 0 0 4px var(--white);
 }
 
@@ -229,7 +299,10 @@
 }
 
 .today__row--moved .today__rail i {
-  background: var(--accent);
+  background: var(--accent-2);
+  box-shadow:
+    0 0 0 4px var(--white),
+    0 0 0 7px var(--accent-soft);
 }
 
 .today__rowtitle {
@@ -237,6 +310,7 @@
   font-size: 15px;
   font-weight: 500;
   line-height: 1.45;
+  letter-spacing: -0.008em;
 }
 
 .today__why {
@@ -263,15 +337,18 @@
 /* ---- why this order ---------------------------------------------------- */
 
 .today__aside {
-  margin: 8px 0;
-  padding: 20px 32px 16px;
+  margin: 6px 0;
+  padding: 20px 30px 16px;
   border-left: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(251, 248, 242, 0.66) 0%, rgba(251, 248, 242, 0.24) 100%);
 }
 
 .today__aside-label {
   margin-bottom: 14px;
   color: var(--ink-3);
-  font-size: 12px;
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 .today__fact {
@@ -314,7 +391,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding: 13px 36px;
+  padding: 13px 34px;
   border-top: 1px solid var(--line);
   color: var(--ink-3);
   font-size: 12px;
@@ -336,34 +413,34 @@
 }
 
 .today__foot a:hover svg {
-  transform: translateX(2px);
+  transform: translateX(3px);
 }
 
 /* ---- responsive -------------------------------------------------------- */
 
 @media (max-width: 1080px) {
   .today__head {
-    padding: 24px 28px 18px;
+    padding: 22px 26px 16px;
   }
 
   .today__summary {
-    padding: 0 28px 14px;
+    padding: 0 26px 14px;
   }
 
   .today__list {
-    padding: 6px 28px 10px;
+    padding: 4px 26px 8px;
   }
 
   .today__body {
-    grid-template-columns: minmax(0, 1fr) 244px;
+    grid-template-columns: minmax(0, 1fr) 236px;
   }
 
   .today__aside {
-    padding: 18px 24px 14px;
+    padding: 18px 22px 14px;
   }
 
   .today__foot {
-    padding: 12px 28px;
+    padding: 12px 26px;
   }
 }
 
@@ -379,31 +456,34 @@
 
 @media (max-width: 760px) {
   .hero {
-    padding-block: 52px 0;
+    padding-block: 44px 0;
   }
 
   .hero__sub {
-    margin-top: 20px;
-    max-width: 34rem;
+    margin-top: 18px;
+    max-width: 32rem;
     font-size: 17px;
   }
 
   .hero__actions {
     margin-top: 26px;
-    gap: 14px 22px;
   }
 
   .hero__meta {
-    margin-top: 13px;
+    margin-top: 16px;
+  }
+
+  .hero__apps {
+    margin-top: 26px;
   }
 
   .demo-wrap {
-    margin-top: 40px;
+    margin-top: 36px;
   }
 
   .demo {
     padding: 6px;
-    border-radius: 20px;
+    border-radius: 22px;
   }
 
   .demo__bar {
@@ -412,16 +492,16 @@
   }
 
   .demo__screen {
-    border-radius: 15px;
+    border-radius: 17px;
   }
 
   .today__head {
-    padding: 20px 20px 16px;
+    padding: 18px 20px 14px;
     gap: 14px;
   }
 
   .today__title {
-    font-size: 26px;
+    font-size: 25px;
   }
 
   .today__status {
@@ -440,7 +520,7 @@
   }
 
   .today__list {
-    padding: 4px 20px 8px;
+    padding: 2px 20px 6px;
   }
 
   .today__row {
@@ -451,11 +531,6 @@
 
   .today__dur {
     display: none;
-  }
-
-  .today__rail::before {
-    top: -12px;
-    bottom: -12px;
   }
 
   .today__foot {
@@ -471,7 +546,7 @@
     flex-direction: column;
     align-items: stretch;
     width: 100%;
-    max-width: 320px;
+    max-width: 330px;
   }
 
   .hero__actions .btn {
@@ -480,6 +555,10 @@
 
   .hero__link {
     justify-content: center;
+  }
+
+  .hero__apps li {
+    font-size: 12px;
   }
 
   .today__head {

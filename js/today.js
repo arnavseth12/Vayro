@@ -27,7 +27,7 @@ const DEMO = {
     { start: '13:00', end: '14:00', title: 'Design review', why: 'Google Calendar', tone: 'dark', join: 'https://meet.google.com/' },
     { start: '14:15', end: '15:45', title: 'Finish the proposal draft', why: 'Longest free stretch', tone: 'peach' }
   ],
-  sources: ['Gmail 14 to check', 'Google Calendar 2 events', 'Google Tasks 1 tasks'],
+  sources: ['Gmail 14 to check', 'Google Calendar 2 events', 'Google Tasks 1 task'],
   todos: [
     {
       id: 'demo-priya',
@@ -88,6 +88,7 @@ const state = {
 };
 
 let refs = {};
+let pendingPlanNow = false;
 
 /* ---- helpers ------------------------------------------------------------ */
 
@@ -1440,6 +1441,8 @@ function renderTodos() {
 
 function renderControls() {
   refs.refreshBtn.disabled = state.busy;
+  refs.refreshBtn.classList.toggle('is-loading', state.busy);
+  refs.refreshBtn.setAttribute('aria-busy', state.busy ? 'true' : 'false');
   refs.planAgainBtn.disabled = state.busy || !state.signedIn;
   refs.planAgainBtn.textContent = state.busy ? 'Planning…' : 'Plan again';
 
@@ -1452,15 +1455,38 @@ function renderControls() {
   if (refs.planHint) refs.planHint.textContent = planHintText();
 }
 
+function announcePlan(rows) {
+  const blocks = (rows || [])
+    .filter((row) => row && !row.fixed)
+    .map((row) => ({ start: row.start || '', end: row.end || '', title: row.title || '', why: row.why || '' }));
+
+  window.dispatchEvent(new CustomEvent('blumi:plan', {
+    detail: {
+      date: todayKey(),
+      sample: isPreview(),
+      signedIn: state.signedIn,
+      plannedAt: state.plan?.plannedAt || '',
+      note: state.plan?.note || '',
+      blocks
+    }
+  }));
+}
+
 function render() {
   renderHead();
+  if (refs.dayTitle) refs.dayTitle.removeAttribute('aria-busy');
   const rows = realRows();
   renderBar(rows);
   renderPlan(rows);
+  if (refs.planList) {
+    refs.planList.setAttribute('aria-busy', 'false');
+    refs.planList.removeAttribute('aria-busy');
+  }
   renderSources();
   renderTodos();
   renderControls();
   renderWeek();
+  announcePlan(rows);
 }
 
 function dismissTodo(id) {
@@ -1495,7 +1521,8 @@ function renderConnections() {
     note.className = 'todo__empty';
     note.textContent = 'Sign in to connect your apps.';
     refs.connectList.append(note);
-    refs.connectNote.textContent = state.connectNote;
+    /* The list already says it once, so the note stays quiet. */
+    refs.connectNote.textContent = '';
     return;
   }
 
@@ -1988,7 +2015,28 @@ async function boot() {
 
     render();
   }
+
+  /* The Windows app can ask for a fresh plan, for example at 07:00. */
+  if (pendingPlanNow) {
+    pendingPlanNow = false;
+    if (state.signedIn && !state.busy && !(state.plan && state.plan.date === todayKey() && state.plan.plannedAt)) {
+      await makePlan({ silent: true });
+    }
+  }
 }
+
+window.addEventListener('blumi:plan-now', () => {
+  if (!refs.dayState) {
+    pendingPlanNow = true;
+    return;
+  }
+  if (!state.signedIn) return;
+  if (state.busy) {
+    pendingPlanNow = true;
+    return;
+  }
+  makePlan({ silent: true });
+});
 
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', boot, { once: true });

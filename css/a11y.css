@@ -114,6 +114,10 @@ main[tabindex="-1"]:focus-visible {
   .auth-shell > .auth-card,
   .glass-shell > .sheet,
   .glass-shell--window > .plan__window,
+  .step,
+  .reading__table,
+  .permission,
+  .app-nav,
   .app-brand,
   .app-tabs,
   .app-dock,
@@ -135,6 +139,10 @@ main[tabindex="-1"]:focus-visible {
   .auth-shell > .auth-card,
   .glass-shell > .sheet,
   .glass-shell--window > .plan__window,
+  .step,
+  .reading__table,
+  .permission,
+  .app-nav,
   .app-brand,
   .app-tabs,
   .app-dock,
@@ -205,16 +213,22 @@ main[tabindex="-1"]:focus-visible {
   .auth-shell > .auth-card,
   .glass-shell > .sheet,
   .glass-shell--window > .plan__window,
+  .step,
+  .reading__table,
+  .permission,
+  .app-nav,
   .app-brand,
   .app-tabs,
   .app-dock,
+  .billing-switch,
+  .week-card,
   .pal-sheet,
   .focus-card,
   .toast,
-  .sheet,
-  .step,
-  .reading__table,
-  .permission {
+  .sheet {
+    /* Canvas, not transparent: a floating bar or sheet must hide the text
+       behind it when high-contrast mode drops the blur and the fill. */
+    background: Canvas;
     border: 1px solid CanvasText;
   }
 

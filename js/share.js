@@ -8,7 +8,7 @@
 
 import { mountAll } from './mascot.js';
 
-const PLAN_KEY = 'blumi-plan-v2';
+const PLAN_KEY = 'blumi-plan-v3';
 const MAX_BLOCKS = 40;
 const LIMIT = {
   date: 60,

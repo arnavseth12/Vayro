@@ -1,66 +1,104 @@
 /* ==========================================================================
    Blumi — tokens
-   White paper, black ink, one ember. No glass, no wallpaper, no gradient.
+   Warm paper, black ink, one ember. Glass is the material for floating
+   chrome and for three focal surfaces. Everything else is type on paper.
    ========================================================================== */
 
 :root {
-  /* surfaces */
+  /* ---- surfaces: a calm neutral gray desk, white cards ---- */
   --white: #ffffff;
-  --paper: #f6f5f2;
-  --dark: #101112;
+  --paper: #ebebef;
+  --paper-2: #e2e3e8;
+  --dark: #17181c;
 
-  /* ink */
-  --ink: #111213;
-  --ink-2: #4e4e4a;
-  --ink-3: #696963;
+  /* ---- ink ---- */
+  --ink: #131418;
+  --ink-2: #45464d;
+  --ink-3: #595a61;
 
-  /* dark surfaces */
+  /* ---- dark surfaces ---- */
   --dark-ink: #f3f2ef;
-  --dark-2: #b3b2ac;
-  --dark-3: #8f8e88;
-  --dark-line: #292927;
+  --dark-2: #b8b9bd;
+  --dark-3: #9b9ba1;
+  --dark-line: #2f3138;
 
-  /* lines */
-  --line: #e7e5e0;
-  --line-strong: #d6d3cc;
+  /* ---- lines ---- */
+  --line: #d9dae0;
+  --line-strong: #c3c5ce;
+  --line-soft: rgba(26, 28, 38, 0.08);
 
-  /* one accent: ember. Light tint only on the dark surface. */
-  --accent: #7c3303;
+  /* ---- one accent: ember. Light tint only on the dark surface. ---- */
+  --accent: #9c3c06;
+  --accent-2: #d9560b;
   --accent-light: #f0a37a;
+  --accent-soft: rgba(217, 86, 11, 0.12);
+  --accent-ring: rgba(217, 86, 11, 0.3);
 
-  /* shape */
-  --radius-lg: 18px;
-  --radius-xl: 26px;
+  /* ---- shape ---- */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-2xl: 34px;
   --pill: 999px;
 
-  /* depth: one soft shadow, no inner gloss, no colored halo */
+  /* ---- space: one 8px rhythm, with 4 and 12 for tight work ---- */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+
+  /* ---- depth: two soft layers, no colour halo ---- */
+  --shadow-1:
+    0 1px 2px rgba(22, 24, 34, 0.05),
+    0 10px 26px -20px rgba(22, 24, 34, 0.26);
+  --shadow-2:
+    0 2px 5px rgba(22, 24, 34, 0.05),
+    0 30px 64px -44px rgba(22, 24, 34, 0.4);
   --shadow-demo:
-    0 44px 90px -52px rgba(17, 18, 19, 0.6),
-    0 2px 4px rgba(17, 18, 19, 0.05);
-  --shadow-card: 0 34px 70px -48px rgba(17, 18, 19, 0.42);
+    0 44px 90px -52px rgba(22, 24, 34, 0.46),
+    0 2px 4px rgba(22, 24, 34, 0.05);
+  --shadow-card: 0 34px 70px -48px rgba(22, 24, 34, 0.38);
 
-  /* type */
+  /* ---- type ---- */
   --font-sans: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --measure: 34rem;
+  --tracking-tight: -0.035em;
 
-  /* layout */
-  --wrap: 1240px;
+  /* ---- light behind the glass ---- */
+  --light-a: rgba(255, 164, 102, 0.36);
+  --light-b: rgba(255, 134, 62, 0.24);
+  --light-c: rgba(255, 192, 124, 0.28);
+  --light-d: rgba(255, 112, 142, 0.12);
+  --light-cool: rgba(118, 148, 196, 0.2);
+
+  /* ---- layout ---- */
+  --wrap: 1200px;
   --gutter: clamp(20px, 4vw, 40px);
-  --nav-h: 76px;
-  --section-y: clamp(88px, 9vw, 132px);
+  --nav-h: 72px;
+  --section-y: clamp(80px, 8vw, 116px);
 
-  /* motion */
+  /* ---- motion: one curve, four speeds ---- */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-1: 160ms;
   --dur-2: 240ms;
-  --dur-4: 720ms;
+  --dur-3: 360ms;
+  --dur-4: 640ms;
 
-  /* z */
+  /* ---- z ---- */
   --z-nav: 50;
 }
 
 @media (max-width: 760px) {
   :root {
     --nav-h: 64px;
-    --section-y: 80px;
+    --section-y: 72px;
+    --radius-xl: 24px;
+    --radius-2xl: 26px;
   }
 }

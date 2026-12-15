@@ -9,12 +9,12 @@
 /* ---- recipe ------------------------------------------------------------- */
 
 :root {
-  --g-fill-top: rgba(255, 255, 255, 0.62);
-  --g-fill-mid: rgba(255, 255, 255, 0.18);
-  --g-fill-low: rgba(255, 255, 255, 0.40);
-  --g-rim: rgba(255, 255, 255, 0.55);
-  --g-blur: 18px;
-  --g-sat: 1.6;
+  --g-fill-top: rgba(255, 255, 255, 0.74);
+  --g-fill-mid: rgba(255, 255, 255, 0.26);
+  --g-fill-low: rgba(255, 255, 255, 0.46);
+  --g-rim: rgba(255, 255, 255, 0.72);
+  --g-blur: 24px;
+  --g-sat: 1.85;
   --g-bevel: conic-gradient(
     from 205deg at 50% 50%,
     rgba(255, 255, 255, 1) 0deg,
@@ -27,12 +27,14 @@
     rgba(255, 255, 255, 1) 360deg
   );
   --g-shadow:
-    0 32px 74px -48px rgba(74, 44, 24, 0.5),
-    0 3px 10px -7px rgba(74, 44, 24, 0.16);
+    0 30px 66px -42px rgba(24, 26, 36, 0.42),
+    0 3px 8px -5px rgba(24, 26, 36, 0.16);
   --g-inner:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    inset 0 2px 1px -1px rgba(255, 255, 255, 0.8),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    inset 0 2px 1px -1px rgba(255, 255, 255, 0.85),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -8px 16px -12px rgba(255, 206, 164, 0.35),
+    0 0 0 0.5px rgba(24, 26, 36, 0.1),
     var(--g-shadow);
 
   /* The pointer light. Clear until glass-fx.js adds .glass-lit, then a warm
@@ -98,6 +100,11 @@ liquid-glass-surface {
 .auth-shell > .auth-card,
 .glass-shell > .sheet,
 .glass-shell--window > .plan__window,
+.btn--glass,
+.step,
+.reading__table,
+.permission,
+.app-nav,
 .app-brand,
 .app-tabs,
 .app-dock {
@@ -127,6 +134,11 @@ liquid-glass-surface {
 .auth-shell > .auth-card::before,
 .glass-shell > .sheet::before,
 .glass-shell--window > .plan__window::before,
+.btn--glass::before,
+.step::before,
+.reading__table::before,
+.permission::before,
+.app-nav::before,
 .app-brand::before,
 .app-tabs::before,
 .app-dock::before {
@@ -136,10 +148,11 @@ liquid-glass-surface {
   z-index: -1;
   border-radius: inherit;
   background:
-    radial-gradient(120% 90% at 14% -20%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 56%),
-    radial-gradient(80% 70% at 92% 0%, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 60%),
-    radial-gradient(120% 110% at 50% 118%, rgba(255, 235, 218, 0.55) 0%, rgba(255, 235, 218, 0) 62%),
-    radial-gradient(120% 120% at 50% 50%, rgba(255, 255, 255, 0) 64%, rgba(255, 255, 255, 0.3) 90%, rgba(255, 255, 255, 0.72) 100%),
+    radial-gradient(120% 90% at 14% -20%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0) 56%),
+    radial-gradient(80% 70% at 92% 0%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 60%),
+    radial-gradient(120% 110% at 50% 118%, rgba(255, 232, 212, 0.55) 0%, rgba(255, 232, 212, 0) 62%),
+    linear-gradient(118deg, rgba(255, 255, 255, 0) 32%, rgba(255, 255, 255, 0.32) 43%, rgba(255, 255, 255, 0.06) 50%, rgba(255, 255, 255, 0) 58%),
+    radial-gradient(120% 120% at 50% 50%, rgba(255, 255, 255, 0) 64%, rgba(255, 255, 255, 0.32) 90%, rgba(255, 255, 255, 0.76) 100%),
     var(--g-pointer);
   pointer-events: none;
 }
@@ -156,6 +169,11 @@ liquid-glass-surface {
 .auth-shell > .auth-card::after,
 .glass-shell > .sheet::after,
 .glass-shell--window > .plan__window::after,
+.btn--glass::after,
+.step::after,
+.reading__table::after,
+.permission::after,
+.app-nav::after,
 .app-brand::after,
 .app-tabs::after,
 .app-dock::after {
@@ -198,21 +216,21 @@ liquid-glass-surface {
   max-width: min(var(--wrap), 1080px);
   height: 56px;
   padding-inline: 16px;
-  border: 1px solid rgba(255, 253, 250, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.86);
   border-radius: 999px;
   background:
     linear-gradient(
       155deg,
-      rgba(255, 253, 250, 0.5) 0%,
-      rgba(255, 253, 250, 0.18) 46%,
-      rgba(255, 253, 250, 0.34) 100%
+      rgba(255, 255, 255, 0.56) 0%,
+      rgba(255, 255, 255, 0.24) 46%,
+      rgba(255, 255, 255, 0.4) 100%
     );
-  -webkit-backdrop-filter: blur(22px) saturate(1.7);
-  backdrop-filter: blur(22px) saturate(1.7);
+  -webkit-backdrop-filter: blur(28px) saturate(1.85);
+  backdrop-filter: blur(28px) saturate(1.85);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.4),
-    0 18px 40px -30px rgba(74, 44, 24, 0.55);
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.5),
+    0 18px 40px -28px rgba(24, 26, 36, 0.42);
 }
 
 .nav {
@@ -220,12 +238,12 @@ liquid-glass-surface {
      bar. Keep the bar pinned. */
   position: sticky;
   top: 0;
-  --g-blur: 24px;
-  --g-fill-top: rgba(255, 253, 250, 0.34);
-  --g-fill-mid: rgba(255, 253, 250, 0.08);
-  --g-fill-low: rgba(255, 253, 250, 0.22);
+  --g-blur: 28px;
+  --g-fill-top: rgba(255, 255, 255, 0.42);
+  --g-fill-mid: rgba(255, 255, 255, 0.12);
+  --g-fill-low: rgba(255, 255, 255, 0.26);
   border-width: 0 0 1px;
-  border-color: rgba(255, 255, 255, 0.7);
+  border-color: rgba(255, 255, 255, 0.78);
   border-radius: 0;
 }
 
@@ -244,20 +262,20 @@ liquid-glass-surface {
 /* ---- landing: hero window ----------------------------------------------- */
 
 .demo {
-  --g-blur: 16px;
-  --g-fill-top: rgba(255, 253, 250, 0.42);
-  --g-fill-mid: rgba(255, 253, 250, 0.06);
-  --g-fill-low: rgba(255, 253, 250, 0.26);
+  --g-blur: 22px;
+  --g-fill-top: rgba(255, 255, 255, 0.5);
+  --g-fill-mid: rgba(255, 255, 255, 0.1);
+  --g-fill-low: rgba(255, 255, 255, 0.3);
   padding: 15px;
   border-radius: 32px;
-  border-color: rgba(255, 255, 255, 0.85);
+  border-color: rgba(255, 255, 255, 0.9);
   box-shadow:
     inset 0 1px 0 #ffffff,
-    inset 0 0 0 1px rgba(255, 255, 255, 0.28),
-    inset 0 -1px 1px rgba(255, 255, 255, 0.7),
-    0 0 0 1px rgba(64, 38, 20, 0.1),
-    0 30px 60px -32px rgba(74, 44, 24, 0.32),
-    0 80px 140px -80px rgba(74, 44, 24, 0.4);
+    inset 0 0 0 1px rgba(255, 255, 255, 0.3),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.72),
+    0 0 0 1px rgba(24, 26, 36, 0.1),
+    0 30px 60px -32px rgba(24, 26, 36, 0.26),
+    0 80px 140px -80px rgba(24, 26, 36, 0.32);
 }
 
 .demo__bar {
@@ -274,8 +292,8 @@ liquid-glass-surface {
 
 .demo__screen {
   border-radius: 21px;
-  background: #fffdfa;
-  box-shadow: inset 0 0 0 1px rgba(60, 38, 22, 0.06);
+  background: #fbfbfd;
+  box-shadow: inset 0 0 0 1px rgba(24, 26, 36, 0.06);
 }
 
 /* A slow sheen drifts across the two biggest glass panes, so the material
@@ -304,22 +322,23 @@ liquid-glass-surface {
    Text-heavy, so this pane is a regular material: more opaque, softer blur. */
 
 .glass-shell--window > .plan__window {
-  --g-blur: 26px;
-  border-color: rgba(255, 255, 255, 0.92);
+  --g-blur: 34px;
+  --g-sat: 1.7;
+  border-color: rgba(255, 255, 255, 0.9);
   background:
     linear-gradient(
       158deg,
-      rgba(255, 255, 255, 0.78) 0%,
-      rgba(255, 249, 242, 0.52) 46%,
+      rgba(255, 255, 255, 0.76) 0%,
+      rgba(248, 249, 253, 0.52) 46%,
       rgba(255, 255, 255, 0.66) 100%
     );
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 1),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.3),
-    inset 0 -1px 1px rgba(255, 255, 255, 0.7),
-    0 0 0 1px rgba(64, 38, 20, 0.16),
-    0 26px 50px -26px rgba(74, 44, 24, 0.3),
-    0 70px 130px -70px rgba(74, 44, 24, 0.48);
+    inset 0 0 0 1px rgba(255, 255, 255, 0.34),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.75),
+    0 0 0 1px rgba(24, 26, 36, 0.12),
+    0 28px 54px -26px rgba(24, 26, 36, 0.28),
+    0 70px 130px -70px rgba(24, 26, 36, 0.4);
 }
 
 .glass-shell--window .plan__top {
@@ -331,16 +350,16 @@ liquid-glass-surface {
 
 .app-brand,
 .app-tabs {
-  --g-blur: 14px;
+  --g-blur: 18px;
 }
 
 .app-brand {
-  --g-fill-top: rgba(255, 255, 255, 0.68);
+  --g-fill-top: rgba(255, 255, 255, 0.72);
 }
 
 .app-dock {
-  --g-blur: 24px;
-  --g-fill-top: rgba(255, 255, 255, 0.68);
+  --g-blur: 30px;
+  --g-fill-top: rgba(255, 255, 255, 0.7);
 }
 
 /* ---- app: the tab lens --------------------------------------------------
@@ -363,11 +382,12 @@ liquid-glass-surface {
   transform: translateX(var(--lens-x));
   border-radius: 999px;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 252, 246, 0.82) 100%);
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(250, 251, 254, 0.78) 100%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 1),
-    inset 0 -1px 0 rgba(255, 236, 218, 0.6),
-    0 4px 12px -6px rgba(66, 41, 22, 0.32);
+    inset 0 0 0 1px rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(210, 222, 244, 0.55),
+    0 5px 14px -6px rgba(24, 26, 36, 0.34);
   opacity: 0;
   pointer-events: none;
 }
@@ -407,37 +427,56 @@ liquid-glass-surface {
    opaque enough for a full page of text. */
 
 .glass-shell > .sheet {
-  --g-blur: 30px;
-  --g-sat: 1.2;
-  border-color: rgba(255, 255, 255, 0.66);
+  --g-blur: 38px;
+  --g-sat: 1.7;
+  border-color: rgba(255, 255, 255, 0.8);
   background:
     linear-gradient(
       165deg,
-      rgba(255, 253, 249, 0.86) 0%,
-      rgba(255, 250, 244, 0.74) 52%,
-      rgba(255, 253, 249, 0.82) 100%
+      rgba(255, 255, 255, 0.7) 0%,
+      rgba(247, 249, 253, 0.5) 48%,
+      rgba(255, 255, 255, 0.62) 100%
     );
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 30px 66px -50px rgba(76, 44, 20, 0.55);
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 2px 2px -2px rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -10px 22px -18px rgba(255, 206, 164, 0.45),
+    0 0 0 0.5px rgba(24, 26, 36, 0.1),
+    0 28px 58px -34px rgba(24, 26, 36, 0.36),
+    0 8px 20px -14px rgba(24, 26, 36, 0.16);
+}
+
+/* The app sheet is the largest pane of glass on the screen. Give its top
+   edge a crisp specular streak so the lens edge reads at a glance. */
+.glass-shell > .sheet::before {
+  background:
+    radial-gradient(120% 90% at 14% -18%, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0) 56%),
+    radial-gradient(80% 70% at 92% 0%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 60%),
+    radial-gradient(120% 110% at 50% 118%, rgba(255, 226, 200, 0.42) 0%, rgba(255, 226, 200, 0) 62%),
+    linear-gradient(118deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.36) 42%, rgba(255, 255, 255, 0.07) 50%, rgba(255, 255, 255, 0) 60%),
+    radial-gradient(124% 124% at 50% 50%, rgba(255, 255, 255, 0) 66%, rgba(255, 255, 255, 0.3) 90%, rgba(255, 255, 255, 0.7) 100%),
+    var(--g-pointer);
 }
 
 /* ---- auth: the sheet ---------------------------------------------------- */
 
 .auth-shell > .auth-card {
-  --g-blur: 28px;
-  border-color: rgba(255, 255, 255, 0.75);
+  --g-blur: 32px;
+  --g-sat: 1.8;
+  border-color: rgba(255, 255, 255, 0.82);
   background:
     linear-gradient(
-      160deg,
-      rgba(255, 255, 255, 0.62) 0%,
-      rgba(255, 246, 238, 0.38) 46%,
-      rgba(255, 255, 255, 0.52) 100%
+      158deg,
+      rgba(255, 255, 255, 0.7) 0%,
+      rgba(247, 248, 252, 0.46) 46%,
+      rgba(255, 255, 255, 0.6) 100%
     );
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.98),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.45),
-    0 42px 84px -52px rgba(76, 44, 20, 0.55);
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.55),
+    0 42px 84px -48px rgba(24, 26, 36, 0.46);
 }
 
 /* ---- controls ----------------------------------------------------------- */
@@ -472,43 +511,46 @@ liquid-glass-surface {
 
 .pill,
 .theme-switch {
-  --g-blur: 10px;
-  --g-fill-top: rgba(255, 255, 255, 0.72);
-  --g-fill-mid: rgba(255, 255, 255, 0.34);
-  --g-fill-low: rgba(255, 255, 255, 0.56);
+  --g-blur: 16px;
+  --g-sat: 1.8;
+  --g-fill-top: rgba(255, 255, 255, 0.76);
+  --g-fill-mid: rgba(255, 255, 255, 0.38);
+  --g-fill-low: rgba(255, 255, 255, 0.58);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.98),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.5),
-    0 10px 24px -18px rgba(66, 41, 22, 0.55);
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.55),
+    0 1px 2px rgba(24, 26, 36, 0.05),
+    0 10px 24px -16px rgba(24, 26, 36, 0.45);
 }
 
 .pill:hover {
   background:
     linear-gradient(
       155deg,
-      rgba(255, 255, 255, 0.88) 0%,
-      rgba(255, 255, 255, 0.48) 44%,
-      rgba(255, 255, 255, 0.7) 100%
+      rgba(255, 255, 255, 0.9) 0%,
+      rgba(255, 255, 255, 0.5) 44%,
+      rgba(255, 255, 255, 0.72) 100%
     );
 }
 
 .auth-social__btn {
-  --g-blur: 8px;
-  --g-fill-top: rgba(255, 255, 255, 0.72);
-  --g-fill-mid: rgba(255, 255, 255, 0.36);
+  --g-blur: 12px;
+  --g-sat: 1.8;
+  --g-fill-top: rgba(255, 255, 255, 0.76);
+  --g-fill-mid: rgba(255, 255, 255, 0.38);
   --g-fill-low: rgba(255, 255, 255, 0.58);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 8px 20px -16px rgba(66, 41, 22, 0.5);
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 8px 20px -14px rgba(24, 26, 36, 0.42);
 }
 
 .auth-social__btn:hover {
   background:
     linear-gradient(
       155deg,
-      rgba(255, 255, 255, 0.9) 0%,
-      rgba(255, 255, 255, 0.5) 44%,
-      rgba(255, 255, 255, 0.72) 100%
+      rgba(255, 255, 255, 0.92) 0%,
+      rgba(255, 255, 255, 0.52) 44%,
+      rgba(255, 255, 255, 0.74) 100%
     );
 }
 
@@ -582,11 +624,11 @@ liquid-glass-surface {
 
 .app-page {
   background:
-    radial-gradient(680px 560px at 6% 6%, rgba(255, 130, 70, 0.42) 0%, rgba(255, 130, 70, 0) 70%),
-    radial-gradient(620px 540px at 96% 2%, rgba(255, 178, 110, 0.4) 0%, rgba(255, 178, 110, 0) 70%),
-    radial-gradient(640px 540px at 90% 72%, rgba(255, 96, 132, 0.2) 0%, rgba(255, 96, 132, 0) 72%),
-    radial-gradient(580px 500px at 4% 90%, rgba(255, 190, 130, 0.34) 0%, rgba(255, 190, 130, 0) 72%),
-    linear-gradient(180deg, #f9efe6 0%, #fdf8f2 52%, #ffffff 100%);
+    radial-gradient(58% 46% at 10% 0%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 70%),
+    radial-gradient(44% 40% at 96% 6%, rgba(255, 170, 112, 0.22) 0%, rgba(255, 170, 112, 0) 72%),
+    radial-gradient(46% 42% at 90% 92%, rgba(255, 120, 146, 0.1) 0%, rgba(255, 120, 146, 0) 74%),
+    radial-gradient(48% 44% at 4% 96%, rgba(120, 150, 196, 0.16) 0%, rgba(120, 150, 196, 0) 74%),
+    linear-gradient(180deg, #eeeef1 0%, #e7e8eb 48%, #dfe1e6 100%);
   background-attachment: fixed;
 }
 
@@ -611,23 +653,23 @@ body.auth-page::before {
 
 .auth-page {
   background:
-    radial-gradient(660px 560px at 6% 4%, rgba(255, 128, 68, 0.42) 0%, rgba(255, 128, 68, 0) 70%),
-    radial-gradient(600px 540px at 96% 0%, rgba(255, 176, 108, 0.4) 0%, rgba(255, 176, 108, 0) 70%),
-    radial-gradient(620px 540px at 92% 82%, rgba(255, 96, 132, 0.2) 0%, rgba(255, 96, 132, 0) 72%),
-    radial-gradient(540px 480px at 2% 92%, rgba(255, 196, 138, 0.32) 0%, rgba(255, 196, 138, 0) 72%),
-    linear-gradient(180deg, #f9efe7 0%, #fdf8f2 54%, #ffffff 100%);
+    radial-gradient(660px 560px at 6% 4%, rgba(255, 160, 96, 0.34) 0%, rgba(255, 160, 96, 0) 70%),
+    radial-gradient(600px 540px at 96% 0%, rgba(255, 190, 128, 0.28) 0%, rgba(255, 190, 128, 0) 70%),
+    radial-gradient(620px 540px at 92% 82%, rgba(118, 150, 204, 0.2) 0%, rgba(118, 150, 204, 0) 72%),
+    radial-gradient(540px 480px at 2% 92%, rgba(255, 150, 170, 0.14) 0%, rgba(255, 150, 170, 0) 72%),
+    linear-gradient(180deg, #eeeef1 0%, #e7e8eb 54%, #e0e2e7 100%);
   background-attachment: fixed;
 }
 
 .section.plan {
   background:
-    radial-gradient(circle 240px at 74% 16%, rgba(255, 124, 44, 0.62) 0%, rgba(255, 124, 44, 0) 68%),
-    radial-gradient(circle 190px at 97% 58%, rgba(255, 198, 92, 0.72) 0%, rgba(255, 198, 92, 0) 68%),
-    radial-gradient(circle 150px at 63% 74%, rgba(255, 96, 128, 0.36) 0%, rgba(255, 96, 128, 0) 70%),
-    radial-gradient(620px 520px at 74% 14%, rgba(255, 132, 58, 0.5) 0%, rgba(255, 132, 58, 0) 70%),
-    radial-gradient(560px 480px at 100% 74%, rgba(255, 176, 88, 0.44) 0%, rgba(255, 176, 88, 0) 72%),
-    radial-gradient(520px 460px at 2% 92%, rgba(255, 148, 118, 0.3) 0%, rgba(255, 148, 118, 0) 72%),
-    linear-gradient(180deg, #fdf8f2 0%, #f9efe4 58%, #fdf9f3 100%);
+    radial-gradient(circle 240px at 74% 16%, rgba(255, 124, 44, 0.4) 0%, rgba(255, 124, 44, 0) 68%),
+    radial-gradient(circle 190px at 97% 58%, rgba(255, 198, 92, 0.46) 0%, rgba(255, 198, 92, 0) 68%),
+    radial-gradient(circle 150px at 63% 74%, rgba(255, 96, 128, 0.24) 0%, rgba(255, 96, 128, 0) 70%),
+    radial-gradient(620px 520px at 74% 14%, rgba(255, 132, 58, 0.34) 0%, rgba(255, 132, 58, 0) 70%),
+    radial-gradient(560px 480px at 100% 74%, rgba(255, 176, 88, 0.3) 0%, rgba(255, 176, 88, 0) 72%),
+    radial-gradient(520px 460px at 2% 92%, rgba(118, 150, 204, 0.2) 0%, rgba(118, 150, 204, 0) 72%),
+    linear-gradient(180deg, #e9eaee 0%, #e2e3e8 58%, #e6e7eb 100%);
 }
 
 /* The hero sits in warm light, so the glass nav and window have something
@@ -799,27 +841,27 @@ body.auth-page::before {
      extra layers, the drift and the long shadows. */
 
   :root {
-    --g-blur: 13px;
-    --g-shadow: 0 18px 40px -34px rgba(74, 44, 24, 0.45);
+    --g-blur: 16px;
+    --g-shadow: 0 18px 40px -34px rgba(24, 26, 36, 0.4);
   }
 
   .nav {
-    --g-blur: 16px;
+    --g-blur: 20px;
   }
 
   .nav.is-condensed .nav__inner {
-    -webkit-backdrop-filter: blur(16px) saturate(1.5);
-    backdrop-filter: blur(16px) saturate(1.5);
+    -webkit-backdrop-filter: blur(20px) saturate(1.7);
+    backdrop-filter: blur(20px) saturate(1.7);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.95),
-      0 12px 26px -22px rgba(74, 44, 24, 0.5);
+      0 12px 26px -22px rgba(24, 26, 36, 0.38);
   }
 
   .demo,
   .glass-shell--window > .plan__window,
   .auth-shell > .auth-card,
   .glass-shell > .sheet {
-    --g-blur: 16px;
+    --g-blur: 20px;
   }
 
   /* One flat reflection instead of the full sheen stack. */
@@ -846,6 +888,107 @@ body.auth-page::before {
   .app-dock {
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.9),
-      0 18px 40px -34px rgba(74, 44, 24, 0.45);
+      0 18px 40px -34px rgba(24, 26, 36, 0.38);
   }
+}
+
+/* ---- the new surfaces ------------------------------------------------
+   Cards, the reading table and the dark permissions window use the same
+   recipe at a different weight: chrome stays clear, content stays soft. */
+
+.btn--glass {
+  --g-blur: 16px;
+  --g-sat: 1.8;
+  --g-fill-top: rgba(255, 255, 255, 0.82);
+  --g-fill-mid: rgba(255, 255, 255, 0.44);
+  --g-fill-low: rgba(255, 255, 255, 0.64);
+  border-color: rgba(255, 255, 255, 0.94);
+  color: var(--ink);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.55),
+    0 1px 2px rgba(24, 26, 36, 0.05),
+    0 12px 26px -18px rgba(24, 26, 36, 0.4);
+}
+
+.btn--glass:hover {
+  --g-fill-top: rgba(255, 255, 255, 0.94);
+  --g-fill-mid: rgba(255, 255, 255, 0.56);
+  --g-fill-low: rgba(255, 255, 255, 0.76);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 -1px 0 rgba(255, 255, 255, 0.62),
+    0 1px 2px rgba(24, 26, 36, 0.04),
+    0 18px 34px -20px rgba(24, 26, 36, 0.38);
+}
+
+.step,
+.reading__table {
+  --g-blur: 28px;
+  --g-sat: 1.8;
+  --g-fill-top: rgba(255, 255, 255, 0.68);
+  --g-fill-mid: rgba(255, 255, 255, 0.3);
+  --g-fill-low: rgba(255, 255, 255, 0.46);
+  border-color: rgba(255, 255, 255, 0.86);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    inset 0 2px 1px -1px rgba(255, 255, 255, 0.8),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.55),
+    0 0 0 0.5px rgba(24, 26, 36, 0.08),
+    0 20px 44px -30px rgba(24, 26, 36, 0.38);
+}
+
+.step:hover,
+.step:focus-within {
+  --g-fill-top: rgba(255, 255, 255, 0.82);
+  --g-fill-mid: rgba(255, 255, 255, 0.44);
+  --g-fill-low: rgba(255, 255, 255, 0.62);
+  border-color: rgba(255, 255, 255, 0.96);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 2px 1px -1px rgba(255, 255, 255, 0.85),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.6),
+    0 0 0 0.5px rgba(24, 26, 36, 0.07),
+    0 26px 50px -30px rgba(24, 26, 36, 0.42);
+}
+
+/* The app masthead is one bar of chrome, so it takes the clearest weight. */
+.app-nav {
+  --g-blur: 30px;
+  --g-sat: 1.85;
+  --g-fill-top: rgba(255, 255, 255, 0.68);
+  --g-fill-mid: rgba(255, 255, 255, 0.32);
+  --g-fill-low: rgba(255, 255, 255, 0.52);
+  border-color: rgba(255, 255, 255, 0.9);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 2px 1px -1px rgba(255, 255, 255, 0.85),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.6),
+    0 0 0 0.5px rgba(24, 26, 36, 0.1),
+    0 18px 36px -24px rgba(24, 26, 36, 0.42);
+}
+
+/* One dark pane on the landing page. */
+.permission {
+  --g-blur: 24px;
+  --g-sat: 1.2;
+  border-color: rgba(255, 255, 255, 0.16);
+  background:
+    linear-gradient(
+      165deg,
+      rgba(42, 45, 54, 0.94) 0%,
+      rgba(22, 24, 29, 0.92) 54%,
+      rgba(36, 39, 47, 0.94) 100%
+    );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.4),
+    0 30px 66px -40px rgba(16, 18, 24, 0.7);
+}
+
+.permission::before {
+  background:
+    radial-gradient(120% 90% at 12% -20%, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 58%),
+    radial-gradient(90% 70% at 96% 4%, rgba(255, 214, 176, 0.1) 0%, rgba(255, 214, 176, 0) 62%),
+    var(--g-pointer);
 }
