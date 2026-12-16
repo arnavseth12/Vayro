@@ -18,6 +18,7 @@
     { title: 'What it reads', kind: 'Section', url: 'index.html#reading' },
     { title: 'Privacy at Blumi', kind: 'Section', url: 'index.html#privacy' },
     { title: 'Numbers', kind: 'Page', url: 'numbers.html' },
+    { title: 'Rewards', kind: 'Page', url: 'rewards.html' },
     { title: 'Sign in', kind: 'Page', url: 'signin.html' },
     { title: 'Create an account', kind: 'Page', url: 'signin.html?mode=signup' },
     { title: 'Privacy policy', kind: 'Legal', url: 'privacy.html' },

@@ -71,11 +71,11 @@
   --tracking-tight: -0.035em;
 
   /* ---- light behind the glass ---- */
-  --light-a: rgba(255, 164, 102, 0.36);
-  --light-b: rgba(255, 134, 62, 0.24);
-  --light-c: rgba(255, 192, 124, 0.28);
-  --light-d: rgba(255, 112, 142, 0.12);
-  --light-cool: rgba(118, 148, 196, 0.2);
+  --light-a: rgba(255, 164, 102, 0.3);
+  --light-b: rgba(255, 134, 62, 0.18);
+  --light-c: rgba(255, 192, 124, 0.22);
+  --light-d: rgba(255, 112, 142, 0.08);
+  --light-cool: rgba(118, 148, 196, 0.24);
 
   /* ---- layout ---- */
   --wrap: 1200px;

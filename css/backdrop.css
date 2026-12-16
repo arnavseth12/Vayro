@@ -1,0 +1,51 @@
+/* ==========================================================================
+   Blumi — one seamless sky behind the landing page
+   The light is fixed to the viewport, so it never starts or ends at a section
+   edge. Sections no longer paint their own gradient or band. No seam.
+   ========================================================================== */
+
+body#top {
+  background: transparent;
+}
+
+/* The fixed light layer. Sits behind every section on the landing page. */
+body#top::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(46% 42% at 6% 6%, var(--light-b), transparent 70%),
+    radial-gradient(38% 40% at 94% 0%, var(--light-c), transparent 72%),
+    radial-gradient(56% 46% at 50% 46%, var(--light-cool), transparent 74%),
+    radial-gradient(40% 38% at 90% 82%, var(--light-d), transparent 74%),
+    radial-gradient(36% 36% at 4% 96%, var(--light-a), transparent 74%);
+}
+
+[data-theme="dark"] body#top::before {
+  background:
+    radial-gradient(60% 38% at 50% -4%, rgba(255, 140, 80, 0.26) 0%, rgba(255, 140, 80, 0) 70%),
+    radial-gradient(42% 40% at 12% 24%, rgba(255, 122, 70, 0.16) 0%, rgba(255, 122, 70, 0) 72%),
+    radial-gradient(44% 42% at 90% 12%, rgba(122, 152, 204, 0.2) 0%, rgba(122, 152, 204, 0) 72%),
+    radial-gradient(42% 38% at 72% 58%, rgba(176, 96, 136, 0.12) 0%, rgba(176, 96, 136, 0) 74%),
+    radial-gradient(44% 40% at 8% 86%, rgba(255, 176, 126, 0.1) 0%, rgba(255, 176, 126, 0) 74%),
+    radial-gradient(48% 40% at 94% 92%, rgba(118, 150, 204, 0.14) 0%, rgba(118, 150, 204, 0) 74%),
+    linear-gradient(180deg, #24262c 0%, #1d1f24 52%, #1e2025 100%);
+}
+
+/* Sections on the landing page paint nothing of their own. The sky does it. */
+body#top .hero::before,
+body#top .section.steps::before,
+body#top .section.plan,
+body#top .section.reading::before,
+body#top .section.privacy::before,
+body#top .access::before {
+  background: none;
+}
+
+/* No hairline dividers across the page. One continuous surface. */
+body#top .access,
+body#top .footer {
+  border-top-color: transparent;
+}

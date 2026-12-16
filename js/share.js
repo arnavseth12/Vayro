@@ -567,12 +567,14 @@ function buildShareDialog() {
     status.textContent = ok ? 'Link copied.' : 'Could not copy. Select the link and copy it yourself.';
     copyLinkLabel.textContent = ok ? 'Copied' : 'Try again';
     window.setTimeout(() => { copyLinkLabel.textContent = 'Copy link'; }, 2200);
+    if (ok) window.BlumiRewards?.quest('share');
   });
 
   copyAsText.addEventListener('click', async () => {
     if (!state.plan) return;
     const ok = await copyText(plainText(state.plan, state.url));
     status.textContent = ok ? 'Copied as text, with the link at the end.' : 'Could not copy. Select the link and copy it yourself.';
+    if (ok) window.BlumiRewards?.quest('share');
   });
 
   dialog.addEventListener('click', (event) => {

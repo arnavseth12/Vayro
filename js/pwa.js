@@ -87,6 +87,9 @@
     window.matchMedia('(display-mode: minimal-ui)').matches ||
     window.navigator.standalone === true;
 
+  /* Opening Blumi as an installed app is the Install quest. It pays once. */
+  if (isInstalled()) window.BlumiRewards?.quest('install');
+
   let deferredPrompt = null;
   let installButton = null;
 
@@ -136,6 +139,7 @@
     write(INSTALL_KEY, 'accepted');
     deferredPrompt = null;
     hideInstall();
+    window.BlumiRewards?.quest('install');
   });
 
   window.matchMedia('(display-mode: standalone)').addEventListener?.('change', (event) => {
