@@ -3,6 +3,7 @@
    ========================================================================== */
 
 export function initReveal() {
+  // The hero animates with CSS alone; only sections below it wait for scroll.
   const items = Array.from(document.querySelectorAll('[data-reveal]'));
   if (!items.length) return;
 
@@ -22,5 +23,10 @@ export function initReveal() {
     rootMargin: '0px 0px -6% 0px',
   });
 
-  items.forEach((item) => observer.observe(item));
+  // Anything already on screen stays visible; the rest hides until scrolled to.
+  items.forEach((item) => {
+    if (item.getBoundingClientRect().top < innerHeight) item.classList.add('is-in');
+    else observer.observe(item);
+  });
+  document.documentElement.classList.add('reveal-on');
 }

@@ -18,7 +18,7 @@
   pointer-events: auto;
 }
 
-/* App: above the dock on a phone, bottom-left on a wide screen. */
+/* App: above the dock on a phone, bottom-right on a wide screen. */
 .pwa-stack--app {
   left: 16px;
   bottom: calc(92px + env(safe-area-inset-bottom));
@@ -26,7 +26,10 @@
 
 @media (min-width: 761px) {
   .pwa-stack--app {
+    left: auto;
+    right: 20px;
     bottom: 20px;
+    align-items: flex-end;
   }
 }
 

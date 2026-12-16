@@ -259,7 +259,7 @@ main[tabindex="-1"]:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html.js [data-reveal] {
+  html.reveal-on [data-reveal] {
     transition: none !important;
   }
 }

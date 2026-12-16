@@ -117,7 +117,7 @@ html:has(.app-page)[data-theme="dark"] {
 
 .demo__bar {
   position: relative;
-  padding: 20px 24px 44px !important;
+  padding: 16px 24px 28px !important;
   background: var(--dawn) !important;
   color: var(--ink) !important;
 }
@@ -127,11 +127,10 @@ html:has(.app-page)[data-theme="dark"] {
   position: absolute;
   left: 24px;
   right: 24px;
-  bottom: 22px;
-  height: 2px;
-  border-radius: 1px;
-  background: var(--ink);
-  opacity: 0.85;
+  bottom: 14px;
+  height: 1px;
+  background: var(--sun);
+  opacity: 0.45;
 }
 
 .demo__meta {
@@ -149,7 +148,7 @@ html:has(.app-page)[data-theme="dark"] {
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     align-items: center;
     gap: 48px;
-    max-width: calc(var(--wrap) + 160px);
+    max-width: var(--wrap);
     margin-inline: auto;
     padding-inline: var(--gutter);
     padding-bottom: var(--section-y);
@@ -230,16 +229,51 @@ html:has(.app-page)[data-theme="dark"] {
   outline-offset: 2px;
 }
 
+/* Each swatch is a tiny Blumi: the mark over two plan lines. */
 .theme-pick__swatch {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 8px;
   height: 120px;
   border-radius: 10px;
   border: 1px solid #e4e0d8;
-  background: #f5f3ef;
+  background: #ffffff;
+  color: #1b1a17;
+}
+
+.theme-pick__swatch svg {
+  width: 40px;
+  height: 40px;
+}
+
+.theme-pick__swatch .blumi__sun {
+  fill: #e8742e;
+}
+
+.theme-pick__swatch i {
+  width: 56%;
+  height: 6px;
+  border-radius: 3px;
+  background: #e4e0d8;
+}
+
+.theme-pick__swatch i + i {
+  width: 38%;
 }
 
 .theme-pick__swatch--night {
   border-color: #2c2c2f;
-  background: #17171a;
+  background: #1d1d1f;
+  color: #f2efe9;
+}
+
+.theme-pick__swatch--night .blumi__sun {
+  fill: #f0863f;
+}
+
+.theme-pick__swatch--night i {
+  background: #3a3a3e;
 }
 
 .theme-pick__row {
@@ -389,7 +423,9 @@ select:focus-visible {
 }
 
 @media (min-width: 1100px) {
+  /* The sidebar runs edge to edge; the main column carries its own padding. */
   body.app-page {
+    padding: 0;
     display: grid;
     grid-template-columns: 248px minmax(0, 1fr);
     align-items: start;
@@ -475,4 +511,65 @@ select:focus-visible {
   background:
     var(--dawn) top / 100% 160px no-repeat,
     var(--white);
+}
+
+/* ---- figures: times in mono, so columns align and the colon stays tight -- */
+
+:root {
+  --font-mono: "Cascadia Mono", Consolas, ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+time,
+.tl__time {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  letter-spacing: 0;
+}
+
+/* Schibsted Grotesk's tabular figures set the colon and comma digit-wide
+   ("12 : 04", "2 , 000"). Text uses proportional figures; times use mono. */
+body,
+body * {
+  font-variant-numeric: normal !important;
+}
+
+/* ---- the plan timeline: straight row dividers ---------------------------- */
+
+.tl,
+.plan__row {
+  border-radius: 0;
+}
+
+.tl:hover {
+  background: var(--paper);
+}
+
+/* ---- sign in: one clear Google button ------------------------------------ */
+
+.auth-social {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+.auth-social__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  color: var(--ink) !important;
+  font-size: 15px !important;
+}
+
+.auth-social__btn[hidden] {
+  display: none;
+}
+
+.auth-social__g {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.auth-consent {
+  margin-top: 16px;
 }

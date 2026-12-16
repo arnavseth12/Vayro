@@ -290,7 +290,10 @@
       return;
     }
 
-    window.setTimeout(askCard, 1600);
+    /* Ask only inside the app, never a first-time visitor on the landing page. */
+    /* One prompt at a time: while the cookie notice is up, ask on a later visit. */
+    const consented = read('blumi-cookie-consent-v1');
+    if (document.body.classList.contains('app-page') && consented) window.setTimeout(askCard, 1600);
   }
 
   if (document.readyState === 'loading') {

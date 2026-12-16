@@ -106,7 +106,7 @@ function renderShop() {
         <strong>${esc(item.name)}</strong>
         <span>${esc(item.what)}</span>
       </span>
-      <span class="rw-shop__meta">${esc(item.tag)} · ${esc(levelFor(item.xp))}, ${item.xp.toLocaleString('en-US')} XP</span>
+      <span class="rw-shop__meta">${esc(item.tag)} · ${item.xp.toLocaleString('en-US')} XP</span>
       <span class="rw-shop__action">${action}</span>
     </li>`;
   }).join('');

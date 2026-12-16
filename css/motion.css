@@ -3,18 +3,18 @@
    One entrance, one plan replay. No loops on the page itself.
    ========================================================================== */
 
-html.js [data-reveal] {
-  opacity: 0;
-  transform: translateY(14px);
+/* Hidden only once reveal.js runs (html.reveal-on), so a failed script
+   never leaves a section blank. The hero never waits on script at all. */
+html.reveal-on [data-reveal] {
   transition:
     opacity var(--dur-4) var(--ease),
     transform var(--dur-4) var(--ease);
   transition-delay: var(--delay, 0ms);
 }
 
-html.js [data-reveal].is-in {
-  opacity: 1;
-  transform: none;
+html.reveal-on [data-reveal]:not(.is-in) {
+  opacity: 0;
+  transform: translateY(14px);
 }
 
 /* the detailed plan writes itself in once, then can be replayed */
@@ -40,7 +40,9 @@ html.js .timeline.is-live .tl {
     scroll-behavior: auto;
   }
 
-  html.js [data-reveal] {
+  html.reveal-on [data-reveal],
+  .hero [data-reveal] {
+    animation: none !important;
     opacity: 1;
     transform: none;
     transition: none;
@@ -61,5 +63,18 @@ html.js .timeline.is-live .tl {
   .blumi__eye,
   .nav__sheet {
     transition: none !important;
+  }
+}
+
+/* The first screen rises in on its own, with CSS only. */
+.hero [data-reveal] {
+  animation: rise var(--dur-4) var(--ease) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
   }
 }
