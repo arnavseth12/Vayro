@@ -1,20 +1,20 @@
 /* ==========================================================================
    Blumi — tokens
-   Warm paper, black ink, one ember. Glass is the material for floating
-   chrome and for three focal surfaces. Everything else is type on paper.
+   Sunrise: warm paper, ink, one sunrise accent. Quiet chrome; the dawn
+   colours live only in the plan card and the streak.
    ========================================================================== */
 
 :root {
   /* ---- surfaces: a calm neutral gray desk, white cards ---- */
   --white: #ffffff;
-  --paper: #ebebef;
-  --paper-2: #e2e3e8;
-  --dark: #17181c;
+  --paper: #f5f3ef;
+  --paper-2: #edeae4;
+  --dark: #1b1a17;
 
   /* ---- ink ---- */
-  --ink: #131418;
-  --ink-2: #45464d;
-  --ink-3: #595a61;
+  --ink: #1b1a17;
+  --ink-2: #57534b;
+  --ink-3: #6e695f;
 
   /* ---- dark surfaces ---- */
   --dark-ink: #f3f2ef;
@@ -23,24 +23,26 @@
   --dark-line: #2f3138;
 
   /* ---- lines ---- */
-  --line: #d9dae0;
-  --line-strong: #c3c5ce;
-  --line-soft: rgba(26, 28, 38, 0.08);
+  --line: #e4e0d8;
+  --line-strong: #d3cec4;
+  --line-soft: rgba(27, 26, 23, 0.08);
 
   /* ---- one accent: ember. Light tint only on the dark surface. ---- */
-  --accent: #9c3c06;
-  --accent-2: #d9560b;
-  --accent-light: #f0a37a;
-  --accent-soft: rgba(217, 86, 11, 0.12);
-  --accent-ring: rgba(217, 86, 11, 0.3);
+  --accent: #c2410c;
+  --accent-2: #c2410c;
+  --accent-light: #f0863f;
+  --sun: #e8742e;
+  --dawn: linear-gradient(180deg, #fbe3cf 0%, #fdf1e6 70%, rgba(255, 255, 255, 0) 100%);
+  --accent-soft: rgba(194, 65, 12, 0.1);
+  --accent-ring: rgba(194, 65, 12, 0.35);
 
   /* ---- shape ---- */
-  --radius-sm: 10px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --radius-xl: 28px;
-  --radius-2xl: 34px;
-  --pill: 999px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 20px;
+  --pill: 10px;
 
   /* ---- space: one 8px rhythm, with 4 and 12 for tight work ---- */
   --s-1: 4px;
@@ -71,11 +73,11 @@
   --tracking-tight: -0.035em;
 
   /* ---- light behind the glass ---- */
-  --light-a: rgba(255, 164, 102, 0.3);
-  --light-b: rgba(255, 134, 62, 0.18);
-  --light-c: rgba(255, 192, 124, 0.22);
-  --light-d: rgba(255, 112, 142, 0.08);
-  --light-cool: rgba(118, 148, 196, 0.24);
+  --light-a: transparent;
+  --light-b: transparent;
+  --light-c: transparent;
+  --light-d: transparent;
+  --light-cool: transparent;
 
   /* ---- layout ---- */
   --wrap: 1200px;
@@ -98,7 +100,7 @@
   :root {
     --nav-h: 64px;
     --section-y: 72px;
-    --radius-xl: 24px;
-    --radius-2xl: 26px;
+    --radius-xl: 16px;
+    --radius-2xl: 16px;
   }
 }

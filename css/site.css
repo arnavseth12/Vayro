@@ -295,7 +295,7 @@ img {
   min-height: 42px;
   padding: 0 16px;
   border: 1px solid var(--line-strong);
-  border-radius: 999px;
+  border-radius: var(--pill);
   background: var(--white);
   box-shadow: 0 12px 28px -20px rgba(0, 0, 0, 0.55);
   color: var(--ink);
@@ -371,7 +371,7 @@ img {
   min-height: 38px;
   padding: 0 12px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--pill);
   background: var(--white);
   color: var(--ink-2);
   font-size: 13px;
@@ -488,7 +488,7 @@ img {
   min-height: 36px;
   padding: 0 12px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--pill);
   color: var(--ink-2);
   font-size: 12px;
 }
@@ -564,10 +564,8 @@ img {
 
 .welcome-kicker {
   color: var(--ok);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .welcome-title {
@@ -692,8 +690,6 @@ img {
   color: var(--ink-3);
   font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
 }
 
 .nf-title {

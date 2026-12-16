@@ -132,7 +132,7 @@ function render() {
     const weekday = new Date(n * 86400000).toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' });
     week.push(
       `<li class="rw-day${done ? ' is-on' : ''}${i === 0 ? ' is-today' : ''}" title="${iso}">` +
-      `<span class="rw-day__dot" aria-hidden="true">${done ? '✓' : ''}</span>` +
+      `<span class="rw-day__dot" aria-hidden="true"></span>` +
       `<span class="rw-day__label">${weekday.slice(0, 1)}</span></li>`
     );
   }

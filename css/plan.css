@@ -43,10 +43,8 @@
 
 .plan__note-label {
   color: var(--accent);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 
 .plan__note p:last-child {
@@ -280,10 +278,8 @@
   border-radius: var(--pill);
   background: var(--accent-soft);
   color: var(--accent);
-  font-size: 10.5px;
+  font-size: 13px;
   font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   vertical-align: 1px;
 }
 

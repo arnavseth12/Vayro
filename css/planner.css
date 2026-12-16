@@ -3,13 +3,13 @@
    the small app-page fixes. Neutral gray desk, black ink, one ember. */
 
 :root {
-  --paper: #ebebef;
-  --now: #d9560b;
+  --paper: #f5f3ef;
+  --now: #c2410c;
 }
 
 :root[data-theme="dark"] {
-  --paper: #1b1c20;
-  --now: #ff8a47;
+  --paper: #141414;
+  --now: #f0863f;
 }
 
 /* Plain paper behind everything. The bands above it carry the light. */

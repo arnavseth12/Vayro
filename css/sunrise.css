@@ -1,0 +1,441 @@
+/* ==========================================================================
+   Blumi — sunrise layer
+   Loaded last on every page. The glass becomes paper: solid surfaces, one
+   hairline, no blur, no sheen, no light washes. Dawn colours live only in
+   the plan card (.demo__bar, .sheet head) and the streak suns.
+   shortcut: overrides glass.css/theme.css with !important instead of
+   deleting their glass rules; fold them in when those files are next rewritten.
+   ========================================================================== */
+
+:root {
+  --g-fill-top: var(--white);
+  --g-fill-mid: var(--white);
+  --g-fill-low: var(--white);
+  --g-rim: var(--line);
+  --g-blur: 0px;
+  --g-bevel: linear-gradient(transparent, transparent);
+  --g-shadow: none;
+  --g-inner: 0 0 0 1px var(--line);
+  --g-pointer-lit: none;
+  --shadow-demo: 0 24px 48px -32px rgba(27, 26, 23, 0.25);
+  --shadow-card: 0 24px 48px -32px rgba(27, 26, 23, 0.2);
+}
+
+*,
+*::before,
+*::after {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* ---- paper surfaces instead of glass ------------------------------------ */
+
+.nav__sheet,
+.nav__burger,
+.demo,
+.theme-switch,
+.pill,
+.btn--glass,
+.auth-social__btn,
+.auth-shell > .auth-card,
+.glass-shell > .sheet,
+.glass-shell--window > .plan__window,
+.app-brand,
+.app-tabs,
+.app-dock,
+.hero__apps li,
+.today__aside,
+.step,
+.reading__table,
+.app-nav {
+  background: var(--white) !important;
+  border-color: var(--line) !important;
+  box-shadow: none !important;
+}
+
+.nav::before,
+.nav::after,
+.nav.is-condensed::after,
+.nav__sheet::before,
+.nav__sheet::after,
+.demo::before,
+.demo::after,
+.auth-shell > .auth-card::before,
+.auth-shell > .auth-card::after,
+.glass-shell > .sheet::before,
+.glass-shell > .sheet::after,
+.glass-shell--window > .plan__window::before,
+.glass-shell--window > .plan__window::after,
+.app-brand::after,
+.app-tabs::after,
+.app-dock::before,
+.app-dock::after,
+.pill::before,
+.pill::after,
+.theme-switch::after,
+.glass-lit::before,
+.tab-lens,
+.eyebrow__dot,
+.btn--glass::before,
+.btn--glass::after,
+.step::before,
+.step::after,
+.reading__table::before,
+.reading__table::after,
+.app-nav::before,
+.app-nav::after {
+  display: none !important;
+}
+
+/* The one dark pane on the landing page stays dark, but flat. */
+.permission {
+  background: #1d1d1f !important;
+  border-color: #2c2c2f !important;
+  box-shadow: none !important;
+}
+
+.permission::before,
+.permission::after {
+  display: none !important;
+}
+
+/* Cards do not lift on hover; the border darkens instead. */
+.step:hover,
+.step:focus-within {
+  transform: none !important;
+  border-color: var(--line-strong) !important;
+}
+
+/* The primary dark pill is ink on paper, not glass. */
+.pill--dark,
+.pill--dark:hover {
+  background: var(--ink) !important;
+  border-color: var(--ink) !important;
+  color: var(--paper) !important;
+}
+
+/* The nav is a full-width paper band with one hairline. */
+.nav {
+  background: var(--paper) !important;
+  border-bottom: 1px solid var(--line);
+}
+
+.nav__inner {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.nav.is-condensed .nav__inner {
+  background: var(--paper) !important;
+  border-color: var(--line) !important;
+}
+
+/* ---- one quiet ground, no washes ---------------------------------------- */
+
+body,
+body#top,
+.app-page,
+body.auth-page,
+html:has(.app-page)[data-theme="dark"] {
+  background: var(--paper) !important;
+}
+
+body#top::before,
+body.auth-page::before,
+.hero::before,
+.section.plan::before {
+  display: none !important;
+}
+
+.section.plan {
+  background: none !important;
+}
+
+/* ---- logo: the sun on a horizon ----------------------------------------- */
+
+.brand__tile,
+.brand__tile--small,
+.app-brand__mark,
+.rw-brand__mark,
+[data-theme="dark"] .app-brand__mark {
+  background: none !important;
+  box-shadow: none !important;
+}
+
+.blumi {
+  display: inline-block;
+  width: var(--size, 24px);
+  height: var(--size, 24px);
+  color: var(--ink);
+  line-height: 0;
+  flex: none;
+}
+
+.blumi svg {
+  width: 100%;
+  height: 100%;
+}
+
+.blumi .blumi__sun {
+  fill: var(--sun, #e8742e);
+}
+
+[data-theme="dark"] .blumi .blumi__sun {
+  fill: #f0863f;
+}
+
+/* ---- buttons: control radius, accent primary ---------------------------- */
+
+.btn,
+.pill,
+.auth-social__btn {
+  border-radius: var(--radius-sm) !important;
+}
+
+.btn--primary {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+.btn--primary:hover {
+  background: #9a3409 !important;
+}
+
+[data-theme="dark"] .btn--primary {
+  background: var(--ink) !important;
+  border-color: var(--ink) !important;
+  color: var(--paper) !important;
+}
+
+/* ---- landing hero: text left, the plan right ---------------------------- */
+
+.hero__title {
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.demo {
+  padding: 0 !important;
+  overflow: hidden;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--radius-xl) !important;
+  box-shadow: var(--shadow-demo) !important;
+}
+
+.demo__bar {
+  position: relative;
+  padding: 20px 24px 44px !important;
+  background: var(--dawn) !important;
+  color: var(--ink) !important;
+}
+
+.demo__bar::after {
+  content: "";
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 22px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--ink);
+  opacity: 0.85;
+}
+
+.demo__meta {
+  color: var(--ink-2) !important;
+}
+
+.demo__screen {
+  border-radius: 0 !important;
+  background: var(--white) !important;
+}
+
+@media (min-width: 1080px) {
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: 48px;
+    max-width: calc(var(--wrap) + 160px);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+    padding-bottom: var(--section-y);
+  }
+
+  .hero > .wrap {
+    max-width: none;
+    padding-inline: 0;
+    margin: 0;
+  }
+
+  .hero__copy {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .hero__title {
+    max-width: 13ch;
+    margin-inline: 0;
+    font-size: clamp(44px, 4.6vw, 64px);
+    line-height: 1.04;
+  }
+
+  .hero__actions,
+  .hero__apps {
+    justify-content: flex-start;
+  }
+
+  .hero .today__aside {
+    display: none;
+  }
+
+  .hero .today__body {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+/* ---- theme lock: once chosen in onboarding, the switch goes away -------- */
+
+:root[data-theme-locked] .theme-switch {
+  display: none !important;
+}
+
+/* ---- onboarding theme pick ---------------------------------------------- */
+
+.theme-pick {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.theme-pick__opt {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--dur-1) var(--ease);
+}
+
+.theme-pick__opt:hover {
+  border-color: var(--line-strong);
+}
+
+.theme-pick__opt[aria-pressed="true"] {
+  border-color: var(--accent);
+}
+
+.theme-pick__opt:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.theme-pick__swatch {
+  height: 120px;
+  border-radius: 10px;
+  border: 1px solid #e4e0d8;
+  background: #f5f3ef;
+}
+
+.theme-pick__swatch--night {
+  border-color: #2c2c2f;
+  background: #17171a;
+}
+
+.theme-pick__row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.theme-pick__row span:last-child {
+  color: var(--ink-3);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.theme-pick__warn {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+@media (max-width: 560px) {
+  .theme-pick {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- streak suns -------------------------------------------------------- */
+
+.suns {
+  display: flex;
+  gap: 4px;
+  align-items: flex-end;
+  height: 24px;
+  padding-bottom: 3px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.suns i {
+  flex: 1;
+  height: 50%;
+  border: 1px solid var(--line-strong);
+  border-bottom: 0;
+  border-radius: 40px 40px 0 0;
+}
+
+.suns i.is-lit {
+  height: 100%;
+  border-color: transparent;
+  background: #b8612a;
+}
+
+.suns i.is-today {
+  background: var(--sun);
+}
+
+.welcome-theme {
+  margin-top: 28px;
+}
+
+.welcome-theme__title {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+/* ---- fields: visible hairline on paper ---------------------------------- */
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+textarea,
+select {
+  border-color: var(--line-strong) !important;
+  background: var(--white) !important;
+  box-shadow: none !important;
+}
+
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}

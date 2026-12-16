@@ -455,7 +455,7 @@ html.focus-lock body {
   gap: 2px;
   padding: 4px;
   border: 1px solid var(--app-line);
-  border-radius: 999px;
+  border-radius: var(--pill);
   background: rgba(121, 94, 70, 0.07);
 }
 
@@ -463,7 +463,7 @@ html.focus-lock body {
   min-width: 52px;
   min-height: 34px;
   padding: 0 12px;
-  border-radius: 999px;
+  border-radius: var(--pill);
   color: var(--app-muted);
   font-family: inherit;
   font-size: 13px;
@@ -497,7 +497,7 @@ html.focus-lock body {
 .focus-status {
   margin-top: 18px;
   padding: 10px 16px;
-  border-radius: 999px;
+  border-radius: var(--pill);
   background: rgba(255, 206, 166, 0.4);
   color: var(--app-ink);
   font-size: 13.5px;

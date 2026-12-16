@@ -1,8 +1,11 @@
 /* Blumi — light and dark theme. The choice stays in this browser.
+   Once picked in onboarding it is locked (LOCK_KEY): the switch hides and
+   clicks on it do nothing.
    A switch fades the colours for 320ms instead of snapping. */
 
 (function () {
   var KEY = 'blumi-theme';
+  var LOCK_KEY = 'blumi-theme-locked';
   var FADE_MS = 320;
   var fadeTimer = 0;
 
@@ -24,7 +27,7 @@
       buttons[i].setAttribute('aria-pressed', on ? 'true' : 'false');
     }
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#1b1c20' : '#ebebef');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#141414' : '#f5f3ef');
   }
 
   /* Fade the colours on <html>. Only during a real switch, never on load,
@@ -52,11 +55,20 @@
     sync(theme);
   }
 
+  function locked() {
+    try {
+      return localStorage.getItem(LOCK_KEY) === '1';
+    } catch (error) {
+      return false;
+    }
+  }
+
   apply(current(), false);
+  if (locked()) document.documentElement.dataset.themeLocked = '';
 
   document.addEventListener('click', function (event) {
     var button = event.target.closest('[data-set-theme]');
-    if (!button) return;
+    if (!button || locked()) return;
 
     var next = button.getAttribute('data-set-theme');
     if (next === document.documentElement.dataset.theme) return;

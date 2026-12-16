@@ -111,10 +111,8 @@
 
 .permission__head span {
   color: var(--dark-3);
-  font-size: 10.5px;
+  font-size: 13px;
   font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   font-variant-numeric: tabular-nums;
 }
 
@@ -146,10 +144,8 @@
 .permission__value {
   margin-left: auto;
   color: var(--dark-2);
-  font-size: 10.5px;
+  font-size: 13px;
   font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .permission__row--write .permission__value {

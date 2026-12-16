@@ -27,20 +27,22 @@
     inset 0 -1px 0 rgba(0, 0, 0, 0.4),
     var(--g-shadow);
 
-  --white: #25272d;
-  --paper: #1b1c20;
-  --ink: #f4f3f0;
-  --ink-2: #c5c5c4;
-  --ink-3: #a0a0a4;
-  --line: rgba(236, 238, 244, 0.14);
-  --line-strong: rgba(236, 238, 244, 0.24);
-  --dark: #2b2d33;
+  --white: #1d1d1f;
+  --paper: #141414;
+  --ink: #f2efe9;
+  --ink-2: #b5b1a9;
+  --ink-3: #8e8a82;
+  --line: #2c2c2f;
+  --line-strong: #3a3a3e;
+  --dark: #1d1d1f;
   --dark-ink: #f3f2ef;
   --dark-2: #b9b9bd;
   --dark-3: #99999f;
   --dark-line: rgba(236, 238, 244, 0.16);
-  --accent: #e2a279;
-  --accent-light: #f6c3a3;
+  --accent: #f0863f;
+  --accent-2: #f0863f;
+  --dawn: linear-gradient(180deg, #2a1d15 0%, #1f1a17 70%, rgba(29, 29, 31, 0) 100%);
+  --accent-light: #f6a56f;
   --shadow-demo: 0 44px 90px -52px rgba(0, 0, 0, 0.9), 0 2px 4px rgba(0, 0, 0, 0.5);
   --shadow-card: 0 34px 70px -48px rgba(0, 0, 0, 0.9);
 

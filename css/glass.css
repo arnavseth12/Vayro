@@ -217,7 +217,7 @@ liquid-glass-surface {
   height: 56px;
   padding-inline: 16px;
   border: 1px solid rgba(255, 255, 255, 0.86);
-  border-radius: 999px;
+  border-radius: var(--pill);
   background:
     linear-gradient(
       155deg,
@@ -380,7 +380,7 @@ liquid-glass-surface {
   z-index: 0;
   width: var(--lens-w);
   transform: translateX(var(--lens-x));
-  border-radius: 999px;
+  border-radius: var(--pill);
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(250, 251, 254, 0.78) 100%);
   box-shadow:
@@ -486,7 +486,7 @@ liquid-glass-surface {
   align-items: center;
   gap: 2px;
   padding: 4px;
-  border-radius: 999px;
+  border-radius: var(--pill);
 }
 
 .theme-switch__btn {
@@ -495,7 +495,7 @@ liquid-glass-surface {
   justify-content: center;
   width: 36px;
   height: 36px;
-  border-radius: 999px;
+  border-radius: var(--pill);
   color: #6b5e51;
   transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
 }

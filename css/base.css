@@ -101,7 +101,7 @@ ol {
 ::-webkit-scrollbar-thumb {
   background: #b9bcc6;
   border: 3px solid var(--paper);
-  border-radius: 999px;
+  border-radius: var(--pill);
 }
 
 /* ---- layout ------------------------------------------------------------ */
@@ -184,11 +184,9 @@ h3 {
   align-items: center;
   gap: 9px;
   color: var(--ink-3);
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 500;
   line-height: 1;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
 }
 
 .eyebrow__dot {

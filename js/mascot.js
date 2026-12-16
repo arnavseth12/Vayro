@@ -1,51 +1,25 @@
 /* ==========================================================================
-   Blumi — the white circle
-   Two eyes that follow the pointer, and a blink. Nothing else.
+   Blumi — the mark
+   Half a sun masked by the horizon, with its reflection below. Flat, two
+   colours: the sun takes --sun, the horizon takes the text colour.
    ========================================================================== */
 
-const tracked = new Set();
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-let frame = 0;
-let pointerX = 0;
-let pointerY = 0;
-
-const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
-
-function markup() {
-  return `
-    <span class="blumi__face">
-      <span class="blumi__eye"></span>
-      <span class="blumi__eye"></span>
-    </span>
-  `;
-}
-
-function scheduleBlink(host) {
-  if (reducedMotion.matches) return;
-  const delay = 2600 + Math.random() * 3600;
-  window.setTimeout(() => {
-    if (!host.isConnected || reducedMotion.matches) return;
-    host.classList.add('is-blinking');
-    window.setTimeout(() => host.classList.remove('is-blinking'), 130);
-    scheduleBlink(host);
-  }, delay);
-}
+const MARK = `
+  <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+    <path class="blumi__sun" d="M6.5 20.5a9.5 9.5 0 0 1 19 0z"/>
+    <rect x="3" y="22.5" width="26" height="2.5" rx="1.25" fill="currentColor"/>
+    <rect x="9" y="27" width="14" height="2" rx="1" fill="currentColor" opacity="0.35"/>
+  </svg>
+`;
 
 export function createBlumi(host, { size } = {}) {
-  if (!host) return host;
-  if (host.dataset.mascotReady === '1') return host;
+  if (!host || host.dataset.mascotReady === '1') return host;
 
   host.dataset.mascotReady = '1';
   host.classList.add('blumi');
-  if (host.dataset.mood) host.classList.add(`mood-${host.dataset.mood}`);
   host.setAttribute('aria-hidden', 'true');
-
-  const px = Number(size || host.dataset.size || 120);
-  host.style.setProperty('--size', `${px}px`);
-  host.innerHTML = markup();
-
-  tracked.add(host);
-  scheduleBlink(host);
+  host.style.setProperty('--size', `${Number(size || host.dataset.size || 120)}px`);
+  host.innerHTML = MARK;
   return host;
 }
 
@@ -54,32 +28,3 @@ export function mountAll(root = document) {
     createBlumi(host, { size: host.dataset.size })
   );
 }
-
-/* ---- eyes --------------------------------------------------------------- */
-
-function writeEyes() {
-  frame = 0;
-
-  tracked.forEach((host) => {
-    if (!host.isConnected) {
-      tracked.delete(host);
-      return;
-    }
-
-    const rect = host.getBoundingClientRect();
-    if (!rect.width) return;
-
-    const nx = clamp((pointerX - (rect.left + rect.width / 2)) / 420, -1, 1);
-    const ny = clamp((pointerY - (rect.top + rect.height / 2)) / 420, -1, 1);
-
-    host.style.setProperty('--ex', `${(nx * 0.022).toFixed(4)}em`);
-    host.style.setProperty('--ey', `${(ny * 0.012).toFixed(4)}em`);
-  });
-}
-
-window.addEventListener('pointermove', (event) => {
-  if (event.pointerType === 'touch' || reducedMotion.matches) return;
-  pointerX = event.clientX;
-  pointerY = event.clientY;
-  if (!frame) frame = requestAnimationFrame(writeEyes);
-}, { passive: true });
