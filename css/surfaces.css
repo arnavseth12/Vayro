@@ -1,0 +1,218 @@
+/* ==========================================================================
+   Blumi — surfaces
+   Paper, not glass. Every floating control and card is one solid surface:
+   the --white token, one hairline in --line, no blur, no sheen. Colours come
+   from tokens.css and theme.css, so light and dark both work from here.
+   ========================================================================== */
+
+/* ---- shells ------------------------------------------------------------- */
+
+.glass-shell {
+  display: block;
+  margin-bottom: 16px;
+  border-radius: var(--radius-lg);
+}
+
+.auth-shell {
+  display: block;
+  border-radius: var(--radius-lg);
+}
+
+/* ---- one surface recipe ------------------------------------------------- */
+
+.nav__sheet,
+.nav__burger,
+.demo,
+.theme-switch,
+.pill,
+.auth-social__btn,
+.auth-shell > .auth-card,
+.glass-shell > .sheet,
+.glass-shell--window > .plan__window,
+.btn--glass,
+.step,
+.reading__table,
+.app-nav,
+.app-brand,
+.app-tabs,
+.app-dock {
+  position: relative;
+  border: 1px solid var(--line);
+  background: var(--white);
+  box-shadow: none;
+}
+
+.auth-shell > .auth-card,
+.glass-shell > .sheet {
+  border-radius: var(--radius-lg);
+}
+
+/* ---- landing: navigation ------------------------------------------------ */
+
+.nav {
+  position: sticky;
+  top: 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.nav__sheet {
+  border-width: 0 0 1px;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+
+.nav__burger {
+  width: 44px;
+  height: 44px;
+}
+
+/* ---- landing: windows --------------------------------------------------- */
+
+.demo__brand {
+  color: var(--ink);
+}
+
+.demo__meta,
+.demo__bar {
+  color: var(--ink-3);
+}
+
+.glass-shell--window > .plan__window {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+/* The one dark pane on the landing page. */
+.permission {
+  border: 1px solid #2c2c2f;
+  background: #1d1d1f;
+}
+
+/* ---- app chrome --------------------------------------------------------- */
+
+.tab-lens {
+  display: none;
+}
+
+.app-tabs .app-tab,
+.app-dock .dock__tab {
+  position: relative;
+}
+
+.app-tab.is-active,
+.dock__tab.is-active {
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+/* ---- controls ----------------------------------------------------------- */
+
+.theme-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: var(--radius-sm);
+}
+
+.theme-switch__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  color: var(--ink-3);
+  transition: background-color var(--dur-1) var(--ease), color var(--dur-1) var(--ease);
+}
+
+.theme-switch__btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.theme-switch__btn:hover {
+  color: var(--ink);
+}
+
+.theme-switch__btn[aria-pressed="true"] {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.pill:hover,
+.auth-social__btn:hover,
+.btn--glass:hover {
+  border-color: var(--line-strong);
+  background: var(--paper);
+}
+
+/* The one prominent action per view: ink on paper. */
+.pill--dark,
+.pill--dark:hover {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.pill--outline {
+  background: none;
+}
+
+.step:hover,
+.step:focus-within {
+  border-color: var(--line-strong);
+}
+
+/* Text entry: a plain field with a visible edge. */
+.auth-field input,
+.todo__input {
+  border: 1px solid var(--line-strong);
+  background: var(--white);
+}
+
+/* ---- grounds ------------------------------------------------------------ */
+
+.app-page,
+.auth-page {
+  background: var(--paper);
+}
+
+.auth-switch {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 30;
+}
+
+/* ---- accessibility ------------------------------------------------------ */
+
+@media (prefers-contrast: more) {
+  .nav__sheet,
+  .demo,
+  .theme-switch,
+  .pill,
+  .auth-social__btn,
+  .auth-shell > .auth-card,
+  .glass-shell > .sheet,
+  .glass-shell--window > .plan__window,
+  .app-nav,
+  .app-brand,
+  .app-tabs,
+  .app-dock {
+    border-color: var(--ink-2);
+  }
+}
+
+/* ---- small screens ------------------------------------------------------ */
+
+@media (max-width: 760px) {
+  .app-dock {
+    position: fixed;
+  }
+
+  .auth-switch {
+    top: 12px;
+    right: 12px;
+  }
+}

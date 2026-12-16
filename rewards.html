@@ -13,7 +13,7 @@
 
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/glass.css">
+  <link rel="stylesheet" href="css/surfaces.css">
   <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/rewards.css">
   <link rel="stylesheet" href="css/legal.css">
@@ -53,8 +53,8 @@
   <main class="rw-main" id="rwMain">
     <section class="rw-intro">
       <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Rewards</p>
-      <h1 class="rw-title">Use Blumi. Keep a streak. Earn XP.</h1>
-      <p class="rw-lead">XP is a score, not a balance. It never goes down. Quests pay once. Streak days pay every day.</p>
+      <h1 class="rw-title">Plan your day, keep the streak, earn real rewards</h1>
+      <p class="rw-lead">Every day you open Blumi earns XP. Levels unlock free months, stickers and a coffee on us. XP never goes down, and claiming a reward never takes it away.</p>
     </section>
 
     <p class="rw-status" id="rwStatus" role="status" aria-live="polite"></p>
@@ -67,7 +67,7 @@
 
     <section class="rw-panel" id="rwSetup" hidden>
       <h2>Rewards are not switched on yet</h2>
-      <p>Run <code>supabase/migrations/20261216000000_rewards.sql</code> in the Supabase SQL Editor, then reload this page.</p>
+      <p>Run <code>supabase/migrations/20261216000000_rewards.sql</code> and then <code>20261217000000_reward_claims.sql</code> in the Supabase SQL Editor, then reload this page.</p>
     </section>
 
     <section class="rw-panel" id="rwError" hidden>
@@ -142,6 +142,13 @@
 
       <p class="rw-fine">XP is not money and has no cash value. It is never spent, never lost and not shared between accounts.</p>
     </div>
+
+    <section class="rw-card rw-shop" aria-labelledby="rwShopHead">
+      <h2 class="rw-shop__title" id="rwShopHead">Rewards you can unlock</h2>
+      <p class="rw-sub">Reach the XP, then claim it. Each reward can be claimed once per account.</p>
+      <ul class="rw-shop__list" id="rwShop"></ul>
+      <p class="rw-fine">Mailed rewards and gift cards are sent by hand. After you claim one, we email your account address to ask where to send it. Free months apply when paid plans start.</p>
+    </section>
   </main>
 
   <footer class="rw-foot">

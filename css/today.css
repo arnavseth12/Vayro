@@ -6,12 +6,12 @@
 
 .app-page {
   --app-width: 760px;
-  --surface: rgba(255, 255, 255, 0.64);
-  --surface-solid: #f2f3f6;
-  --app-line: rgba(40, 44, 58, 0.13);
-  --app-ink: #191a1f;
-  --app-muted: #555961;
-  --app-soft: #646871;
+  --surface: var(--white);
+  --surface-solid: var(--white);
+  --app-line: var(--line);
+  --app-ink: var(--ink);
+  --app-muted: var(--ink-2);
+  --app-soft: var(--ink-3);
   --app-green: #2f6b4f;
   --sage: #b9bdc7;
   --peach: #d99a72;
@@ -20,20 +20,12 @@
   min-height: 100vh;
   padding: 18px 20px 44px;
   color: var(--app-ink);
-  /* The app sits on a calm gray desk, not white. Low soft light pools behind
-     the glass give the lens something to bend, and nothing else. */
-  background:
-    radial-gradient(58% 46% at 10% 0%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 70%),
-    radial-gradient(44% 40% at 96% 6%, rgba(255, 170, 112, 0.22) 0%, rgba(255, 170, 112, 0) 72%),
-    radial-gradient(46% 42% at 90% 92%, rgba(255, 120, 146, 0.1) 0%, rgba(255, 120, 146, 0) 74%),
-    radial-gradient(48% 44% at 4% 96%, rgba(120, 150, 196, 0.16) 0%, rgba(120, 150, 196, 0) 74%),
-    linear-gradient(180deg, #eeeef1 0%, #e7e8eb 48%, #dfe1e6 100%);
-  background-attachment: fixed;
+  background: var(--paper);
 }
 
 /* The root carries the same colour, so overscroll shows no paper either. */
 html:has(.app-page) {
-  background: #e3e4e9;
+  background: var(--paper);
 }
 
 .app-page .skip-link {
@@ -75,12 +67,10 @@ html:has(.app-page) {
   font-weight: 600;
   letter-spacing: -0.028em;
   line-height: 1;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
 }
 
 .app-brand:hover {
-  background: rgba(255, 255, 255, 0.42);
+  background: var(--paper);
 }
 
 .app-brand__mark {
@@ -108,8 +98,6 @@ html:has(.app-page) {
   border-radius: var(--pill);
   background: transparent;
   box-shadow: none;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
 }
 
 .app-tab {
@@ -138,7 +126,7 @@ html:has(.app-page) {
 
 .app-tab:hover {
   color: var(--app-ink);
-  background: rgba(255, 255, 255, 0.46);
+  background: var(--paper);
 }
 
 .app-tab.is-active {
@@ -154,15 +142,13 @@ html:has(.app-page) {
   border: 1px solid transparent;
   background: transparent;
   box-shadow: none;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
   color: var(--app-muted);
   min-height: 38px;
 }
 
 .app-nav .pill:hover,
 .app-nav .theme-switch:hover {
-  background: rgba(255, 255, 255, 0.5);
+  background: var(--paper);
   color: var(--app-ink);
 }
 
@@ -180,7 +166,7 @@ html:has(.app-page) {
 }
 
 .app-nav .theme-switch__btn[aria-pressed="true"] {
-  background: rgba(255, 255, 255, 0.86);
+  background: var(--white);
   box-shadow:
     inset 0 1px 0 #ffffff,
     0 2px 8px -5px rgba(66, 41, 22, 0.4);
@@ -189,7 +175,7 @@ html:has(.app-page) {
 
 /* The chip under the pointer lights up, so the two icons feel like buttons. */
 .app-nav .theme-switch__btn:hover {
-  background: rgba(255, 255, 255, 0.55);
+  background: var(--paper);
   color: var(--app-ink);
 }
 
@@ -237,24 +223,9 @@ html:has(.app-page) {
 .sheet {
   margin-bottom: 16px;
   padding: 26px 28px 18px;
-  border: 1px solid rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--line);
   border-radius: var(--radius-xl);
-  background:
-    linear-gradient(
-      158deg,
-      rgba(255, 255, 255, 0.68) 0%,
-      rgba(247, 249, 253, 0.48) 52%,
-      rgba(255, 255, 255, 0.6) 100%
-    );
-  -webkit-backdrop-filter: blur(36px) saturate(1.7);
-  backdrop-filter: blur(36px) saturate(1.7);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 1),
-    inset 0 2px 2px -2px rgba(255, 255, 255, 0.9),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.6),
-    0 0 0 0.5px rgba(24, 26, 36, 0.1),
-    0 28px 58px -34px rgba(24, 26, 36, 0.36),
-    0 8px 20px -14px rgba(24, 26, 36, 0.16);
+  background: var(--white);
 }
 
 .sheet--todo {
@@ -327,16 +298,10 @@ html:has(.app-page) {
   gap: 8px;
   min-height: 38px;
   padding: 0 16px;
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  border-radius: var(--pill);
-  background: rgba(255, 255, 255, 0.66);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.98),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.45),
-    0 2px 8px -6px rgba(24, 26, 36, 0.35);
-  -webkit-backdrop-filter: blur(12px) saturate(1.6);
-  backdrop-filter: blur(12px) saturate(1.6);
-  color: var(--app-ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  color: var(--ink);
   font-size: 13px;
   font-weight: 500;
   white-space: nowrap;
@@ -347,7 +312,8 @@ html:has(.app-page) {
 }
 
 .pill:hover {
-  background: rgba(255, 255, 255, 0.88);
+  border-color: var(--line-strong);
+  background: var(--paper);
 }
 
 .pill:active {
@@ -366,12 +332,9 @@ html:has(.app-page) {
 }
 
 .pill--dark {
-  border-color: transparent;
-  background: var(--app-ink);
-  color: #fffdf9;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    0 10px 22px -18px rgba(0, 0, 0, 0.7);
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .pill--dark:hover {
@@ -404,7 +367,7 @@ html:has(.app-page) {
   border: 1px solid var(--app-line);
   border-left: 2px solid var(--accent-2);
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.46);
+  background: var(--paper);
   color: var(--app-muted);
   font-size: 12.5px;
   line-height: 1.5;
@@ -489,7 +452,7 @@ html:has(.app-page) {
 }
 
 .plan__row:hover {
-  background: rgba(255, 255, 255, 0.55);
+  background: var(--paper);
 }
 
 .plan__row:hover,
@@ -630,7 +593,7 @@ html:has(.app-page) {
 }
 
 .todo:hover {
-  background: rgba(255, 255, 255, 0.5);
+  background: var(--paper);
 }
 
 .todo__icon {
@@ -638,12 +601,9 @@ html:has(.app-page) {
   place-items: center;
   width: 40px;
   height: 40px;
-  border: 1px solid rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--line);
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.62);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.98),
-    0 2px 6px -4px rgba(24, 26, 36, 0.28);
+  background: var(--white);
   color: var(--app-ink);
   transition: transform var(--dur-2) var(--ease);
 }
@@ -731,7 +691,7 @@ html:has(.app-page) {
   padding: 18px 16px;
   border: 1px solid var(--app-line);
   border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.4);
+  background: var(--paper);
   color: var(--app-muted);
   font-size: 13px;
   line-height: 1.55;
@@ -750,10 +710,9 @@ html:has(.app-page) {
   min-width: 0;
   height: 44px;
   padding: 0 16px;
-  border: 1px solid rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--line);
   border-radius: var(--pill);
-  background: rgba(255, 255, 255, 0.82);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.98);
+  background: var(--white);
   color: var(--app-ink);
   font-size: 14px;
   outline: none;
@@ -766,9 +725,6 @@ html:has(.app-page) {
 
 .todo__input:focus {
   border-color: rgba(156, 60, 6, 0.4);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 0 0 3px var(--accent-soft);
 }
 
 .todo__addbtn {
@@ -858,7 +814,7 @@ html:has(.app-page) {
 }
 
 .connect-row:hover {
-  background: rgba(255, 255, 255, 0.5);
+  background: var(--paper);
 }
 
 .connect-row__icon {
@@ -866,10 +822,9 @@ html:has(.app-page) {
   place-items: center;
   width: 40px;
   height: 40px;
-  border: 1px solid rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--line);
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.62);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.98);
+  background: var(--white);
   color: var(--app-ink);
 }
 
@@ -952,7 +907,7 @@ html:has(.app-page) {
 }
 
 .account__row:hover {
-  background: rgba(255, 255, 255, 0.5);
+  background: var(--paper);
 }
 
 .account__row strong {
@@ -1165,21 +1120,9 @@ html:has(.app-page) {
     grid-template-columns: repeat(3, 1fr);
     gap: 2px;
     padding: 6px;
-    border: 1px solid rgba(255, 255, 255, 0.86);
+    border: 1px solid var(--line);
     border-radius: 22px;
-    background:
-      linear-gradient(
-        158deg,
-        rgba(255, 255, 255, 0.74) 0%,
-        rgba(250, 251, 254, 0.58) 54%,
-        rgba(255, 255, 255, 0.68) 100%
-      );
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 1),
-      0 0 0 0.5px rgba(24, 26, 36, 0.1),
-      0 18px 40px -24px rgba(24, 26, 36, 0.42);
-    -webkit-backdrop-filter: blur(28px) saturate(1.7);
-    backdrop-filter: blur(28px) saturate(1.7);
+    background: var(--white);
   }
 
   .dock__tab {
@@ -1277,12 +1220,7 @@ html:has(.app-page) {
   padding: 14px 15px 12px;
   border: 1px solid var(--app-line);
   border-radius: var(--radius-lg);
-  background:
-    linear-gradient(180deg, var(--g-fill-top), var(--g-fill-mid) 58%, var(--g-fill-low)),
-    var(--surface);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.55),
-    0 14px 30px -26px rgba(76, 44, 20, 0.5);
+  background: var(--white);
   scroll-snap-align: start;
   transition: transform var(--dur-2) var(--ease);
 }
@@ -1293,10 +1231,6 @@ html:has(.app-page) {
 
 .week-card.is-today {
   border-color: rgba(121, 94, 70, 0.4);
-  box-shadow:
-    inset 0 0 0 1px rgba(121, 94, 70, 0.16),
-    inset 0 1px 0 rgba(255, 255, 255, 0.55),
-    0 18px 34px -26px rgba(76, 44, 20, 0.55);
 }
 
 .week-card__head {
@@ -1414,7 +1348,7 @@ html:has(.app-page) {
   height: 34px;
   border: 1px solid var(--app-line);
   border-radius: var(--pill);
-  background: rgba(255, 255, 255, 0.7);
+  background: var(--white);
   color: var(--app-ink);
   font-size: 15px;
   line-height: 1;
@@ -1446,17 +1380,10 @@ html:has(.app-page) {
   max-width: min(430px, calc(100vw - 28px));
   padding: 11px 11px 11px 18px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--line);
   border-radius: 18px;
-  background:
-    linear-gradient(180deg, var(--g-fill-top), var(--g-fill-mid) 58%, var(--g-fill-low)),
-    var(--surface);
-  box-shadow:
-    var(--g-shadow),
-    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  background: var(--white);
   color: var(--app-ink);
-  -webkit-backdrop-filter: blur(22px) saturate(1.06);
-  backdrop-filter: blur(22px) saturate(1.06);
   opacity: 0;
   transform: translateX(-50%) translateY(10px);
   transition: opacity 200ms ease, transform 240ms var(--ease);
@@ -1588,8 +1515,6 @@ html:has(.app-page) {
   .todo:hover,
   .connect-row:hover,
   .account__row:hover {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
   }
 
   .app-nav,
@@ -1635,8 +1560,6 @@ html:has(.app-page) {
   .week-card,
   .pill:not(.pill--dark) {
     background: #f7f8fa;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
   }
 
   .pill:not(.pill--dark) {

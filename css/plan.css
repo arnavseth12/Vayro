@@ -6,11 +6,6 @@
 .section.plan {
   position: relative;
   isolation: isolate;
-  background:
-    radial-gradient(38% 42% at 82% 6%, var(--light-c), transparent 70%),
-    radial-gradient(34% 40% at 4% 22%, var(--light-b), transparent 72%),
-    radial-gradient(30% 34% at 88% 88%, var(--light-d), transparent 74%),
-    radial-gradient(52% 46% at 46% 108%, var(--light-a), transparent 76%);
 }
 
 .plan__grid {

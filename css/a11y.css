@@ -125,8 +125,6 @@ main[tabindex="-1"]:focus-visible {
   .focus-card,
   .toast,
   .nav.is-condensed .nav__inner {
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
   }
 
   .nav__inner,
@@ -199,8 +197,6 @@ main[tabindex="-1"]:focus-visible {
   *,
   *::before,
   *::after {
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
     box-shadow: none !important;
     text-shadow: none !important;
   }

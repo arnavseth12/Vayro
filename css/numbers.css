@@ -10,11 +10,6 @@
   --num-head: rgba(255, 253, 250, 0.5);
 
   min-height: 100vh;
-  background:
-    radial-gradient(700px 560px at 4% 0%, rgba(255, 128, 68, 0.36) 0%, rgba(255, 128, 68, 0) 70%),
-    radial-gradient(640px 540px at 98% 4%, rgba(255, 178, 108, 0.34) 0%, rgba(255, 178, 108, 0) 70%),
-    radial-gradient(600px 520px at 90% 88%, rgba(255, 96, 132, 0.14) 0%, rgba(255, 96, 132, 0) 72%),
-    linear-gradient(180deg, #f9efe7 0%, #fdf8f2 54%, #ffffff 100%);
   background-attachment: fixed;
   color: var(--ink-2);
 }
@@ -25,11 +20,6 @@
   --num-cell: #221c16;
   --num-head: rgba(255, 242, 226, 0.08);
 
-  background:
-    radial-gradient(560px 520px at 8% 8%, rgba(255, 112, 48, 0.3) 0%, rgba(255, 112, 48, 0) 70%),
-    radial-gradient(520px 500px at 94% 4%, rgba(214, 96, 40, 0.28) 0%, rgba(214, 96, 40, 0) 70%),
-    radial-gradient(560px 520px at 86% 82%, rgba(196, 58, 96, 0.16) 0%, rgba(196, 58, 96, 0) 72%),
-    linear-gradient(180deg, #1a1511 0%, #100d0b 56%, #0b0907 100%);
   background-attachment: fixed;
   color: #c2b8ab;
 }
@@ -85,9 +75,6 @@
   z-index: var(--z-nav);
   border-bottom: 1px solid var(--line);
   background: var(--num-head);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
-  -webkit-backdrop-filter: blur(20px) saturate(1.5);
-  backdrop-filter: blur(20px) saturate(1.5);
 }
 
 .numbers-head__inner {
@@ -164,15 +151,9 @@
 
 .numbers-card {
   padding: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.75);
+  border: 1px solid var(--line);
   border-radius: 26px;
-  background:
-    linear-gradient(160deg, var(--num-card-top) 0%, var(--num-card-low) 52%, var(--num-card-top) 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 30px 66px -50px rgba(76, 44, 20, 0.5);
-  -webkit-backdrop-filter: blur(26px) saturate(1.2);
-  backdrop-filter: blur(26px) saturate(1.2);
+  background: var(--white);
 }
 
 .numbers-grid {
@@ -338,8 +319,6 @@
   .numbers-head,
   .numbers-card {
     background: var(--white);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
   }
 
   .numbers-card {

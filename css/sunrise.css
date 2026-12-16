@@ -1,155 +1,45 @@
 /* ==========================================================================
    Blumi — sunrise layer
-   Loaded last on every page. The glass becomes paper: solid surfaces, one
-   hairline, no blur, no sheen, no light washes. Dawn colours live only in
-   the plan card (.demo__bar, .sheet head) and the streak suns.
-   shortcut: overrides glass.css/theme.css with !important instead of
-   deleting their glass rules; fold them in when those files are next rewritten.
+   Loaded last on every page. Paper, ink and one sunrise accent. The dawn
+   colours live only in the plan card (.demo__bar) and the streak suns.
+   Solid surfaces themselves are in surfaces.css.
    ========================================================================== */
 
 :root {
-  --g-fill-top: var(--white);
-  --g-fill-mid: var(--white);
-  --g-fill-low: var(--white);
-  --g-rim: var(--line);
-  --g-blur: 0px;
-  --g-bevel: linear-gradient(transparent, transparent);
-  --g-shadow: none;
-  --g-inner: 0 0 0 1px var(--line);
-  --g-pointer-lit: none;
   --shadow-demo: 0 24px 48px -32px rgba(27, 26, 23, 0.25);
   --shadow-card: 0 24px 48px -32px rgba(27, 26, 23, 0.2);
 }
 
-*,
-*::before,
-*::after {
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-}
-
-/* ---- paper surfaces instead of glass ------------------------------------ */
-
-.nav__sheet,
-.nav__burger,
-.demo,
-.theme-switch,
-.pill,
-.btn--glass,
-.auth-social__btn,
-.auth-shell > .auth-card,
-.glass-shell > .sheet,
-.glass-shell--window > .plan__window,
-.app-brand,
-.app-tabs,
-.app-dock,
 .hero__apps li,
-.today__aside,
-.step,
-.reading__table,
-.app-nav {
-  background: var(--white) !important;
-  border-color: var(--line) !important;
-  box-shadow: none !important;
+.today__aside {
+  border-color: var(--line);
+  background: var(--white);
 }
 
-.nav::before,
-.nav::after,
-.nav.is-condensed::after,
-.nav__sheet::before,
-.nav__sheet::after,
-.demo::before,
-.demo::after,
-.auth-shell > .auth-card::before,
-.auth-shell > .auth-card::after,
-.glass-shell > .sheet::before,
-.glass-shell > .sheet::after,
-.glass-shell--window > .plan__window::before,
-.glass-shell--window > .plan__window::after,
-.app-brand::after,
-.app-tabs::after,
-.app-dock::before,
-.app-dock::after,
-.pill::before,
-.pill::after,
-.theme-switch::after,
-.glass-lit::before,
-.tab-lens,
 .eyebrow__dot,
-.btn--glass::before,
-.btn--glass::after,
-.step::before,
-.step::after,
-.reading__table::before,
-.reading__table::after,
-.app-nav::before,
-.app-nav::after {
-  display: none !important;
+.tab-lens {
+  display: none;
 }
 
-/* The one dark pane on the landing page stays dark, but flat. */
-.permission {
-  background: #1d1d1f !important;
-  border-color: #2c2c2f !important;
-  box-shadow: none !important;
-}
-
-.permission::before,
-.permission::after {
-  display: none !important;
-}
-
-/* Cards do not lift on hover; the border darkens instead. */
+/* Cards do not lift on hover; the border darkens instead (surfaces.css). */
 .step:hover,
 .step:focus-within {
-  transform: none !important;
-  border-color: var(--line-strong) !important;
-}
-
-/* The primary dark pill is ink on paper, not glass. */
-.pill--dark,
-.pill--dark:hover {
-  background: var(--ink) !important;
-  border-color: var(--ink) !important;
-  color: var(--paper) !important;
+  transform: none;
 }
 
 /* The nav is a full-width paper band with one hairline. */
-.nav {
-  background: var(--paper) !important;
-  border-bottom: 1px solid var(--line);
-}
-
-.nav__inner {
-  background: transparent !important;
-  border-color: transparent !important;
-  box-shadow: none !important;
-}
-
+.nav__inner,
 .nav.is-condensed .nav__inner {
-  background: var(--paper) !important;
-  border-color: var(--line) !important;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
 }
 
-/* ---- one quiet ground, no washes ---------------------------------------- */
+/* ---- one quiet ground ---------------------------------------------------- */
 
 body,
-body#top,
-.app-page,
-body.auth-page,
 html:has(.app-page)[data-theme="dark"] {
-  background: var(--paper) !important;
-}
-
-body#top::before,
-body.auth-page::before,
-.hero::before,
-.section.plan::before {
-  display: none !important;
-}
-
-.section.plan {
-  background: none !important;
+  background: var(--paper);
 }
 
 /* ---- logo: the sun on a horizon ----------------------------------------- */
@@ -438,4 +328,151 @@ textarea:focus-visible,
 select:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 1px;
+}
+
+/* ---- app: sidebar and two columns (desktop) ------------------------------ */
+
+.app-brand__mark,
+[data-theme="dark"] .app-brand__mark {
+  width: auto;
+  height: auto;
+  background: none;
+}
+
+.app-tab:hover,
+.app-brand:hover,
+.app-nav .pill:hover,
+.app-nav .theme-switch:hover {
+  background: var(--paper);
+}
+
+.app-nav .theme-switch__btn[aria-pressed="true"] {
+  background: var(--paper);
+}
+
+.app-streak {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.app-streak[hidden] {
+  display: none;
+}
+
+.app-streak:hover {
+  border-color: var(--line-strong);
+}
+
+.streak-week__top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.streak-week__top strong {
+  font-weight: 500;
+}
+
+.streak-week__top span,
+.streak-week__note {
+  color: var(--ink-3);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 1100px) {
+  body.app-page {
+    display: grid;
+    grid-template-columns: 248px minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .app-nav {
+    grid-column: 1;
+    grid-row: 1 / span 20;
+    position: sticky;
+    top: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    height: 100vh;
+    max-width: none;
+    margin: 0;
+    padding: 20px 16px;
+    border-width: 0 1px 0 0;
+    border-radius: 0;
+    overflow-y: auto;
+  }
+
+  .app-brand {
+    margin-bottom: 20px;
+    padding: 0 8px;
+  }
+
+  .app-tabs {
+    flex-direction: column;
+    align-items: stretch;
+    margin: 0;
+    padding: 0;
+  }
+
+  .app-tab,
+  .app-nav > .pill {
+    justify-content: flex-start;
+    min-height: 36px;
+    padding: 0 10px;
+    border-radius: var(--radius-sm);
+  }
+
+  .app-nav .theme-switch {
+    align-self: flex-start;
+    margin-top: auto;
+  }
+
+  .app-streak {
+    margin-top: 16px;
+  }
+
+  .app-main {
+    grid-column: 2;
+    width: 100%;
+    max-width: 1180px;
+    margin: 0;
+    padding: 32px 40px 64px;
+    box-sizing: border-box;
+  }
+
+  #viewHome:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .app-dock {
+    display: none;
+  }
+}
+
+/* The active tab reads as a small paper step with a hairline. */
+.app-tab.is-active,
+.dock__tab.is-active {
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--ink);
+}
+
+/* Today's plan gets the dawn: a soft band of morning behind its head. */
+#viewHome .sheet:not(.sheet--todo) {
+  background:
+    var(--dawn) top / 100% 160px no-repeat,
+    var(--white);
 }

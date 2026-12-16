@@ -340,7 +340,7 @@
   margin: 6px 0;
   padding: 20px 30px 16px;
   border-left: 1px solid var(--line);
-  background: linear-gradient(180deg, rgba(251, 248, 242, 0.66) 0%, rgba(251, 248, 242, 0.24) 100%);
+  background: var(--paper);
 }
 
 .today__aside-label {

@@ -20,12 +20,6 @@ body {
 /* The sign-in screens get one calm field, so the glass card has something
    to bend. The app draws its own field in css/today.css. */
 .auth-page {
-  background:
-    radial-gradient(40% 44% at 6% 4%, var(--light-b), transparent 70%),
-    radial-gradient(38% 42% at 96% 0%, var(--light-c), transparent 70%),
-    radial-gradient(34% 40% at 88% 86%, var(--light-cool), transparent 72%),
-    radial-gradient(30% 36% at 4% 92%, var(--light-a), transparent 74%),
-    var(--paper);
   background-repeat: no-repeat;
   background-attachment: fixed;
 }
@@ -43,12 +37,6 @@ body.auth-page::before {
   inset: -140px 0 -12%;
   z-index: -1;
   pointer-events: none;
-  background:
-    radial-gradient(56% 44% at 50% -8%, var(--light-a), transparent 70%),
-    radial-gradient(40% 44% at 12% 24%, var(--light-b), transparent 72%),
-    radial-gradient(38% 42% at 90% 8%, var(--light-c), transparent 72%),
-    radial-gradient(34% 36% at 66% 66%, var(--light-d), transparent 74%),
-    radial-gradient(46% 40% at 24% 92%, var(--light-cool), transparent 74%);
 }
 
 /* The closed phone menu must not take up space above the headline. */

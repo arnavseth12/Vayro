@@ -10,17 +10,8 @@
 .bl-glass {
   position: relative;
   isolation: isolate;
-  border: 1px solid var(--g-rim);
-  background:
-    linear-gradient(
-      155deg,
-      var(--g-fill-top) 0%,
-      var(--g-fill-mid) 44%,
-      var(--g-fill-low) 100%
-    );
-  -webkit-backdrop-filter: blur(var(--g-blur)) saturate(var(--g-sat));
-  backdrop-filter: blur(var(--g-blur)) saturate(var(--g-sat));
-  box-shadow: var(--g-inner);
+  border: 1px solid var(--line);
+  background: var(--white);
 }
 
 .bl-glass::before {
@@ -29,10 +20,6 @@
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  background:
-    radial-gradient(120% 90% at 14% -20%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 56%),
-    radial-gradient(80% 70% at 92% 0%, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 60%),
-    radial-gradient(120% 110% at 50% 118%, rgba(255, 235, 218, 0.55) 0%, rgba(255, 235, 218, 0) 62%);
   pointer-events: none;
 }
 
@@ -42,7 +29,7 @@
   inset: 0;
   padding: 1px;
   border-radius: inherit;
-  background: var(--g-bevel);
+  display: none;
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
     linear-gradient(#000 0 0);
@@ -55,10 +42,6 @@
 }
 
 [data-theme="dark"] .bl-glass::before {
-  background:
-    radial-gradient(120% 90% at 14% -20%, rgba(255, 246, 232, 0.24) 0%, rgba(255, 246, 232, 0) 56%),
-    radial-gradient(80% 70% at 92% 0%, rgba(255, 246, 232, 0.12) 0%, rgba(255, 246, 232, 0) 60%),
-    radial-gradient(120% 110% at 50% 118%, rgba(255, 188, 146, 0.16) 0%, rgba(255, 188, 146, 0) 62%);
 }
 
 html.pal-lock,
@@ -121,8 +104,6 @@ html.focus-lock body {
   padding: clamp(48px, 11vh, 130px) 16px 16px;
   overflow-y: auto;
   background: rgba(26, 17, 11, 0.26);
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
 }
 
 .pal-backdrop[hidden] {
@@ -138,20 +119,15 @@ html.focus-lock body {
   border-radius: 22px;
   padding: 6px;
   color: var(--app-ink);
-  box-shadow:
-    var(--g-shadow),
-    0 0 0 1px rgba(255, 255, 255, 0.2);
+  box-shadow: var(--shadow-demo);
 }
 
 .pal-sheet:focus-within {
-  box-shadow:
-    var(--g-shadow),
-    0 0 0 3px rgba(226, 162, 121, 0.32);
+  box-shadow: var(--shadow-demo), 0 0 0 3px var(--accent-ring);
 }
 
 [data-theme="dark"] .pal-sheet {
-  background:
-    linear-gradient(160deg, rgba(58, 47, 37, 0.9) 0%, rgba(40, 33, 26, 0.86) 50%, rgba(50, 41, 32, 0.9) 100%);
+  background: var(--white);
 }
 
 .pal-search {
@@ -226,7 +202,7 @@ html.focus-lock body {
 }
 
 .pal-item[aria-selected="true"] {
-  background: rgba(255, 255, 255, 0.76);
+  background: var(--white);
   box-shadow:
     inset 0 1px 0 #ffffff,
     0 6px 16px -14px rgba(66, 41, 22, 0.7);
@@ -321,8 +297,6 @@ html.focus-lock body {
   padding: 20px;
   overflow-y: auto;
   background: rgba(22, 15, 10, 0.34);
-  -webkit-backdrop-filter: blur(20px) saturate(1.25);
-  backdrop-filter: blur(20px) saturate(1.25);
 }
 
 .focus-veil[hidden] {
@@ -345,8 +319,7 @@ html.focus-lock body {
 }
 
 [data-theme="dark"] .focus-card {
-  background:
-    linear-gradient(160deg, rgba(58, 47, 37, 0.92) 0%, rgba(38, 31, 24, 0.9) 52%, rgba(50, 41, 32, 0.92) 100%);
+  background: var(--white);
 }
 
 .focus-card.is-in {
@@ -477,7 +450,7 @@ html.focus-lock body {
 }
 
 .focus-length[aria-pressed="true"] {
-  background: rgba(255, 255, 255, 0.88);
+  background: var(--white);
   box-shadow:
     inset 0 1px 0 #ffffff,
     0 4px 10px -8px rgba(66, 41, 22, 0.6);
@@ -610,21 +583,15 @@ html.focus-lock body {
 @media (prefers-reduced-transparency: reduce) {
   .bl-glass {
     background: var(--surface-solid, #fffaf4);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
     border-color: rgba(60, 38, 22, 0.16);
   }
 
   .pal-backdrop {
     background: rgba(26, 17, 11, 0.55);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
   }
 
   .focus-veil {
     background: rgba(22, 15, 10, 0.75);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
   }
 }
 

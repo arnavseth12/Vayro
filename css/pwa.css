@@ -45,20 +45,9 @@
   gap: 9px;
   min-height: 44px;
   padding: 0 18px 0 14px;
-  border: 1px solid var(--g-rim);
+  border: 1px solid var(--line);
   border-radius: var(--pill);
-  background: linear-gradient(
-    155deg,
-    var(--g-fill-top) 0%,
-    var(--g-fill-mid) 44%,
-    var(--g-fill-low) 100%
-  );
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.4),
-    0 14px 30px -22px rgba(66, 41, 22, 0.6);
-  -webkit-backdrop-filter: blur(14px) saturate(1.5);
-  backdrop-filter: blur(14px) saturate(1.5);
+  background: var(--white);
   color: var(--ink);
   font-size: 14px;
   font-weight: 500;
@@ -93,20 +82,9 @@
 .pwa-card {
   width: 100%;
   padding: 15px 16px 13px;
-  border: 1px solid var(--g-rim);
+  border: 1px solid var(--line);
   border-radius: 22px;
-  background: linear-gradient(
-    160deg,
-    var(--g-fill-top) 0%,
-    var(--g-fill-mid) 46%,
-    var(--g-fill-low) 100%
-  );
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.35),
-    0 26px 54px -34px rgba(66, 41, 22, 0.6);
-  -webkit-backdrop-filter: blur(22px) saturate(1.6);
-  backdrop-filter: blur(22px) saturate(1.6);
+  background: var(--white);
   color: var(--ink);
   opacity: 0;
   transform: translateY(8px);
@@ -145,7 +123,7 @@
 }
 
 .pwa-card__close:hover {
-  background: rgba(255, 255, 255, 0.5);
+  background: var(--paper);
   color: var(--ink);
 }
 
@@ -190,7 +168,7 @@
 }
 
 .pwa-btn:hover {
-  background: rgba(255, 255, 255, 0.55);
+  background: var(--paper);
 }
 
 .pwa-btn--dark {
@@ -236,8 +214,6 @@
   .pwa-card {
     background: #fffdfa;
     border-color: rgba(60, 38, 22, 0.18);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
   }
 
   [data-theme="dark"] .pwa-pill,

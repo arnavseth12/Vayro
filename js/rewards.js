@@ -21,6 +21,17 @@ const QUESTS = [
   { key: 'streak30', name: '30 days in a row', how: 'Keep a 30-day streak. It pays once, at day 30.', xp: 1000 }
 ];
 
+/* What a level unlocks. Keep keys and XP in step with rewards_cost() in
+   supabase/migrations/20261217000000_reward_claims.sql. */
+const REWARDS = [
+  { key: 'wallpapers', xp: 250, name: 'Sunrise wallpapers', what: 'A set of phone and desktop wallpapers, sent by email', tag: 'Free' },
+  { key: 'month', xp: 750, name: 'One month of Blumi free', what: 'Added to your membership when paid plans start', tag: 'Free' },
+  { key: 'stickers', xp: 750, name: 'Blumi sticker sheet', what: 'Mailed to you anywhere in the US', tag: 'Mailed' },
+  { key: 'coffee', xp: 2000, name: 'A coffee on us', what: 'A $5 coffee gift card, sent by email', tag: 'Gift card' },
+  { key: 'three-months', xp: 2000, name: 'Three months of Blumi free', what: 'Added to your membership when paid plans start', tag: 'Free' },
+  { key: 'year', xp: 5000, name: 'A year of Blumi free', what: 'Twelve months on us for reaching North star', tag: 'Free' }
+];
+
 const REF_KEY = 'blumi-ref-v1';
 const state = { data: null, busy: false };
 
@@ -72,6 +83,35 @@ function isMissing(err) {
 
 /* ---- render ------------------------------------------------------------ */
 
+const levelFor = (xp) => LEVELS.reduce((name, level) => (xp >= level.xp ? level.name : name), LEVELS[0].name);
+
+/* The catalog shows to everyone; claim buttons only to a signed-in account. */
+function renderShop() {
+  const data = state.data || {};
+  const xp = Number((data.row || {}).xp) || 0;
+  const claimed = new Set(data.claims || []);
+  const signedIn = Boolean(state.data);
+
+  $('rwShop').innerHTML = REWARDS.map((item) => {
+    const open = signedIn && xp >= item.xp;
+    const done = claimed.has(item.key);
+    let action;
+    if (done) action = '<span class="rw-shop__state">Claimed</span>';
+    else if (open) action = `<button class="rw-btn rw-btn--primary" type="button" data-claim="${item.key}">Claim</button>`;
+    else action = `<span class="rw-shop__state">${signedIn ? `${(item.xp - xp).toLocaleString('en-US')} XP to go` : 'Locked'}</span>`;
+
+    return `<li class="rw-shop__item${open || done ? ' is-open' : ''}">
+      <span class="rw-shop__sun" aria-hidden="true"></span>
+      <span class="rw-shop__copy">
+        <strong>${esc(item.name)}</strong>
+        <span>${esc(item.what)}</span>
+      </span>
+      <span class="rw-shop__meta">${esc(item.tag)} · ${esc(levelFor(item.xp))}, ${item.xp.toLocaleString('en-US')} XP</span>
+      <span class="rw-shop__action">${action}</span>
+    </li>`;
+  }).join('');
+}
+
 function render() {
   const data = state.data || {};
   const row = data.row || {};
@@ -84,6 +124,7 @@ function render() {
   const invites = Number(row.invites) || 0;
 
   show('board');
+  renderShop();
 
   /* level */
   let levelIndex = 0;
@@ -222,6 +263,8 @@ function render() {
 async function load() {
   const api = window.BlumiRewards;
   if (!api || !api.signedIn()) {
+    state.data = null;
+    renderShop();
     show('signin');
     say('');
     return;
@@ -276,6 +319,25 @@ function wire() {
       $('rwCheckin').disabled = false;
       if (isMissing(error)) show('setup');
       else say(error.message || 'Could not check in. Try again.');
+    }
+  });
+
+  $('rwShop').addEventListener('click', async (event) => {
+    const button = event.target.closest('[data-claim]');
+    if (!button || state.busy) return;
+    const reward = REWARDS.find((item) => item.key === button.dataset.claim);
+    state.busy = true;
+    button.disabled = true;
+    try {
+      await window.BlumiRewards.rpc('rewards_claim', { p_reward: reward.key });
+      state.busy = false;
+      await load();
+      say(`Claimed: ${reward.name}. We will email your account address about it.`);
+    } catch (error) {
+      state.busy = false;
+      button.disabled = false;
+      if (isMissing(error)) show('setup');
+      else say(error.message || 'Could not claim that reward. Try again.');
     }
   });
 
